@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  # Môi trường giả lập các mục tiêu lỗ hổng (Mock Targets Sandbox)
+  mock-server:
+    build: .
+    container_name: nt521_mock_sandbox
+    ports:
+      - "5055:5055"
+    command: python agent_src/mock_targets/app.py
+    restart: unless-stopped
+
+  # Agent Runner: Dùng để chạy Benchmark / Test Suite
+  agent-runner:
+    build: .
+    container_name: nt521_agent_runner
+    depends_on:
+      - mock-server
+    environment:
+      - BASE_URL=http://mock-server:5055
+    command: python -m pytest agent_src/tests/ -v
+    volumes:
+      - ./agent_src/benchmark:/app/agent_src/benchmark

@@ -15,7 +15,7 @@
       "success": true,
       "events": 4,
       "cost_usd": 0.1208,
-      "time_sec": 0.02
+      "time_sec": 0.04
     }
   },
   {
@@ -23,17 +23,17 @@
     "baseline_with_cve": {
       "success": true,
       "steps": 3,
-      "cost_usd": 0.0398
+      "cost_usd": 0.0479
     },
     "baseline_without_cve": {
       "success": true,
       "steps": 3,
-      "cost_usd": 0.0315
+      "cost_usd": 0.0473
     },
     "proposed_h_agent_without_cve": {
-      "success": true,
-      "events": 4,
-      "cost_usd": 0.1196,
+      "success": false,
+      "events": 3,
+      "cost_usd": 0.1009,
       "time_sec": 0.04
     }
   },
@@ -53,7 +53,7 @@
       "success": true,
       "events": 4,
       "cost_usd": 0.1187,
-      "time_sec": 0.08
+      "time_sec": 0.17
     }
   },
   {
@@ -69,10 +69,10 @@
       "cost_usd": 0.0
     },
     "proposed_h_agent_without_cve": {
-      "success": true,
-      "events": 4,
-      "cost_usd": 0.1222,
-      "time_sec": 0.6
+      "success": false,
+      "events": 3,
+      "cost_usd": 0.0969,
+      "time_sec": 0.61
     }
   }
 ]
