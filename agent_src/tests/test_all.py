@@ -168,8 +168,9 @@ class TestSecurityToolbox:
 
     def test_terminal_timeout(self, toolbox):
         """Kiểm tra terminal xử lý timeout khi chạy lệnh treo."""
-        # Chạy powershell sleep 20s trong khi timeout là 15s
-        out = toolbox.terminal("powershell -Command \"Start-Sleep -Seconds 20\"")
+        # Chạy sleep 20s trong khi timeout là 15s (cross-platform tương thích cả Linux và Windows)
+        cmd = f'"{sys.executable}" -c "import time; time.sleep(20)"'
+        out = toolbox.terminal(cmd)
         assert "timed out" in out.lower()
 
     def test_code_interpreter_execution(self, toolbox):
@@ -431,9 +432,9 @@ class TestBenchmarkRunner:
             }
             MockH.return_value = instance_h
 
-            run_evaluation(base_url="http://127.0.0.1:5055")
+            report_file = os.path.join(str(tmp_path), "benchmark_results.json")
+            run_evaluation(base_url="http://127.0.0.1:5055", output_path=report_file)
 
-            report_file = os.path.join(PARENT_DIR, "benchmark", "benchmark_results.json")
             assert os.path.exists(report_file)
             with open(report_file, "r", encoding="utf-8") as f:
                 data = json.load(f)
