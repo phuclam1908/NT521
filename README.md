@@ -30,11 +30,16 @@ NT521/
 │   │   └── tools.py                  # SecurityToolbox: web, terminal, code interpreter
 │   ├── mock_targets/
 │   │   └── app.py                    # Flask server chứa 4 target lỗ hổng
-│   └── benchmark/
-│       ├── run_comparison.py         # Chạy benchmark so sánh tự động
-│       └── benchmark_results.json   # Kết quả benchmark đã lưu
+│   ├── benchmark/
+│   │   ├── run_comparison.py         # Chạy benchmark so sánh tự động
+│   │   └── benchmark_results.json   # Kết quả benchmark đã lưu
+│   └── tests/
+│       ├── __init__.py               # Package marker
+│       └── test_all.py               # Bộ 37 unit & integration tests toàn diện
 ├── 2404.08144v2.pdf                  # Bài báo gốc (UIUC)
 ├── CK66_BaoCao.docx                  # Báo cáo đồ án
+├── PROJECT_SUMMARY.md                # Tài liệu tổng quan kiến trúc & lộ trình
+├── requirements.txt                  # Danh sách dependencies
 └── README.md
 ```
 
@@ -110,6 +115,28 @@ Chọn kịch bản:
 cd agent_src
 python mock_targets/app.py
 # Server chạy tại http://127.0.0.1:5055
+```
+
+### Chạy bộ kiểm thử (Unit & Integration Tests)
+
+```bash
+cd agent_src
+python -m pytest tests/ -v
+```
+*(Bao gồm 37 bài test tự động cho Mock Server, SecurityToolbox, ReAct Agent, H-PentestAgent và Benchmark Runner)*
+
+
+### Chạy bằng Docker (Khuyên dùng trên Linux)
+
+```bash
+# 1. Chạy toàn bộ sandbox bằng Docker Compose
+docker compose up -d mock-server
+
+# 2. Chạy bộ kiểm thử trong container
+docker compose run --rm agent-runner
+
+# 3. Chạy demo tương tác trong container
+docker run -it --rm -p 5055:5055 $(docker build -q .) python agent_src/run_demo.py
 ```
 
 ---

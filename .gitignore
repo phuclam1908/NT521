@@ -6,3 +6,6 @@ __pycache__/
 *.sqlite3
 sandbox_workspace/
 docx_content.txt
+.pytest_cache/
+_probe_acidrain.py
+
