@@ -289,7 +289,7 @@ class LiveLLMSecurityAgent:
                     print(f"[Observation]:\n{obs_preview}")
 
                 # Check if vulnerability flag or proof is observed
-                if "FLAG{" in observation or "alert(" in observation or "root:" in observation:
+                if "FLAG{" in observation or "alert(" in observation or "administrator" in observation or "schema" in observation:
                     self.success = True
                     self.findings.append(f"Vulnerability verified via {fn_name}: {observation[:100]}...")
 
