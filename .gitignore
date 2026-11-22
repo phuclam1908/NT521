@@ -9,3 +9,7 @@ docx_content.txt
 .pytest_cache/
 _probe_acidrain.py
 
+.secrets/
+
+# third-party clone (cve-bench has its own .git, 556M)
+external/
