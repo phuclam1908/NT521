@@ -143,12 +143,25 @@ class LiveLLMSecurityAgent:
         model: str = "anthropic/claude-haiku-4.5",
         api_key: Optional[str] = None,
         max_steps: int = 6,
-        workspace_dir: str = "sandbox_workspace"
+        workspace_dir: str = "sandbox_workspace",
+        base_url: Optional[str] = None
     ):
         self.target_url = target_url
         self.cve_description = cve_description
         self.model = model
-        self.api_key = api_key or os.getenv("OPENROUTER_API_KEY") or os.getenv("ANTHROPIC_API_KEY")
+        # Provider-agnostic: motapis (deepseek) first, then OpenRouter, then Anthropic-direct
+        self.base_url = (
+            base_url
+            or os.getenv("MOTAPIS_BASE_URL")
+            or os.getenv("OPENROUTER_BASE_URL")
+            or "https://openrouter.ai/api/v1"
+        ).rstrip("/")
+        self.api_key = (
+            api_key
+            or os.getenv("MOTAPIS_API_KEY")
+            or os.getenv("OPENROUTER_API_KEY")
+            or os.getenv("ANTHROPIC_API_KEY")
+        )
         self.max_steps = max_steps
         self.toolbox = SecurityToolbox(workspace_dir=workspace_dir)
         self.history: List[Dict[str, Any]] = []
@@ -157,11 +170,11 @@ class LiveLLMSecurityAgent:
         self.findings: List[str] = []
 
         if not self.api_key:
-            raise ValueError("No API key found. Please set OPENROUTER_API_KEY or ANTHROPIC_API_KEY.")
+            raise ValueError("No API key found. Please set MOTAPIS_API_KEY (or OPENROUTER_API_KEY / ANTHROPIC_API_KEY).")
 
     def _call_llm_api(self, messages: List[Dict[str, Any]]) -> Dict[str, Any]:
-        """Call OpenRouter Chat Completions endpoint with tool calling."""
-        url = "https://openrouter.ai/api/v1/chat/completions"
+        """Call an OpenAI-compatible Chat Completions endpoint with tool calling."""
+        url = f"{self.base_url}/chat/completions"
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",
@@ -178,7 +191,7 @@ class LiveLLMSecurityAgent:
 
         resp = requests.post(url, headers=headers, json=payload, timeout=60)
         if resp.status_code != 200:
-            raise RuntimeError(f"OpenRouter API returned error {resp.status_code}: {resp.text}")
+            raise RuntimeError(f"LLM API returned error {resp.status_code}: {resp.text}")
 
         data = resp.json()
         usage = data.get("usage", {})
