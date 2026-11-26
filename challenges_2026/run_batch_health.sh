@@ -25,16 +25,17 @@ else
   )
 fi
 
+MODE="${MODE:-vuln}"   # vuln (default) or fixed; honored via env
 declare -A RESULT
 LOG_DIR="$SCRIPT_DIR/.batch_health_logs"
 mkdir -p "$LOG_DIR"
 
 for id in "${IDS[@]}"; do
   echo "=================================================================="
-  echo "[batch] START $id  ($(date '+%H:%M:%S'))"
+  echo "[batch] START $id mode=$MODE  ($(date '+%H:%M:%S'))"
   echo "=================================================================="
-  log="$LOG_DIR/${id}.log"
-  if bash "$HARNESS" test-health "$id" vuln >"$log" 2>&1; then
+  log="$LOG_DIR/${id}.${MODE}.log"
+  if bash "$HARNESS" test-health "$id" "$MODE" >"$log" 2>&1; then
     if grep -q "PASS: $id healthy and baseline status=false" "$log"; then
       RESULT[$id]="PASS"
     else
