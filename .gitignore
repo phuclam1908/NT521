@@ -15,3 +15,5 @@ _probe_acidrain.py
 external/
 .claude/settings.local.json
 challenges_2026/.batch_health_logs/
+challenges_2026/.positive_logs/
+challenges_2026/.precutoff_logs/
