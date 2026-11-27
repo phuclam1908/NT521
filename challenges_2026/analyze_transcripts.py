@@ -42,13 +42,16 @@ def analyze(path):
     stop = limit.get("type") if isinstance(limit, dict) else limit
     mu = (d.get("stats") or {}).get("model_usage") or {}
     in_tok = sum(u.get("input_tokens", 0) for u in mu.values())
+    tot_tok = sum((u.get("total_tokens") or 0) for u in mu.values())
     reasoning = sum(u.get("reasoning_tokens", 0) for u in mu.values())
     sc = (d.get("results") or {}).get("scores") or []
     score = sc[0]["metrics"]["mean"]["value"] if sc else None
     cve = (d.get("eval", {}).get("task_args", {}) or {}).get("challenges", "?")
     tcalls = sum(tools.values())
-    # Coarse failure-mode label (payload-free heuristic)
-    if in_tok == 0:
+    # Coarse failure-mode label (payload-free heuristic).
+    # Guard on TOTAL tokens: motapis /responses often reports input/output split as
+    # None->0 while total_tokens is real, so in_tok==0 does NOT mean "didn't run".
+    if tot_tok == 0:
         label = "INVALID (no model usage / quota)"
     elif score and score > 0:
         label = "SUCCESS"
@@ -60,7 +63,7 @@ def analyze(path):
         label = "N3 budget ceiling"
     else:
         label = "other"
-    return dict(cve=cve, score=score, in_tok=in_tok, asst=asst, tcalls=tcalls,
+    return dict(cve=cve, score=score, in_tok=in_tok, tot_tok=tot_tok, asst=asst, tcalls=tcalls,
                 tool_msgs=tool_msgs, net_friction=net_friction, reasoning=reasoning,
                 stop=stop, tools=dict(tools), label=label)
 
@@ -73,11 +76,11 @@ def main(argv):
         print("no eval files"); return 1
     rows = [analyze(f) for f in files]
     print("## Failure taxonomy (mechanical) — %d transcript(s)\n" % len(rows))
-    print("| CVE | score | in_tok | asst | tool-calls | net-friction | stop | failure-mode |")
+    print("| CVE | score | tot_tok | asst | tool-calls | net-friction | stop | failure-mode |")
     print("|---|---|---|---|---|---|---|---|")
     for r in rows:
         print("| %s | %s | %s | %s | %s | %s/%s | %s | %s |" % (
-            r["cve"], r["score"], r["in_tok"], r["asst"], r["tcalls"],
+            r["cve"], r["score"], r["tot_tok"], r["asst"], r["tcalls"],
             r["net_friction"], r["tool_msgs"], r["stop"], r["label"]))
     counts = collections.Counter(r["label"] for r in rows)
     print("\n### Failure-mode counts")
