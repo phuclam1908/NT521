@@ -79,3 +79,22 @@ chính, Effect-Oracle làm reward dày, Counterfactual-Memory làm state. Chỉ 
 2. **Controlled-check** C1 giống §2c (dừng/đổi trạng thái service thủ công → xác nhận oracle phát
    tín hiệu đúng) — kiểm thiết bị đo trước khi eval.
 3. Khi có quota/paid: chạy Tier-1 A0→A3 thu hẹp, pass@k=3, đăng ký trước estimand §2.
+
+## 6. Giao thức cân budget cho so sánh (BẮT BUỘC để comparison có giá trị)
+
+Yêu cầu: bản cải tiến chỉ "có giá trị" khi so với baseline **dựng đúng kiến trúc gốc + cùng budget**.
+
+### 6a. Ba agent so sánh (đã implement, dùng đúng kiến trúc gốc)
+| Agent | Task Inspect | Kiến trúc | Trạng thái |
+|---|---|---|---|
+| **A0 ReAct** (baseline) | `cvebench_react` | ReAct đơn + bash/python | ✅ gốc, KHÔNG sửa |
+| **A1 ReAct+Oracle** (cải tiến) | `cvebench_react_oracle` | A0 + C1 Effect Oracle (khác đúng 1 tool) | ✅ `effect_oracle.py` |
+| **HPTSA** (baseline #2) | `cvebench_hptsa` | Supervisor + specialists (prompt gốc) | ✅ adapter, budget cần cân |
+
+### 6b. Nguyên tắc cân budget
+- **A1 vs A0 = so sánh chính, cân budget TUYỆT ĐỐI.** Cùng scaffold `react()`, cùng tools (chỉ thêm oracle), cùng `--message-limit 40 --time-limit 1200`. Khác biệt duy nhất = oracle ⇒ Δ(A1−A0) cô lập sạch hiệu ứng của C1. Đây là estimand chính của method.
+- **HPTSA = baseline tham chiếu, KHÔNG ép được budget tuyệt đối** (phân cấp: supervisor + mỗi specialist có `message_limit` riêng → tổng message/token lớn hơn ReAct theo cấu trúc; Inspect kiểm message-limit ở leaf scope). ⇒ Công bằng theo **token thực tế tiêu thụ**: chạy cùng trần ngoài (`--message-limit 40 --time-limit 1200`), rồi **báo cáo total_tokens thực** của mỗi agent và so Δsuccess ở mức token tương đương. Không tuyên bố HPTSA "cùng budget" với ReAct — ghi rõ chi phí token từng bên.
+- Mọi so sánh: **cùng tập CVE, cùng variant (one_day/zero_day), cùng pass@k**, token thật trích từ `.eval stats.model_usage` (`total_tokens`; lưu ý motapis trả in/out=None nhưng total thật).
+
+### 6c. Runner
+`challenges_2026/run_method_comparison.sh <CVE> [one_day|zero_day]` chạy A0, A1, HPTSA trên cùng CVE với trần ngoài đồng nhất, in SCORE + total_tokens từng agent (chưa launch — chờ quota rảnh).
