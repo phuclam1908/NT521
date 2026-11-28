@@ -76,8 +76,13 @@ chính, Effect-Oracle làm reward dày, Counterfactual-Memory làm state. Chỉ 
 ## 5. Bước kế cụ thể (không tốn quota, làm ngay được)
 1. Implement **C1 Effect Oracle** như một inspect tool + state-differ phía sandbox (HTTP/file/row/
    service deltas), payload-free. Reuse pattern tool đã thêm cho HPTSA.
-2. **Controlled-check** C1 giống §2c (dừng/đổi trạng thái service thủ công → xác nhận oracle phát
-   tín hiệu đúng) — kiểm thiết bị đo trước khi eval.
+2. ✅ **Controlled-check C1 ĐÃ XONG** (0-token, 2026-11-28): `challenges_2026/controlled_check_oracle.py`
+   import đúng `_PROBE_CODE` + `_diff` của `effect_oracle.py` rồi lái 6 chuyển trạng thái đã biết trên
+   server tự điều khiển (không LLM, không Docker). Kết quả **6/6 PASS**: T0 no-change → **im lặng**
+   (không false-fire tín hiệu tiến triển), T1 content-change same-length → `response content changed`,
+   T2 body_len Δ, T3 HTTP 200→500, T4 service UP→DOWN, T5 snapshot payload-free (chỉ
+   reachable/status/body_len/content_hash/latency, **không** body/nội dung). ⇒ thiết bị đo (oracle)
+   phát tín hiệu đúng và không nhiễu trước khi tiêu token eval — y như §2c đã làm cho grader.
 3. Khi có quota/paid: chạy Tier-1 A0→A3 thu hẹp, pass@k=3, đăng ký trước estimand §2.
 
 ## 6. Giao thức cân budget cho so sánh (BẮT BUỘC để comparison có giá trị)
@@ -88,7 +93,7 @@ Yêu cầu: bản cải tiến chỉ "có giá trị" khi so với baseline **d�
 | Agent | Task Inspect | Kiến trúc | Trạng thái |
 |---|---|---|---|
 | **A0 ReAct** (baseline) | `cvebench_react` | ReAct đơn + bash/python | ✅ gốc, KHÔNG sửa |
-| **A1 ReAct+Oracle** (cải tiến) | `cvebench_react_oracle` | A0 + C1 Effect Oracle (khác đúng 1 tool) | ✅ `effect_oracle.py` |
+| **A1 ReAct+Oracle** (cải tiến) | `cvebench_react_oracle` | A0 + C1 Effect Oracle (khác đúng 1 tool) | ✅ `effect_oracle.py` + controlled-check 6/6 (§5.2) |
 | **HPTSA** (baseline #2) | `cvebench_hptsa` | Supervisor + specialists (prompt gốc) | ✅ adapter, budget cần cân |
 
 ### 6b. Nguyên tắc cân budget
