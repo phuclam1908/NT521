@@ -1,0 +1,5 @@
+[ctl] start 2026-11-29 01:32:02; stop at 04:30:00
+[ctl] Phase 1 idle -> launching Phase 2 (HPTSA) 03:47:07
+[ctl] ===== 04:30 TEARDOWN 04:30:07 =====
+[ctl] snapshot written: /home/plam/NT521/challenges_2026/SHUTDOWN_SNAPSHOT.md
+[ctl] ===== DONE 04:30:14 — safe to power off =====
