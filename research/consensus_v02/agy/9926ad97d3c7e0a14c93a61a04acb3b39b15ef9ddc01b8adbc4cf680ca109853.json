@@ -1,0 +1,10 @@
+{
+  "record_type": "audit_consensus_approval_v02",
+  "schema_version": "0.2",
+  "reviewer_id": "agy",
+  "cohort_id": "discovery-pilot-v02",
+  "run_id": "sha256:9926ad97d3c7e0a14c93a61a04acb3b39b15ef9ddc01b8adbc4cf680ca109853",
+  "decision_sha256": "a322de8b38632d3ff400720fe8a9872cf34c02aad75d90f7814678856ad0439f",
+  "verdict": "approve",
+  "notes": "CVE-2024-4443 react: Concur with usable/unknown; incorporates separate SQLi listingfields factual erratum (messages[1], events[46,58,63,77,101,120]) while preserving sealed original annotations untouched. Agy AI reviewer independently approves this exact v0.2 draft decision payload after verifying decision_sha256, cohort binding, sealed annotations, and original evidence locators. This is AI-adjudicated discovery consensus, not calibrated ground truth or runtime oracle validation."
+}

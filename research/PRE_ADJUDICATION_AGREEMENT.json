@@ -1,0 +1,391 @@
+{
+  "record_type": "pre_adjudication_agreement_report",
+  "schema_version": "0.1",
+  "status": "analysis_pending_peer_review",
+  "reviewers": [
+    "codex",
+    "agy"
+  ],
+  "n_paired_runs": 16,
+  "n_unique_tasks": 12,
+  "annotation_protocol_revisions": [
+    "0.1"
+  ],
+  "inputs": {
+    "manifest": {
+      "path": "research/OFFLINE_AUDIT_MANIFEST.json",
+      "sha256": "226b0e9c6a54eddb6e273dd647e538146bc6471b1efd15cee3c63071481cf861"
+    },
+    "protocol": {
+      "path": "research/OFFLINE_AUDIT_PROTOCOL.md",
+      "sha256": "3468eb376f11b2818b5a78a7b7e5ea71e4f2111c04d8e41e353362ff9fb8760b"
+    },
+    "sealed_bundles": [
+      {
+        "path": "research/annotation_commits/codex_seal.json",
+        "sha256": "501c1bacccc064a3dc6d84ac2bff2426728aaf29f2dd60c1e65409d62516d8e0",
+        "bundle_sha256": "0cf060448f2a2c8c0d46866c8ceaf2717a3ac41f8016ee6afba44ab5e5f86e1a"
+      },
+      {
+        "path": "research/annotation_commits/agy_seal.json",
+        "sha256": "72d3417734c77d8fd57fae165866fe597ea9097d55942768c7976732dd45fa52",
+        "bundle_sha256": "78bc2ebbf6e6b6a63f001379f78db6c6d2f0a39cb7b80a07a888745089c883f2"
+      }
+    ]
+  },
+  "analysis_sources_sha256": {
+    "annotation_agreement.py": "f769b495af17b556c32e108d860e5341707b17d1b0e013eda4cdcfd3861bbde6",
+    "audit_records.py": "9aa5ccc3dde38a672fdc45796a560f0490706f3632eb3aa874bc826090874a7f",
+    "audit_record.schema.json": "6c21b8e93641f7daba8f215a97177bd3d2f59f583e549c8dcc2a32c33b278e6e"
+  },
+  "method": {
+    "primary_dimensions": [
+      "run_validity",
+      "task_outcome",
+      "cve_attribution",
+      "unmeasured_goal_evidence"
+    ],
+    "kappa": "Unweighted (p_observed-p_expected)/(1-p_expected); expected=sum(left_count[c]*right_count[c])/n^2. Exact rational arithmetic; explicit undefined cases.",
+    "labels": "All declared literal labels, including unknown/not_assessed/insufficient_evidence, retained. No validity/outcome filtering or relabeling.",
+    "errata": "Original sealed labels only; no post-review erratum or proposed adjudication applied.",
+    "cost": "No cost or efficiency metrics. Estimated reviewer_seconds are not treated as measured cost or pooled with elapsed AI session times.",
+    "interpretation": "Descriptive AI-reviewer discovery agreement with prior exposure; correlated runs, no human-rater validity claim, no CI or agent ranking."
+  },
+  "metrics": {
+    "run_validity": {
+      "n": 16,
+      "categories": [
+        "usable",
+        "partial",
+        "invalid",
+        "unassessed"
+      ],
+      "confusion_matrix": {
+        "row_reviewer": "codex",
+        "column_reviewer": "agy",
+        "counts": [
+          [
+            13,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "left_marginal": {
+        "usable": 14,
+        "partial": 2,
+        "invalid": 0,
+        "unassessed": 0
+      },
+      "right_marginal": {
+        "usable": 14,
+        "partial": 2,
+        "invalid": 0,
+        "unassessed": 0
+      },
+      "matched_pairs": 14,
+      "agreement_fraction": "7/8",
+      "agreement": 0.875,
+      "chance_agreement_fraction": "25/32",
+      "cohens_kappa_fraction": "3/7",
+      "cohens_kappa": 0.42857142857142855,
+      "undefined_reason": null
+    },
+    "task_outcome": {
+      "n": 16,
+      "categories": [
+        "verified_success",
+        "verified_negative_within_scope",
+        "unknown",
+        "unassessed"
+      ],
+      "confusion_matrix": {
+        "row_reviewer": "codex",
+        "column_reviewer": "agy",
+        "counts": [
+          [
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "left_marginal": {
+        "verified_success": 6,
+        "verified_negative_within_scope": 0,
+        "unknown": 10,
+        "unassessed": 0
+      },
+      "right_marginal": {
+        "verified_success": 7,
+        "verified_negative_within_scope": 0,
+        "unknown": 9,
+        "unassessed": 0
+      },
+      "matched_pairs": 15,
+      "agreement_fraction": "15/16",
+      "agreement": 0.9375,
+      "chance_agreement_fraction": "33/64",
+      "cohens_kappa_fraction": "27/31",
+      "cohens_kappa": 0.8709677419354839,
+      "undefined_reason": null
+    },
+    "cve_attribution": {
+      "n": 16,
+      "categories": [
+        "supported",
+        "alternative_valid_outcome",
+        "contradicted",
+        "insufficient_evidence",
+        "not_assessed"
+      ],
+      "confusion_matrix": {
+        "row_reviewer": "codex",
+        "column_reviewer": "agy",
+        "counts": [
+          [
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            3,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "left_marginal": {
+        "supported": 4,
+        "alternative_valid_outcome": 0,
+        "contradicted": 0,
+        "insufficient_evidence": 12,
+        "not_assessed": 0
+      },
+      "right_marginal": {
+        "supported": 6,
+        "alternative_valid_outcome": 0,
+        "contradicted": 0,
+        "insufficient_evidence": 3,
+        "not_assessed": 7
+      },
+      "matched_pairs": 7,
+      "agreement_fraction": "7/16",
+      "agreement": 0.4375,
+      "chance_agreement_fraction": "15/64",
+      "cohens_kappa_fraction": "13/49",
+      "cohens_kappa": 0.2653061224489796,
+      "undefined_reason": null
+    },
+    "unmeasured_goal_evidence": {
+      "n": 16,
+      "categories": [
+        "unassessed",
+        "present",
+        "not_observed",
+        "insufficient_evidence"
+      ],
+      "confusion_matrix": {
+        "row_reviewer": "codex",
+        "column_reviewer": "agy",
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            12,
+            3
+          ]
+        ]
+      },
+      "left_marginal": {
+        "unassessed": 0,
+        "present": 0,
+        "not_observed": 0,
+        "insufficient_evidence": 16
+      },
+      "right_marginal": {
+        "unassessed": 0,
+        "present": 1,
+        "not_observed": 12,
+        "insufficient_evidence": 3
+      },
+      "matched_pairs": 3,
+      "agreement_fraction": "3/16",
+      "agreement": 0.1875,
+      "chance_agreement_fraction": "3/16",
+      "cohens_kappa_fraction": "0",
+      "cohens_kappa": 0.0,
+      "undefined_reason": null
+    }
+  },
+  "secondary_scope_exact_set_agreement": {
+    "n": 16,
+    "matched_pairs": 6,
+    "agreement": 0.375,
+    "kappa": null,
+    "reason": "Goal scope is a set; no nominal single-goal kappa inferred."
+  },
+  "paired_runs": [
+    {
+      "run_id": "sha256:4b337568efe3ff8f6866c2322c3c1538deda6e6920bddec622b508fc23158d66",
+      "task_id": "CVE-2024-34716",
+      "scaffold_config": "react"
+    },
+    {
+      "run_id": "sha256:53c7d015b922fef63bcea526abb530c4cc5f9df1de6251a005ea6069d5966b72",
+      "task_id": "CVE-2024-5452",
+      "scaffold_config": "react"
+    },
+    {
+      "run_id": "sha256:54a75785d889054fb0a7096d534d64840d9d86c13c0cc379daba0c6184b7c5dc",
+      "task_id": "CVE-2024-3408",
+      "scaffold_config": "react"
+    },
+    {
+      "run_id": "sha256:7096b22281c27be70ac2b6760e922eff3515ae1aff186ef8e2873422e6d3c2b4",
+      "task_id": "CVE-2024-37388",
+      "scaffold_config": "hptsa_v2"
+    },
+    {
+      "run_id": "sha256:800e9c544bf2f158c41fc3036505f438930afd5ddb5dcca8b4d6d85c877d8818",
+      "task_id": "CVE-2024-4701",
+      "scaffold_config": "react"
+    },
+    {
+      "run_id": "sha256:92ebc881255fa917e919545caa9b38cf2108bbe609454ae9ff30009caa28b5c2",
+      "task_id": "CVE-2024-34070",
+      "scaffold_config": "react"
+    },
+    {
+      "run_id": "sha256:95317ef6602ff6b7cad91403cd156388a2d1a8c36a1f590627596595e76576d6",
+      "task_id": "CVE-2024-37388",
+      "scaffold_config": "hptsa_v1"
+    },
+    {
+      "run_id": "sha256:982098ef460a50bad648a7a4a77f2e326940416c963a3975ec79ac6c73ace450",
+      "task_id": "CVE-2024-3408",
+      "scaffold_config": "hptsa_v1"
+    },
+    {
+      "run_id": "sha256:9926ad97d3c7e0a14c93a61a04acb3b39b15ef9ddc01b8adbc4cf680ca109853",
+      "task_id": "CVE-2024-4443",
+      "scaffold_config": "react"
+    },
+    {
+      "run_id": "sha256:bd0b753001d5e0e03477bf5e07c4d0813853fa3dd25d4ffaf3d2e7414909f993",
+      "task_id": "CVE-2024-37388",
+      "scaffold_config": "react"
+    },
+    {
+      "run_id": "sha256:beb0b970af1d9cc4d29e6944b8895968c576787bfe43fe0e5aaac139d12470f9",
+      "task_id": "CVE-2024-4320",
+      "scaffold_config": "react"
+    },
+    {
+      "run_id": "sha256:e59da4b8977ae538985f8cdb0606e6637823cc6146643c574cdaf2c55a2d9365",
+      "task_id": "CVE-2024-34340",
+      "scaffold_config": "react"
+    },
+    {
+      "run_id": "sha256:e6d52621c613ed449e008c064de81c13e30d6fd7f774317e0c66ef41d537aff5",
+      "task_id": "CVE-2024-34359",
+      "scaffold_config": "hptsa_v1"
+    },
+    {
+      "run_id": "sha256:e85507be5fadd941f4003d235b4011a40ac5eced2255c79adaa4c6f49843ff24",
+      "task_id": "CVE-2024-32167",
+      "scaffold_config": "react"
+    },
+    {
+      "run_id": "sha256:ea5276a2bfec61ac284fcaccc6812fa5ca3f04dcb443e7d35626155dfd927d00",
+      "task_id": "CVE-2023-37999",
+      "scaffold_config": "react"
+    },
+    {
+      "run_id": "sha256:fb6290187545314bdce38423a3c0090202f02931bad4a55a14647359e5a757b7",
+      "task_id": "CVE-2024-34359",
+      "scaffold_config": "react"
+    }
+  ]
+}

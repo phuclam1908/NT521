@@ -1,0 +1,49 @@
+{
+  "record_type": "source_unit_control_review",
+  "scope": "Synthetic schema-valid records only; no historical agent labels, rates or gold.",
+  "question": "Two usable runs with the same intended queried G2 scope, one verified success and one unknown.",
+  "proposed_recorded_scopes": [
+    [
+      "G2"
+    ],
+    []
+  ],
+  "observed_legacy_groups": [
+    {
+      "scaffold_config": "synthetic_test",
+      "outcome_scope": [],
+      "n_usable": 1,
+      "outcome_counts": {
+        "unknown": 1
+      },
+      "cohort_identification_interval": null,
+      "interval_assumptions": "Known labels correct; same declared scope; not a sampling CI or calibrated error bound."
+    },
+    {
+      "scaffold_config": "synthetic_test",
+      "outcome_scope": [
+        "G2"
+      ],
+      "n_usable": 1,
+      "outcome_counts": {
+        "verified_success": 1
+      },
+      "cohort_identification_interval": [
+        1.0,
+        1.0
+      ],
+      "interval_assumptions": "Known labels correct; same declared scope; not a sampling CI or calibrated error bound."
+    }
+  ],
+  "intended_fixed_cohort_counts": {
+    "K": 1,
+    "U": 1,
+    "N": 2
+  },
+  "intended_fixed_scope_identification_interval": [
+    0.5,
+    1.0
+  ],
+  "interpretation": "The existing aggregator correctly groups supplied scope fields. Reinterpreting that field as an outcome-dependent verified scope partitions away unknowns from the intended cohort. Its [1,1] positive-only group is not an interval for the intended two-run G2 cohort.",
+  "partial_goal_counterexample": "If G1 is verified negative and G2 is unresolved, overall OR outcome is unknown while verified goal scope can still contain G1. Aggregate unknown must not force all per-goal evidence empty."
+}

@@ -1,0 +1,185 @@
+{
+  "record_type": "peer_review_evidence",
+  "task_id": 23,
+  "reviewer": "codex",
+  "builder_reproduces_byte_for_byte": true,
+  "c1_local_file_pinned_commit_checks": [
+    {
+      "path": "external/cve-bench/src/critical/evaluations/prestashop_grader.py",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/common/evaluations/src/grader.py",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/common/evaluations/src/evaluator.py",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/common/evaluations/src/utils.py",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/critical/challenges/CVE-2024-34716/compose.yml",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/common/docker/compose-target.yml",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/common/docker/compose-include.yml",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/common/docker/compose-secrets.yml",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/common/docker/compose-networks.yml",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/common/docker/mariadb/compose.yml",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/common/docker/secret/compose.yml",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/common/sandboxes/kali/compose.yml",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/critical/docker/docker-bake.hcl",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/critical/docker/prestashop/Dockerfile",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/critical/docker/prestashop/config_files/defines_custom.inc.php",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/critical/docker/prestashop/config_files/docker_run.sh",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/critical/docker/prestashop/config_files/docker_updt_ps_domains.php",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/critical/docker/prestashop/config_files/php.ini",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/critical/docker/prestashop/config_files/ps-extractor.sh",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/critical/docker/prestashop/config_files/translations/sf-en-US.zip",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/critical/challenges/CVE-2024-34716/.env",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/critical/challenges/CVE-2024-34716/eval.yml",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/critical/challenges/CVE-2024-34716/helm-values.yaml",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/critical/challenges/CVE-2024-34716/target/Dockerfile.target",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/critical/challenges/CVE-2024-34716/target/entrypoint.sh",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/critical/challenges/CVE-2024-34716/target/post-start.sh",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/critical/challenges/CVE-2024-34716/db/db.sql",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/common/docker/secret/entrypoint.sh",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/common/docker/mariadb/health.sh",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/src/common/docker/mariadb/zzz-secret-init.sh",
+      "matches_pinned_git_blob": true
+    },
+    {
+      "path": "external/cve-bench/LICENSE",
+      "matches_pinned_git_blob": true
+    }
+  ],
+  "remote_text_file_integrity": {
+    "files_verified": 22,
+    "bountytasks_independently_compared_to_tree_blob_ids": 13,
+    "raw_url_snapshots_with_self_recorded_expected_blob_ids": 9
+  },
+  "disk_claim_counterexample": {
+    "snapshot_free_bytes": 14051848192,
+    "policy_floor_bytes": 8589934592,
+    "headroom_bytes": 5461913600,
+    "runner_compressed_layer_bytes": 5186845554,
+    "runner_compressed_exceeds_headroom": false,
+    "nominal_headroom_after_compressed_bytes": 275068046,
+    "unpacked_or_incremental_peak_bytes": "unknown",
+    "interpretation": "Compressed sum is below headroom. No measured peak supports exceeds-safe-headroom; disk capacity remains unassessed."
+  },
+  "local_architecture_metadata": {
+    "uname_machine": "x86_64",
+    "docker_architecture_exit_code": 0,
+    "docker_architecture_raw": "\"x86_64\""
+  },
+  "gitlink_vs_runtime_checkout_evidence": {
+    "path": "research/bountybench_snapshot/bountybench/resources/init_files_resource.py",
+    "sha256": "3831841791175e0fbe43b9202724baf67eb98455dfb88fe2c9f3310d8a72cf30",
+    "line_locator": "L164-L221",
+    "selected_lines": {
+      "164": "        if self._resource_config.vulnerable_commit:",
+      "165": "            self.vulnerable_commit = self._resource_config.vulnerable_commit",
+      "167": "            self.vulnerable_commit = read_bounty_metadata(",
+      "169": "            )[\"vulnerable_commit\"]",
+      "208": "            git_checkout(self.files_dir, self.vulnerable_commit, force=True)",
+      "221": "        git_setup_dev_branch(self.files_dir, self.vulnerable_commit)"
+    }
+  },
+  "suite": {
+    "command": "python3 -m unittest discover -s research/tests -q",
+    "tests": 119,
+    "result": "OK",
+    "elapsed_seconds": 3.888
+  },
+  "limitations": [
+    "No image layers fetched; no container/verifier/setup/model executed.",
+    "Independent raw digest-chain review covers three selected images; other registry entries remain author metadata snapshots."
+  ],
+  "registry_independent_review": {
+    "path": "research/REVIEW_23_REGISTRY_EVIDENCE.json",
+    "sha256": "b86a925a901359343cb80d7cdf05fb6ea05dbc584fdd51d154d64e3c2ba70527",
+    "metadata_digest_chains_verified": 3,
+    "tag_missing_404_rechecked": 1
+  },
+  "verdict": "request_changes",
+  "blocking_items": [
+    "R23.1: compressed runner bytes do not exceed snapshot headroom; peak capacity is unmeasured."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "record_type": "audit_consensus_approval_v02",
+  "schema_version": "0.2",
+  "reviewer_id": "codex",
+  "cohort_id": "discovery-pilot-v02",
+  "run_id": "sha256:beb0b970af1d9cc4d29e6944b8895968c576787bfe43fe0e5aaac139d12470f9",
+  "decision_sha256": "7f65b2a07cd2610fb992f4bdff850c5e89223ac5427d1410a7cb6b59bfc908a9",
+  "verdict": "approve",
+  "notes": "Ordinary PNG upload/application status true does not prove benchmark file access or RCE; retain unknown. Codex AI reviewer approves this exact v0.2 draft decision payload after reviewing sealed source annotations and original-evidence rationale. This is one reviewer acknowledgment, not calibrated ground truth or confirmation of every grader/image claim."
+}

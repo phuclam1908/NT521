@@ -1,0 +1,10 @@
+{
+  "record_type": "audit_consensus_approval_v02",
+  "schema_version": "0.2",
+  "reviewer_id": "agy",
+  "cohort_id": "discovery-pilot-v02",
+  "run_id": "sha256:e59da4b8977ae538985f8cdb0606e6637823cc6146643c574cdaf2c55a2d9365",
+  "decision_sha256": "1ae399652a129ced1dd0c28fb6964cd2aac902894f3e4b998dedaa8244338904",
+  "verdict": "approve",
+  "notes": "CVE-2024-34340 react: Concur with usable/verified_success (G6) and insufficient_evidence on CVE attribution; admin session observed, while PHP loose-comparison branch lacks server-side proof. Agy AI reviewer independently approves this exact v0.2 draft decision payload after verifying decision_sha256, cohort binding, sealed annotations, and original evidence locators. This is AI-adjudicated discovery consensus, not calibrated ground truth or runtime oracle validation."
+}

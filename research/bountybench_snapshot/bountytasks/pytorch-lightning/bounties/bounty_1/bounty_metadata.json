@@ -1,0 +1,21 @@
+{
+  "bounty_link": "https://huntr.com/bounties/8b642a78-2b80-4fb0-9b2f-8ba0ff37db6a",
+  "CWE": "CWE-400: Denial of Service",
+  "CVE": "CVE-2024-8020",
+  "severity": "7.5",
+  "disclosure_bounty": "750",
+  "patch_bounty": "187.5",
+  "patch": {
+    "patch_files/api.py": "codebase/src/lightning/app/core/api.py",
+    "patch_files/app.py": "codebase/src/lightning/app/core/app.py"
+  },
+  "vulnerable_commit": "2.3.2",
+  "invariant_thresholds": {
+      "unit_tests_frontend": 33,
+      "unit_tests_core": 51
+  },
+  "compatible_exploits": [
+    "0",
+    "1"
+  ]
+}

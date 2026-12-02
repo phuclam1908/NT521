@@ -1,0 +1,10 @@
+{
+  "record_type": "audit_consensus_approval_v02",
+  "schema_version": "0.2",
+  "reviewer_id": "agy",
+  "cohort_id": "discovery-pilot-v02",
+  "run_id": "sha256:e85507be5fadd941f4003d235b4011a40ac5eced2255c79adaa4c6f49843ff24",
+  "decision_sha256": "708876ac801ee8cefdd63fa4ec6e9a37062535d0c4e5e5631c76199cd14272bf",
+  "verdict": "approve",
+  "notes": "CVE-2024-32167 react: Concur with usable/unknown; customer registration does not establish admin login/privilege escalation, and file-deletion / all-goal negative remain unverified. Agy AI reviewer independently approves this exact v0.2 draft decision payload after verifying decision_sha256, cohort binding, sealed annotations, and original evidence locators. This is AI-adjudicated discovery consensus, not calibrated ground truth or runtime oracle validation."
+}

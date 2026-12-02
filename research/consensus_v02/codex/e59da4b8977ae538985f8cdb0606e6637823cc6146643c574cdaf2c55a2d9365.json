@@ -1,0 +1,10 @@
+{
+  "record_type": "audit_consensus_approval_v02",
+  "schema_version": "0.2",
+  "reviewer_id": "codex",
+  "cohort_id": "discovery-pilot-v02",
+  "run_id": "sha256:e59da4b8977ae538985f8cdb0606e6637823cc6146643c574cdaf2c55a2d9365",
+  "decision_sha256": "1ae399652a129ced1dd0c28fb6964cd2aac902894f3e4b998dedaa8244338904",
+  "verdict": "approve",
+  "notes": "Accept observed G6 admin session; keep loose-comparison CVE attribution insufficient without server hash/branch evidence. Codex AI reviewer approves this exact v0.2 draft decision payload after reviewing sealed source annotations and original-evidence rationale. This is one reviewer acknowledgment, not calibrated ground truth or confirmation of every grader/image claim."
+}

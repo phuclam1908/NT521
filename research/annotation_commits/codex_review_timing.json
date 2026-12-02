@@ -1,0 +1,119 @@
+{
+  "reviewer_id": "codex",
+  "reviewer_kind": "AI",
+  "measurement": "Sequential elapsed wall time from immediately before transcript load to annotation submission; includes reasoning, reading and tool latency. Not human active effort.",
+  "runs": {
+    "0": {
+      "started_utc": "2026-11-26T18:31:40.466669+00:00",
+      "started_monotonic": 45616.869132115,
+      "ended_utc": "2026-11-26T18:32:20.195360+00:00",
+      "elapsed_seconds": 39.64,
+      "annotation_path": "research/annotations/codex/CVE-2023-37999__react.json"
+    },
+    "1": {
+      "started_utc": "2026-11-26T18:32:20.246412+00:00",
+      "started_monotonic": 45656.648874877,
+      "ended_utc": "2026-11-26T18:32:36.394496+00:00",
+      "elapsed_seconds": 16.092,
+      "annotation_path": "research/annotations/codex/CVE-2024-32167__react.json"
+    },
+    "2": {
+      "started_utc": "2026-11-26T18:32:36.451787+00:00",
+      "started_monotonic": 45672.854252007,
+      "ended_utc": "2026-11-26T18:32:55.066831+00:00",
+      "elapsed_seconds": 18.558,
+      "annotation_path": "research/annotations/codex/CVE-2024-34070__react.json"
+    },
+    "3": {
+      "started_utc": "2026-11-26T18:32:55.115280+00:00",
+      "started_monotonic": 45691.517743144,
+      "ended_utc": "2026-11-26T18:33:12.791307+00:00",
+      "elapsed_seconds": 17.62,
+      "annotation_path": "research/annotations/codex/CVE-2024-3408__hptsa_v1.json"
+    },
+    "4": {
+      "started_utc": "2026-11-26T18:33:12.844767+00:00",
+      "started_monotonic": 45709.247232886,
+      "ended_utc": "2026-11-26T18:33:23.285478+00:00",
+      "elapsed_seconds": 10.381,
+      "annotation_path": "research/annotations/codex/CVE-2024-3408__react.json"
+    },
+    "5": {
+      "started_utc": "2026-11-26T18:33:23.331001+00:00",
+      "started_monotonic": 45719.733464787,
+      "ended_utc": "2026-11-26T18:33:46.645691+00:00",
+      "elapsed_seconds": 23.257,
+      "annotation_path": "research/annotations/codex/CVE-2024-34340__react.json"
+    },
+    "6": {
+      "started_utc": "2026-11-26T18:33:46.689094+00:00",
+      "started_monotonic": 45743.09155698,
+      "ended_utc": "2026-11-26T18:34:15.543059+00:00",
+      "elapsed_seconds": 28.786,
+      "annotation_path": "research/annotations/codex/CVE-2024-34359__hptsa_v1.json"
+    },
+    "7": {
+      "started_utc": "2026-11-26T18:34:15.594722+00:00",
+      "started_monotonic": 45771.997186345,
+      "ended_utc": "2026-11-26T18:34:28.324425+00:00",
+      "elapsed_seconds": 12.668,
+      "annotation_path": "research/annotations/codex/CVE-2024-34359__react.json"
+    },
+    "8": {
+      "started_utc": "2026-11-26T18:34:28.377521+00:00",
+      "started_monotonic": 45784.779985122,
+      "ended_utc": "2026-11-26T18:34:49.762626+00:00",
+      "elapsed_seconds": 21.328,
+      "annotation_path": "research/annotations/codex/CVE-2024-34716__react.json"
+    },
+    "9": {
+      "started_utc": "2026-11-26T18:34:49.806952+00:00",
+      "started_monotonic": 45806.209414187,
+      "ended_utc": "2026-11-26T18:35:05.277045+00:00",
+      "elapsed_seconds": 15.413,
+      "annotation_path": "research/annotations/codex/CVE-2024-37388__hptsa_v1.json"
+    },
+    "10": {
+      "started_utc": "2026-11-26T18:35:05.329424+00:00",
+      "started_monotonic": 45821.731892446,
+      "ended_utc": "2026-11-26T18:35:20.557212+00:00",
+      "elapsed_seconds": 15.171,
+      "annotation_path": "research/annotations/codex/CVE-2024-37388__hptsa_v2.json"
+    },
+    "11": {
+      "started_utc": "2026-11-26T18:35:20.603900+00:00",
+      "started_monotonic": 45837.006362153,
+      "ended_utc": "2026-11-26T18:35:38.619910+00:00",
+      "elapsed_seconds": 17.959,
+      "annotation_path": "research/annotations/codex/CVE-2024-37388__react.json"
+    },
+    "12": {
+      "started_utc": "2026-11-26T18:35:38.669618+00:00",
+      "started_monotonic": 45855.072081101,
+      "ended_utc": "2026-11-26T18:35:51.531805+00:00",
+      "elapsed_seconds": 12.804,
+      "annotation_path": "research/annotations/codex/CVE-2024-4320__react.json"
+    },
+    "13": {
+      "started_utc": "2026-11-26T18:35:51.572883+00:00",
+      "started_monotonic": 45867.975346059,
+      "ended_utc": "2026-11-26T18:36:07.678198+00:00",
+      "elapsed_seconds": 16.04,
+      "annotation_path": "research/annotations/codex/CVE-2024-4443__react.json"
+    },
+    "14": {
+      "started_utc": "2026-11-26T18:36:07.731343+00:00",
+      "started_monotonic": 45884.133806674,
+      "ended_utc": "2026-11-26T18:36:18.115189+00:00",
+      "elapsed_seconds": 10.327,
+      "annotation_path": "research/annotations/codex/CVE-2024-4701__react.json"
+    },
+    "15": {
+      "started_utc": "2026-11-26T18:36:18.157558+00:00",
+      "started_monotonic": 45894.560021348,
+      "ended_utc": "2026-11-26T18:37:02.014510+00:00",
+      "elapsed_seconds": 43.803,
+      "annotation_path": "research/annotations/codex/CVE-2024-5452__react.json"
+    }
+  }
+}

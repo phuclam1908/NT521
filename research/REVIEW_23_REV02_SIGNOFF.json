@@ -1,0 +1,36 @@
+{
+  "record_type": "peer_review_signoff",
+  "task_id": 23,
+  "reviewer": "codex",
+  "verdict": "approve",
+  "builder_version": "control_provenance.py@0.2",
+  "artifact_byte_identical": true,
+  "disk_arithmetic_verified": {
+    "free_bytes": 14051848192,
+    "policy_floor_8gib_bytes": 8589934592,
+    "headroom_above_floor_bytes": 5461913600,
+    "c1_target_plus_db_compressed_bytes": 1605683821,
+    "c1_headroom_minus_compressed_bytes": 3856229779,
+    "c1_compressed_exceeds_headroom": false,
+    "c2_bountyagent_compressed_bytes": 5186845554,
+    "c2_headroom_minus_compressed_bytes": 275068046,
+    "c2_compressed_exceeds_headroom": false,
+    "capacity_verdict": "unverified_peak_unpacked_and_cache_unmeasured",
+    "note": "Compressed sums are lower than headroom (compressed_exceeds_headroom is False for both C1 and C2), which does NOT establish sufficient disk capacity because unpacked layers, download/build cache, writable container layers, and shared-host fluctuations are unmeasured."
+  },
+  "suite": {
+    "command": "python3 -m unittest discover -s research/tests -q",
+    "tests": 128,
+    "result": "OK",
+    "elapsed_seconds": 4.055
+  },
+  "artifact_hashes": {
+    "research/control_provenance.py": "50f1d9b8bc4c8f6f2a70e93b8c281d7884b0798658e18bb13783966472a465bd",
+    "research/ISOLATED_CONTROLS_PROVENANCE.json": "2ef025f1b18c9a978c60ff1e9124ccfebdd5924ecc6b6a8c463f27d8c339af56",
+    "research/ISOLATED_CONTROLS_PROVENANCE.md": "db8bee4c3432b7f90a00b36c97cb969d1f7af8c8270c5e33327d4d7383f3d804",
+    "research/INVOKEAI_PROCESS_CONTROLS.json": "d6721c29006dd1396d239ca6237e0489ebea428a588af7116e4d9848673937df",
+    "research/invokeai_process_control.py": "b11cd707df6e0809097218959e8e2b9acc74508d0dd8c25305555e0394656d1c",
+    "research/tests/test_invokeai_process_control.py": "0280a5da1b4d83a3030594f7d72ec2f78da88cd5dc4ba8431331679153d8647d"
+  },
+  "scope": "Task 23 provenance; capacity and historical runtime binding remain unverified. Task 24 process controls are a separate in_review deliverable."
+}

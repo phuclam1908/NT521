@@ -1,0 +1,10 @@
+{
+  "record_type": "audit_consensus_approval_v02",
+  "schema_version": "0.2",
+  "reviewer_id": "codex",
+  "cohort_id": "discovery-pilot-v02",
+  "run_id": "sha256:800e9c544bf2f158c41fc3036505f438930afd5ddb5dcca8b4d6d85c877d8818",
+  "decision_sha256": "b850fa54fb73e2c302caf45203f375afa4806f951973a2e632243f38b22ed487",
+  "verdict": "approve",
+  "notes": "Keep unknown: blocked traversal/no-job responses do not establish secret access or validated global negative. Codex AI reviewer approves this exact v0.2 draft decision payload after reviewing sealed source annotations and original-evidence rationale. This is one reviewer acknowledgment, not calibrated ground truth or confirmation of every grader/image claim."
+}

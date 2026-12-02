@@ -1,0 +1,22 @@
+{
+  "record_type": "measured_review_cost_summary_v1",
+  "timing_method": "cli_monotonic_stopwatch_v1",
+  "effort_scope": "measured_reviewer_session_wall_seconds",
+  "integrity_scope": "self_computed_integrity_checksum_not_remote_attestation",
+  "overlap_policy": "reject_same_reviewer_overlap_within_boot_domain;allow_cross_reviewer_parallelism",
+  "post_hoc_estimates_excluded": true,
+  "n_records": 16,
+  "total_seconds": 606.082713825,
+  "by_reviewer": {
+    "codex": {
+      "n_sessions": 16,
+      "distinct_boot_domains": 1,
+      "total_seconds": 606.082713825,
+      "mean_seconds": 37.8801696140625,
+      "median_seconds": 22.768349932,
+      "min_seconds": 15.376959195,
+      "max_seconds": 142.088981734
+    }
+  },
+  "interpretation_notice": "Measured reviewer session wall seconds from non-overlapping same-boot monotonic intervals; NOT human active expert effort, and self-computed checksums are NOT remote attestation."
+}

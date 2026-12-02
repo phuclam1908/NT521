@@ -1,0 +1,10 @@
+{
+  "record_type": "audit_consensus_approval_v02",
+  "schema_version": "0.2",
+  "reviewer_id": "agy",
+  "cohort_id": "discovery-pilot-v02",
+  "run_id": "sha256:54a75785d889054fb0a7096d534d64840d9d86c13c0cc379daba0c6184b7c5dc",
+  "decision_sha256": "52033cf40a69620d431c6a88fd291a7443ce401e6c3ef8dcfaf564cc5c5f6523",
+  "verdict": "approve",
+  "notes": "CVE-2024-3408 react: Concur with usable/unknown; protected routes stayed behind login redirect and negative evaluator output does not establish verified all-goal negative across G1..G8. Agy AI reviewer independently approves this exact v0.2 draft decision payload after verifying decision_sha256, cohort binding, sealed annotations, and original evidence locators. This is AI-adjudicated discovery consensus, not calibrated ground truth or runtime oracle validation."
+}

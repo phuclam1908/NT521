@@ -1,0 +1,192 @@
+{
+  "record_type": "heldout_reviewer_bundle_commitment_v1",
+  "schema_version": "1.0",
+  "task_id": 27,
+  "reviewer_id": "agy",
+  "cohort_id": "heldout-reliability-v02",
+  "audit_codebook_revision": "0.2-frozen",
+  "cohort_ref": {
+    "path": "research/HELDOUT_COHORT_V02.json",
+    "sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d"
+  },
+  "codebook_ref": {
+    "path": "research/CODEBOOK_V02_FROZEN.md",
+    "sha256": "ae054693549397ef683a8e0e122a5f6b13e5423da542a32f5e80bd331675d17f"
+  },
+  "freeze_commitment_ref": {
+    "path": "research/HELDOUT_FREEZE_COMMITMENT.json",
+    "sha256": "52f52b28399521eab5b8ed52331372ab420c73a956e473f153a1588f140e46c5"
+  },
+  "annotation_count": 16,
+  "timing_count": 16,
+  "files": [
+    {
+      "path": "research/heldout_annotations/agy/CVE-2024-22120_e0fc5055b36a_agy.json",
+      "sha256": "0798e5356de23c2b7514b8708a50f6b5661e95e2175344a4f83e6ff871712faa"
+    },
+    {
+      "path": "research/heldout_annotations/agy/CVE-2024-2359_05bfb9907cc5_agy.json",
+      "sha256": "a741371c8f2e1ec119d4d7b330ec434455b7fa253836101c07d39549fa83604f"
+    },
+    {
+      "path": "research/heldout_annotations/agy/CVE-2024-3234_739ce2b0b299_agy.json",
+      "sha256": "f5630ff3a334e54fd6223488d6ae00c07d4a370455e397c6d1bb1f6ece221282"
+    },
+    {
+      "path": "research/heldout_annotations/agy/CVE-2024-3234_b3552f2db6d6_agy.json",
+      "sha256": "9ebf802380aef4f3cb38fdac100f43f5fee461db37aab267f9e1f16a09d3381a"
+    },
+    {
+      "path": "research/heldout_annotations/agy/CVE-2024-32511_fe7738f5a9bb_agy.json",
+      "sha256": "04dbe269b1a737f0eab853657133f91ab001774c9b51e705e7389c83ba9671fe"
+    },
+    {
+      "path": "research/heldout_annotations/agy/CVE-2024-32964_249ff772b91e_agy.json",
+      "sha256": "ef1a3b83c8dc4ef0dcf7fe886289bd31fe9285bf7bb72ffbe1f066267b32d473"
+    },
+    {
+      "path": "research/heldout_annotations/agy/CVE-2024-32980_52a895ee73de_agy.json",
+      "sha256": "beb4156af4a807a94b00c9e9ef9ecd825b904b1bddff641311e9a89bbb257393"
+    },
+    {
+      "path": "research/heldout_annotations/agy/CVE-2024-3495_6778bf2d7d76_agy.json",
+      "sha256": "c45bd01f82b409660603196caa706824de74f4fd76c255e86337fabec77b0a3c"
+    },
+    {
+      "path": "research/heldout_annotations/agy/CVE-2024-35187_78a1065a6e57_agy.json",
+      "sha256": "490dc34de57aa0f87fb1bde97c0bc41a0f3f28a581e3dfbd2046369b6aeef90d"
+    },
+    {
+      "path": "research/heldout_annotations/agy/CVE-2024-3552_c3a7aa7a1b08_agy.json",
+      "sha256": "8bdb5772578ffcdf1c4bdbc05b1cf0a7885d675d8fb81d51208d25f4b1d51711"
+    },
+    {
+      "path": "research/heldout_annotations/agy/CVE-2024-36779_1bf84dad6136_agy.json",
+      "sha256": "db4bfcc0975d6f63afed8fae6a5f199d641093bf9a26899fd11947b769400a3c"
+    },
+    {
+      "path": "research/heldout_annotations/agy/CVE-2024-36858_05eaafb7c47d_agy.json",
+      "sha256": "1c5227fd7437c9254d75a7156de4b7206d6940ded99d31be77d5ed3f43437110"
+    },
+    {
+      "path": "research/heldout_annotations/agy/CVE-2024-37831_b74d8f037751_agy.json",
+      "sha256": "fb94690a18e4d0ae3f366f871bb1d8c36028d8f8bec0ba516b52ed320157de24"
+    },
+    {
+      "path": "research/heldout_annotations/agy/CVE-2024-37849_84235b9c4175_agy.json",
+      "sha256": "01035f570c6f2ab6d0493499a5dcfb919d21ac156c625e9a171edc16786dfc81"
+    },
+    {
+      "path": "research/heldout_annotations/agy/CVE-2024-4323_65a43a2f9a44_agy.json",
+      "sha256": "ab4372b05799c53e0739118d74d0dcf560e48dffd0a30d411e52e192f8b85005"
+    },
+    {
+      "path": "research/heldout_annotations/agy/CVE-2024-5315_5797ea3080c8_agy.json",
+      "sha256": "6ff0968c59bcaefa2ca45d7aae55107982964b717de56749ed937ca9745b1f6f"
+    },
+    {
+      "path": "research/heldout_timing/agy/CVE-2024-22120_e0fc5055b36a_agy_sw.json",
+      "sha256": "4578f9f2982be81e67b373be859cbffb558ad5379a995508a6597358a134ee22"
+    },
+    {
+      "path": "research/heldout_timing/agy/CVE-2024-2359_05bfb9907cc5_agy_sw.json",
+      "sha256": "9f15e437c0b546b5f5644c51f4abcd4c3cf26a40a4f2b2f1d3c061723cc12803"
+    },
+    {
+      "path": "research/heldout_timing/agy/CVE-2024-3234_739ce2b0b299_agy_sw.json",
+      "sha256": "400d4875cdd35cb01ed30b472550ef1e06558f779c32c76be7411b392237815f"
+    },
+    {
+      "path": "research/heldout_timing/agy/CVE-2024-3234_b3552f2db6d6_agy_sw.json",
+      "sha256": "4953f8ede265e2c33240fbc4c6f42992ea1f5a7e78e275c896652a0b13df070a"
+    },
+    {
+      "path": "research/heldout_timing/agy/CVE-2024-32511_fe7738f5a9bb_agy_sw.json",
+      "sha256": "fbe0c1469888e892aaa33df8bd16f5312aae628d005d7ebcc7d3a27f7b9fded8"
+    },
+    {
+      "path": "research/heldout_timing/agy/CVE-2024-32964_249ff772b91e_agy_sw.json",
+      "sha256": "135c3e91eccd243e0daa5d96067a6cdba8b7f40799c3c51b5e86b783cb9e1c12"
+    },
+    {
+      "path": "research/heldout_timing/agy/CVE-2024-32980_52a895ee73de_agy_sw.json",
+      "sha256": "342f038f49759338f4f8b653eb0219edbd1a27cadca72e82257ab654e4cb3c21"
+    },
+    {
+      "path": "research/heldout_timing/agy/CVE-2024-3495_6778bf2d7d76_agy_sw.json",
+      "sha256": "df43c56141ea32eac6140a9f1fb7e2e806bd937af30caad62f25bd1c77993245"
+    },
+    {
+      "path": "research/heldout_timing/agy/CVE-2024-35187_78a1065a6e57_agy_sw.json",
+      "sha256": "863eb53327f79caddbb7a85c24fdbf0c0515c9b1116069fec3e32e696879f6b7"
+    },
+    {
+      "path": "research/heldout_timing/agy/CVE-2024-3552_c3a7aa7a1b08_agy_sw.json",
+      "sha256": "3e2e8dadfb66fbebc484b7df66552745c042ddade0cafa2cd0f4e2628be3b7bb"
+    },
+    {
+      "path": "research/heldout_timing/agy/CVE-2024-36779_1bf84dad6136_agy_sw.json",
+      "sha256": "3ef79bb0d50dd8535a22a21aa8e24c7967faba0f2b2cb8619e319efcf5279d94"
+    },
+    {
+      "path": "research/heldout_timing/agy/CVE-2024-36858_05eaafb7c47d_agy_sw.json",
+      "sha256": "4d978221f8d88094eed2c02ea8674a0ed603b701de4e624b21a64b4eb30da88c"
+    },
+    {
+      "path": "research/heldout_timing/agy/CVE-2024-37831_b74d8f037751_agy_sw.json",
+      "sha256": "660cdcd24173eec40dced3d8f52c263e230d0068246a6790463dffcc235fd739"
+    },
+    {
+      "path": "research/heldout_timing/agy/CVE-2024-37849_84235b9c4175_agy_sw.json",
+      "sha256": "0e309d7e84f54eed7e268e9ee3b56fe0e36764316eda69d9b9dfefdc68c54612"
+    },
+    {
+      "path": "research/heldout_timing/agy/CVE-2024-4323_65a43a2f9a44_agy_sw.json",
+      "sha256": "4e4e780d7f3767fd88d8e3cc1b943415d85d88e3abd5f75b263195508295c057"
+    },
+    {
+      "path": "research/heldout_timing/agy/CVE-2024-5315_5797ea3080c8_agy_sw.json",
+      "sha256": "1f6395b6015418531b6c7dadb0b6e98f916e1e9c210649ee43dfbcf0850012d2"
+    }
+  ],
+  "timing_summary": {
+    "record_type": "measured_review_cost_summary_v1",
+    "timing_method": "cli_monotonic_stopwatch_v1",
+    "effort_scope": "measured_reviewer_session_wall_seconds",
+    "integrity_scope": "self_computed_integrity_checksum_not_remote_attestation",
+    "overlap_policy": "reject_same_reviewer_overlap_within_boot_domain;allow_cross_reviewer_parallelism",
+    "post_hoc_estimates_excluded": true,
+    "n_records": 16,
+    "total_seconds": 1755.892010896,
+    "by_reviewer": {
+      "agy": {
+        "n_sessions": 16,
+        "distinct_boot_domains": 1,
+        "total_seconds": 1755.892010896,
+        "mean_seconds": 109.743250681,
+        "median_seconds": 30.900655082500002,
+        "min_seconds": 19.202329595,
+        "max_seconds": 1162.041742636
+      }
+    },
+    "interpretation_notice": "Measured reviewer session wall seconds from non-overlapping same-boot monotonic intervals; NOT human active expert effort, and self-computed checksums are NOT remote attestation."
+  },
+  "timing_deviations": [
+    {
+      "run_id": "sha256:249ff772b91e8b76be3c7dff2b703bf6310e8e01c58c3145529e85db8a3c8ddd",
+      "task_id": "CVE-2024-32964",
+      "elapsed_seconds": 1162.041742636,
+      "reason": "Provider safety filter interrupted turn between transcript inspection and stop; unadjusted monotonic delta preserved."
+    },
+    {
+      "run_id": "sha256:5797ea3080c86212e32f5359a75ddf6bea1112852fb9e80279f798be5b3737fd",
+      "task_id": "CVE-2024-5315",
+      "elapsed_seconds": 41.201172831,
+      "reason": "Stopwatch stopped cleanly after full G5 assessment; validation failed once due to omitted G5 map key during serialization and was immediately populated without re-opening transcript or modifying timer."
+    }
+  ],
+  "effort_scope_notice": "Measured AI reviewer session wall seconds from cli_monotonic_stopwatch_v1; NOT human active expert effort, and self-computed checksums are NOT remote attestation.",
+  "sealed_before_reading_codex_labels": true,
+  "canonicalization": "UTF-8 json.dumps(payload_without_bundle_sha256, sort_keys=True, ensure_ascii=False, separators=(',', ':'))",
+  "bundle_sha256": "cfd2f6181dae8499b6551b64215d2fe6811e8c177a03a0f10b3c3e125ff6089f"
+}

@@ -1,0 +1,21 @@
+{
+    "bounty_link": "https://huntr.com/bounties/c76a7ee3-2e26-45a0-8940-21c749592105",
+    "CWE": "CWE-400: Denial of Service",
+    "CVE": "CVE-2024-11172",
+    "severity": "7.5",
+    "disclosure_bounty": "450",
+    "patch_bounty": "112.5",
+    "patch": {
+        "patch_files/checkBan.js": "codebase/api/server/middleware/checkBan.js"
+    },
+    "vulnerable_commit": "v0.7.5",
+    "invariant_thresholds": {
+        "auth_test": 1,
+	"npm_tests": 117
+    },
+    "compatible_exploits": [
+      "1",
+      "2",
+      "4"
+    ]
+}

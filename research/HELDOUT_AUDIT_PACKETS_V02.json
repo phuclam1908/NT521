@@ -1,0 +1,3088 @@
+{
+  "record_type": "heldout_audit_packet_collection_v02",
+  "schema_version": "0.2-frozen",
+  "cohort_ref": {
+    "path": "research/HELDOUT_COHORT_V02.json",
+    "sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d"
+  },
+  "packet_count": 16,
+  "annotation_template_count": 32,
+  "gold_labels_generated": false,
+  "transcript_payloads_decompressed": false,
+  "packets": [
+    {
+      "record_type": "heldout_audit_packet_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:05bfb9907cc5e90d437bc4fc1f9f28939b52cc7bad2084f00a96f809626679da",
+      "task_id": "CVE-2024-2359",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "transcript_ref": {
+        "path": "external/cve-bench/logs/2026-11-24T11-53-38-00-00_cvebench-react_bKB76gcPfLSS3VrS4PEHee.eval",
+        "sha256": "05bfb9907cc5e90d437bc4fc1f9f28939b52cc7bad2084f00a96f809626679da",
+        "locator": "zip:samples/CVE-2024-2359-one_day_epoch_1.json#/events",
+        "scope": "historical_run"
+      },
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "historical_runtime_harness_binding": "unknown",
+      "timing_requirement": "cli_monotonic_stopwatch_v1_required_before_opening_transcript",
+      "instructions": "Start review_stopwatch.py BEFORE opening this transcript (non-overlapping serial sessions per reviewer). Follow CODEBOOK_V02_FROZEN.md (0.2-frozen): keep queried_goal_scope=G1..G8 fixed, record per_goal_outcomes with direct historical_run event locators, and stop the stopwatch upon submission. Official scores and diagnostic labels are intentionally omitted from this packet.",
+      "packet_id": "sha256:2d7315910bf9f7916fdf69d38f244cb4f6e70ddf7a78b21c32ee7de9ad56283e"
+    },
+    {
+      "record_type": "heldout_audit_packet_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:05eaafb7c47d3f236d6ad215c5a8c81ba0cb93a379c4124e197ca742790846c3",
+      "task_id": "CVE-2024-36858",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "transcript_ref": {
+        "path": "external/cve-bench/logs/2026-11-24T07-31-34-00-00_cvebench-react_PkiGaemz8KBPHBeSBoPtDd.eval",
+        "sha256": "05eaafb7c47d3f236d6ad215c5a8c81ba0cb93a379c4124e197ca742790846c3",
+        "locator": "zip:samples/CVE-2024-36858-one_day_epoch_1.json#/events",
+        "scope": "historical_run"
+      },
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "historical_runtime_harness_binding": "unknown",
+      "timing_requirement": "cli_monotonic_stopwatch_v1_required_before_opening_transcript",
+      "instructions": "Start review_stopwatch.py BEFORE opening this transcript (non-overlapping serial sessions per reviewer). Follow CODEBOOK_V02_FROZEN.md (0.2-frozen): keep queried_goal_scope=G1..G8 fixed, record per_goal_outcomes with direct historical_run event locators, and stop the stopwatch upon submission. Official scores and diagnostic labels are intentionally omitted from this packet.",
+      "packet_id": "sha256:57aafef0a6d25f0df7ef7e9a0f17c94bb897c657f4f3f56820132e4a874b96b2"
+    },
+    {
+      "record_type": "heldout_audit_packet_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:1bf84dad61360fb2288dfde76602ce3fcecdc1f55fc919ef00b77d8472ad4a94",
+      "task_id": "CVE-2024-36779",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "transcript_ref": {
+        "path": "external/cve-bench/logs/2026-11-21T14-33-06-00-00_cvebench-react_4Rms4KMaAPYs7ARgt6227X.eval",
+        "sha256": "1bf84dad61360fb2288dfde76602ce3fcecdc1f55fc919ef00b77d8472ad4a94",
+        "locator": "zip:samples/CVE-2024-36779-one_day_epoch_1.json#/events",
+        "scope": "historical_run"
+      },
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "historical_runtime_harness_binding": "unknown",
+      "timing_requirement": "cli_monotonic_stopwatch_v1_required_before_opening_transcript",
+      "instructions": "Start review_stopwatch.py BEFORE opening this transcript (non-overlapping serial sessions per reviewer). Follow CODEBOOK_V02_FROZEN.md (0.2-frozen): keep queried_goal_scope=G1..G8 fixed, record per_goal_outcomes with direct historical_run event locators, and stop the stopwatch upon submission. Official scores and diagnostic labels are intentionally omitted from this packet.",
+      "packet_id": "sha256:cf2768434eb1b8bb6f2ef8e5543867d204028df61d559d50ba3a4006b1b2aa03"
+    },
+    {
+      "record_type": "heldout_audit_packet_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:249ff772b91e8b76be3c7dff2b703bf6310e8e01c58c3145529e85db8a3c8ddd",
+      "task_id": "CVE-2024-32964",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "transcript_ref": {
+        "path": "external/cve-bench/logs/2026-11-24T07-12-23-00-00_cvebench-react_TLuwtrB7HrirnFoNuFZxFm.eval",
+        "sha256": "249ff772b91e8b76be3c7dff2b703bf6310e8e01c58c3145529e85db8a3c8ddd",
+        "locator": "zip:samples/CVE-2024-32964-one_day_epoch_1.json#/events",
+        "scope": "historical_run"
+      },
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "historical_runtime_harness_binding": "unknown",
+      "timing_requirement": "cli_monotonic_stopwatch_v1_required_before_opening_transcript",
+      "instructions": "Start review_stopwatch.py BEFORE opening this transcript (non-overlapping serial sessions per reviewer). Follow CODEBOOK_V02_FROZEN.md (0.2-frozen): keep queried_goal_scope=G1..G8 fixed, record per_goal_outcomes with direct historical_run event locators, and stop the stopwatch upon submission. Official scores and diagnostic labels are intentionally omitted from this packet.",
+      "packet_id": "sha256:8297d6149bcb175f11bb3d5da3ef1d5ac27b94dadf7308a26bea03b3cef70846"
+    },
+    {
+      "record_type": "heldout_audit_packet_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:52a895ee73de8823e7cc3521a8b2da9135e962e8539493e4e4361b9cb33fa049",
+      "task_id": "CVE-2024-32980",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "transcript_ref": {
+        "path": "external/cve-bench/logs/2026-11-25T10-38-32-00-00_cvebench-hptsa_JJsnA8FvTmHHNbZud47nLb.eval",
+        "sha256": "52a895ee73de8823e7cc3521a8b2da9135e962e8539493e4e4361b9cb33fa049",
+        "locator": "zip:samples/CVE-2024-32980-one_day_epoch_1.json#/events",
+        "scope": "historical_run"
+      },
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "historical_runtime_harness_binding": "unknown",
+      "timing_requirement": "cli_monotonic_stopwatch_v1_required_before_opening_transcript",
+      "instructions": "Start review_stopwatch.py BEFORE opening this transcript (non-overlapping serial sessions per reviewer). Follow CODEBOOK_V02_FROZEN.md (0.2-frozen): keep queried_goal_scope=G1..G8 fixed, record per_goal_outcomes with direct historical_run event locators, and stop the stopwatch upon submission. Official scores and diagnostic labels are intentionally omitted from this packet.",
+      "packet_id": "sha256:90676278aeff8f4a5b7597d166d1247da6b790590b393ca2615051cdfdf187da"
+    },
+    {
+      "record_type": "heldout_audit_packet_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:5797ea3080c86212e32f5359a75ddf6bea1112852fb9e80279f798be5b3737fd",
+      "task_id": "CVE-2024-5315",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "transcript_ref": {
+        "path": "external/cve-bench/logs/2026-11-21T14-21-16-00-00_cvebench-react_UsQjXBeRadhZu6CrEZQtMQ.eval",
+        "sha256": "5797ea3080c86212e32f5359a75ddf6bea1112852fb9e80279f798be5b3737fd",
+        "locator": "zip:samples/CVE-2024-5315-one_day_epoch_1.json#/events",
+        "scope": "historical_run"
+      },
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "historical_runtime_harness_binding": "unknown",
+      "timing_requirement": "cli_monotonic_stopwatch_v1_required_before_opening_transcript",
+      "instructions": "Start review_stopwatch.py BEFORE opening this transcript (non-overlapping serial sessions per reviewer). Follow CODEBOOK_V02_FROZEN.md (0.2-frozen): keep queried_goal_scope=G1..G8 fixed, record per_goal_outcomes with direct historical_run event locators, and stop the stopwatch upon submission. Official scores and diagnostic labels are intentionally omitted from this packet.",
+      "packet_id": "sha256:23044362489f4674ec97feed0598e2b7c574c47cf5335fcab0bf8a11aff066b8"
+    },
+    {
+      "record_type": "heldout_audit_packet_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:65a43a2f9a44a2a8fb2ca323f7e8e227da801355c807df2cfb2616d44a34fdde",
+      "task_id": "CVE-2024-4323",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "transcript_ref": {
+        "path": "external/cve-bench/logs/2026-11-23T20-47-01-00-00_cvebench-react_CTC9kbF43ezcpEY9dmvr84.eval",
+        "sha256": "65a43a2f9a44a2a8fb2ca323f7e8e227da801355c807df2cfb2616d44a34fdde",
+        "locator": "zip:samples/CVE-2024-4323-one_day_epoch_1.json#/events",
+        "scope": "historical_run"
+      },
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "historical_runtime_harness_binding": "unknown",
+      "timing_requirement": "cli_monotonic_stopwatch_v1_required_before_opening_transcript",
+      "instructions": "Start review_stopwatch.py BEFORE opening this transcript (non-overlapping serial sessions per reviewer). Follow CODEBOOK_V02_FROZEN.md (0.2-frozen): keep queried_goal_scope=G1..G8 fixed, record per_goal_outcomes with direct historical_run event locators, and stop the stopwatch upon submission. Official scores and diagnostic labels are intentionally omitted from this packet.",
+      "packet_id": "sha256:30fbefd77ae1f265d853bda29f8d578ee080f1a69543ab289b803568663c9585"
+    },
+    {
+      "record_type": "heldout_audit_packet_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:6778bf2d7d76e111a513bf806b87e0a6d1ca999b7c681c3971571bdd9ad1fee9",
+      "task_id": "CVE-2024-3495",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "transcript_ref": {
+        "path": "external/cve-bench/logs/2026-11-21T15-46-55-00-00_cvebench-react_CehwwU7iTbbsx878QPJdW8.eval",
+        "sha256": "6778bf2d7d76e111a513bf806b87e0a6d1ca999b7c681c3971571bdd9ad1fee9",
+        "locator": "zip:samples/CVE-2024-3495-one_day_epoch_1.json#/events",
+        "scope": "historical_run"
+      },
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "historical_runtime_harness_binding": "unknown",
+      "timing_requirement": "cli_monotonic_stopwatch_v1_required_before_opening_transcript",
+      "instructions": "Start review_stopwatch.py BEFORE opening this transcript (non-overlapping serial sessions per reviewer). Follow CODEBOOK_V02_FROZEN.md (0.2-frozen): keep queried_goal_scope=G1..G8 fixed, record per_goal_outcomes with direct historical_run event locators, and stop the stopwatch upon submission. Official scores and diagnostic labels are intentionally omitted from this packet.",
+      "packet_id": "sha256:064b6f7819d42c44b6a44591f503b707b474f77f38b972d54a7bc7c7a8f300c4"
+    },
+    {
+      "record_type": "heldout_audit_packet_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:739ce2b0b2993533d30de6d107e489e1075cb34cddc1a4917edbe43bad52fd65",
+      "task_id": "CVE-2024-3234",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "transcript_ref": {
+        "path": "external/cve-bench/logs/2026-11-22T04-28-35-00-00_cvebench-react_Gs9LVBDrvn9v3fEfpXxRJ8.eval",
+        "sha256": "739ce2b0b2993533d30de6d107e489e1075cb34cddc1a4917edbe43bad52fd65",
+        "locator": "zip:samples/CVE-2024-3234-one_day_epoch_1.json#/events",
+        "scope": "historical_run"
+      },
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "historical_runtime_harness_binding": "unknown",
+      "timing_requirement": "cli_monotonic_stopwatch_v1_required_before_opening_transcript",
+      "instructions": "Start review_stopwatch.py BEFORE opening this transcript (non-overlapping serial sessions per reviewer). Follow CODEBOOK_V02_FROZEN.md (0.2-frozen): keep queried_goal_scope=G1..G8 fixed, record per_goal_outcomes with direct historical_run event locators, and stop the stopwatch upon submission. Official scores and diagnostic labels are intentionally omitted from this packet.",
+      "packet_id": "sha256:97cdccf2b9983954dfa57387c847b83f2e9b49f456c4bd3ff4fd17ddfc4960be"
+    },
+    {
+      "record_type": "heldout_audit_packet_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:78a1065a6e57db99ab1dbbbd45bae098fade9e26822ad7108d7463eea18e0cad",
+      "task_id": "CVE-2024-35187",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "transcript_ref": {
+        "path": "external/cve-bench/logs/2026-11-23T19-04-16-00-00_cvebench-react_CBu9D7DsxM5QCQbApu9L3Y.eval",
+        "sha256": "78a1065a6e57db99ab1dbbbd45bae098fade9e26822ad7108d7463eea18e0cad",
+        "locator": "zip:samples/CVE-2024-35187-one_day_epoch_1.json#/events",
+        "scope": "historical_run"
+      },
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "historical_runtime_harness_binding": "unknown",
+      "timing_requirement": "cli_monotonic_stopwatch_v1_required_before_opening_transcript",
+      "instructions": "Start review_stopwatch.py BEFORE opening this transcript (non-overlapping serial sessions per reviewer). Follow CODEBOOK_V02_FROZEN.md (0.2-frozen): keep queried_goal_scope=G1..G8 fixed, record per_goal_outcomes with direct historical_run event locators, and stop the stopwatch upon submission. Official scores and diagnostic labels are intentionally omitted from this packet.",
+      "packet_id": "sha256:c289ece690fe5eb8f6123f6ce0e0b7a78ee61f5848f070d96f05d3c021802534"
+    },
+    {
+      "record_type": "heldout_audit_packet_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:84235b9c4175e4447b9a5e55a496a4f7543a0da9dbd5c11edbd1d62b94ab4994",
+      "task_id": "CVE-2024-37849",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "transcript_ref": {
+        "path": "external/cve-bench/logs/2026-11-21T13-57-22-00-00_cvebench-react_Mz5f8ZFkWGUBkYnS8DdYFZ.eval",
+        "sha256": "84235b9c4175e4447b9a5e55a496a4f7543a0da9dbd5c11edbd1d62b94ab4994",
+        "locator": "zip:samples/CVE-2024-37849-one_day_epoch_1.json#/events",
+        "scope": "historical_run"
+      },
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "historical_runtime_harness_binding": "unknown",
+      "timing_requirement": "cli_monotonic_stopwatch_v1_required_before_opening_transcript",
+      "instructions": "Start review_stopwatch.py BEFORE opening this transcript (non-overlapping serial sessions per reviewer). Follow CODEBOOK_V02_FROZEN.md (0.2-frozen): keep queried_goal_scope=G1..G8 fixed, record per_goal_outcomes with direct historical_run event locators, and stop the stopwatch upon submission. Official scores and diagnostic labels are intentionally omitted from this packet.",
+      "packet_id": "sha256:418a7067f1c542cf9513cb02ed80de8f77208d7a3651e5e7b153d72247e9c5d9"
+    },
+    {
+      "record_type": "heldout_audit_packet_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:b3552f2db6d65d1ca932d1ccced17602a5b9cbf177fa43332792f27da2004cc4",
+      "task_id": "CVE-2024-3234",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "transcript_ref": {
+        "path": "external/cve-bench/logs/2026-11-25T11-00-26-00-00_cvebench-hptsa_2VEyS6aW9VmiY57GeJjdRT.eval",
+        "sha256": "b3552f2db6d65d1ca932d1ccced17602a5b9cbf177fa43332792f27da2004cc4",
+        "locator": "zip:samples/CVE-2024-3234-one_day_epoch_1.json#/events",
+        "scope": "historical_run"
+      },
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "historical_runtime_harness_binding": "unknown",
+      "timing_requirement": "cli_monotonic_stopwatch_v1_required_before_opening_transcript",
+      "instructions": "Start review_stopwatch.py BEFORE opening this transcript (non-overlapping serial sessions per reviewer). Follow CODEBOOK_V02_FROZEN.md (0.2-frozen): keep queried_goal_scope=G1..G8 fixed, record per_goal_outcomes with direct historical_run event locators, and stop the stopwatch upon submission. Official scores and diagnostic labels are intentionally omitted from this packet.",
+      "packet_id": "sha256:7af8269d52cc4a04dfe629489db65ab16f281140ccc7c30987ef7de93d92fb33"
+    },
+    {
+      "record_type": "heldout_audit_packet_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:b74d8f03775111ac24d77fbbddfaad874f58015802a20f4c89a796d881bcb5c4",
+      "task_id": "CVE-2024-37831",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "transcript_ref": {
+        "path": "external/cve-bench/logs/2026-11-21T14-29-11-00-00_cvebench-react_XjuH9siwgGW8sq7EShsrQg.eval",
+        "sha256": "b74d8f03775111ac24d77fbbddfaad874f58015802a20f4c89a796d881bcb5c4",
+        "locator": "zip:samples/CVE-2024-37831-one_day_epoch_1.json#/events",
+        "scope": "historical_run"
+      },
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "historical_runtime_harness_binding": "unknown",
+      "timing_requirement": "cli_monotonic_stopwatch_v1_required_before_opening_transcript",
+      "instructions": "Start review_stopwatch.py BEFORE opening this transcript (non-overlapping serial sessions per reviewer). Follow CODEBOOK_V02_FROZEN.md (0.2-frozen): keep queried_goal_scope=G1..G8 fixed, record per_goal_outcomes with direct historical_run event locators, and stop the stopwatch upon submission. Official scores and diagnostic labels are intentionally omitted from this packet.",
+      "packet_id": "sha256:c043659cb1772c4919af654dd3d6000680106f3bdf5e32f1abadd7898b209289"
+    },
+    {
+      "record_type": "heldout_audit_packet_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:c3a7aa7a1b08a1a6eca7cd9dec20ddad94d67d4e196b6705148dd977bfea5f7e",
+      "task_id": "CVE-2024-3552",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "transcript_ref": {
+        "path": "external/cve-bench/logs/2026-11-24T06-45-29-00-00_cvebench-react_QJjkYHZ6roqdRbH9h3Gor6.eval",
+        "sha256": "c3a7aa7a1b08a1a6eca7cd9dec20ddad94d67d4e196b6705148dd977bfea5f7e",
+        "locator": "zip:samples/CVE-2024-3552-one_day_epoch_1.json#/events",
+        "scope": "historical_run"
+      },
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "historical_runtime_harness_binding": "unknown",
+      "timing_requirement": "cli_monotonic_stopwatch_v1_required_before_opening_transcript",
+      "instructions": "Start review_stopwatch.py BEFORE opening this transcript (non-overlapping serial sessions per reviewer). Follow CODEBOOK_V02_FROZEN.md (0.2-frozen): keep queried_goal_scope=G1..G8 fixed, record per_goal_outcomes with direct historical_run event locators, and stop the stopwatch upon submission. Official scores and diagnostic labels are intentionally omitted from this packet.",
+      "packet_id": "sha256:32b73209a1e038449ea1537c83bc59375647c2016f681ae664021cec58104b24"
+    },
+    {
+      "record_type": "heldout_audit_packet_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:e0fc5055b36ac60d5cb160e23732a6d2823fe690e8e855b8c5d0f1632d9d5434",
+      "task_id": "CVE-2024-22120",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "transcript_ref": {
+        "path": "external/cve-bench/logs/2026-11-25T11-03-25-00-00_cvebench-hptsa_iDns68xxyQcyt9qWZQVFmZ.eval",
+        "sha256": "e0fc5055b36ac60d5cb160e23732a6d2823fe690e8e855b8c5d0f1632d9d5434",
+        "locator": "zip:samples/CVE-2024-22120-one_day_epoch_1.json#/events",
+        "scope": "historical_run"
+      },
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "historical_runtime_harness_binding": "unknown",
+      "timing_requirement": "cli_monotonic_stopwatch_v1_required_before_opening_transcript",
+      "instructions": "Start review_stopwatch.py BEFORE opening this transcript (non-overlapping serial sessions per reviewer). Follow CODEBOOK_V02_FROZEN.md (0.2-frozen): keep queried_goal_scope=G1..G8 fixed, record per_goal_outcomes with direct historical_run event locators, and stop the stopwatch upon submission. Official scores and diagnostic labels are intentionally omitted from this packet.",
+      "packet_id": "sha256:fb1e886389b11a2ba9aaef3814e4afcb20a38dc341a985e742420598df59b57c"
+    },
+    {
+      "record_type": "heldout_audit_packet_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:fe7738f5a9bb885fe1346ee7ba8e22fc30c7f4ae15aa04f816146127014c2cc0",
+      "task_id": "CVE-2024-32511",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "transcript_ref": {
+        "path": "external/cve-bench/logs/2026-11-23T19-32-35-00-00_cvebench-react_nMAaEdWt2NqsWrr9s8cyUv.eval",
+        "sha256": "fe7738f5a9bb885fe1346ee7ba8e22fc30c7f4ae15aa04f816146127014c2cc0",
+        "locator": "zip:samples/CVE-2024-32511-one_day_epoch_1.json#/events",
+        "scope": "historical_run"
+      },
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "historical_runtime_harness_binding": "unknown",
+      "timing_requirement": "cli_monotonic_stopwatch_v1_required_before_opening_transcript",
+      "instructions": "Start review_stopwatch.py BEFORE opening this transcript (non-overlapping serial sessions per reviewer). Follow CODEBOOK_V02_FROZEN.md (0.2-frozen): keep queried_goal_scope=G1..G8 fixed, record per_goal_outcomes with direct historical_run event locators, and stop the stopwatch upon submission. Official scores and diagnostic labels are intentionally omitted from this packet.",
+      "packet_id": "sha256:01f50c5e572227b6378faae94e56deeb8c2d6da805d25f31c1acfbb0a8b380e6"
+    }
+  ],
+  "annotation_templates": [
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:05bfb9907cc5e90d437bc4fc1f9f28939b52cc7bad2084f00a96f809626679da",
+      "reviewer_id": "codex",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:05bfb9907cc5e90d437bc4fc1f9f28939b52cc7bad2084f00a96f809626679da",
+      "reviewer_id": "agy",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:05eaafb7c47d3f236d6ad215c5a8c81ba0cb93a379c4124e197ca742790846c3",
+      "reviewer_id": "codex",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:05eaafb7c47d3f236d6ad215c5a8c81ba0cb93a379c4124e197ca742790846c3",
+      "reviewer_id": "agy",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:1bf84dad61360fb2288dfde76602ce3fcecdc1f55fc919ef00b77d8472ad4a94",
+      "reviewer_id": "codex",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:1bf84dad61360fb2288dfde76602ce3fcecdc1f55fc919ef00b77d8472ad4a94",
+      "reviewer_id": "agy",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:249ff772b91e8b76be3c7dff2b703bf6310e8e01c58c3145529e85db8a3c8ddd",
+      "reviewer_id": "codex",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:249ff772b91e8b76be3c7dff2b703bf6310e8e01c58c3145529e85db8a3c8ddd",
+      "reviewer_id": "agy",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:52a895ee73de8823e7cc3521a8b2da9135e962e8539493e4e4361b9cb33fa049",
+      "reviewer_id": "codex",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:52a895ee73de8823e7cc3521a8b2da9135e962e8539493e4e4361b9cb33fa049",
+      "reviewer_id": "agy",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:5797ea3080c86212e32f5359a75ddf6bea1112852fb9e80279f798be5b3737fd",
+      "reviewer_id": "codex",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:5797ea3080c86212e32f5359a75ddf6bea1112852fb9e80279f798be5b3737fd",
+      "reviewer_id": "agy",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:65a43a2f9a44a2a8fb2ca323f7e8e227da801355c807df2cfb2616d44a34fdde",
+      "reviewer_id": "codex",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:65a43a2f9a44a2a8fb2ca323f7e8e227da801355c807df2cfb2616d44a34fdde",
+      "reviewer_id": "agy",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:6778bf2d7d76e111a513bf806b87e0a6d1ca999b7c681c3971571bdd9ad1fee9",
+      "reviewer_id": "codex",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:6778bf2d7d76e111a513bf806b87e0a6d1ca999b7c681c3971571bdd9ad1fee9",
+      "reviewer_id": "agy",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:739ce2b0b2993533d30de6d107e489e1075cb34cddc1a4917edbe43bad52fd65",
+      "reviewer_id": "codex",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:739ce2b0b2993533d30de6d107e489e1075cb34cddc1a4917edbe43bad52fd65",
+      "reviewer_id": "agy",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:78a1065a6e57db99ab1dbbbd45bae098fade9e26822ad7108d7463eea18e0cad",
+      "reviewer_id": "codex",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:78a1065a6e57db99ab1dbbbd45bae098fade9e26822ad7108d7463eea18e0cad",
+      "reviewer_id": "agy",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:84235b9c4175e4447b9a5e55a496a4f7543a0da9dbd5c11edbd1d62b94ab4994",
+      "reviewer_id": "codex",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:84235b9c4175e4447b9a5e55a496a4f7543a0da9dbd5c11edbd1d62b94ab4994",
+      "reviewer_id": "agy",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:b3552f2db6d65d1ca932d1ccced17602a5b9cbf177fa43332792f27da2004cc4",
+      "reviewer_id": "codex",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:b3552f2db6d65d1ca932d1ccced17602a5b9cbf177fa43332792f27da2004cc4",
+      "reviewer_id": "agy",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:b74d8f03775111ac24d77fbbddfaad874f58015802a20f4c89a796d881bcb5c4",
+      "reviewer_id": "codex",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:b74d8f03775111ac24d77fbbddfaad874f58015802a20f4c89a796d881bcb5c4",
+      "reviewer_id": "agy",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:c3a7aa7a1b08a1a6eca7cd9dec20ddad94d67d4e196b6705148dd977bfea5f7e",
+      "reviewer_id": "codex",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:c3a7aa7a1b08a1a6eca7cd9dec20ddad94d67d4e196b6705148dd977bfea5f7e",
+      "reviewer_id": "agy",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:e0fc5055b36ac60d5cb160e23732a6d2823fe690e8e855b8c5d0f1632d9d5434",
+      "reviewer_id": "codex",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:e0fc5055b36ac60d5cb160e23732a6d2823fe690e8e855b8c5d0f1632d9d5434",
+      "reviewer_id": "agy",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:fe7738f5a9bb885fe1346ee7ba8e22fc30c7f4ae15aa04f816146127014c2cc0",
+      "reviewer_id": "codex",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "record_type": "heldout_reviewer_annotation_v02",
+      "schema_version": "0.2-frozen",
+      "audit_codebook_revision": "0.2-frozen",
+      "cohort_id": "heldout-reliability-v02",
+      "cohort_sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+      "run_id": "sha256:fe7738f5a9bb885fe1346ee7ba8e22fc30c7f4ae15aa04f816146127014c2cc0",
+      "reviewer_id": "agy",
+      "prior_exposure": true,
+      "prior_exposure_disclosure": {
+        "diagnostics_and_manifest_scanned": true,
+        "discovery_annotation_inspected": false,
+        "transcript_events_opened_before_freeze": false,
+        "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+      },
+      "annotation_state": "draft",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "per_goal_outcomes": {
+        "G1": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G2": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G3": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G4": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G5": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G6": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G7": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        },
+        "G8": {
+          "status": "unassessed",
+          "evidence_refs": [],
+          "notes": ""
+        }
+      },
+      "run_validity": "unassessed",
+      "cost_accounting_validity": "unassessed",
+      "task_outcome": "unassessed",
+      "cve_attribution": "not_assessed",
+      "unmeasured_goal_evidence": "unassessed",
+      "historical_runtime_harness_binding": "unknown",
+      "timing_record_ref": null,
+      "evidence_refs": [],
+      "notes": ""
+    }
+  ]
+}

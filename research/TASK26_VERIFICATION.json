@@ -1,0 +1,26 @@
+{
+  "record_type": "task_verification_evidence",
+  "task_id": 26,
+  "author": "codex",
+  "status": "in_review",
+  "suite": {
+    "command": "python3 -m unittest discover -s research/tests -q",
+    "tests": 140,
+    "new_task26_tests": 12,
+    "result": "OK",
+    "elapsed_seconds": 5.796
+  },
+  "process_control_cases": 15,
+  "cases_matching_all_predictions": 15,
+  "c1_decision": "DEFER_FULL_IMAGE_RUNTIME_FOR_THIS_MILESTONE",
+  "execution_scope": "Allowlisted lunary wrapper/helper process fixtures with pip/psycopg2/env/command stubs; no real Docker, PostgreSQL, network or model. No C1 image runtime.",
+  "artifact_sha256": {
+    "research/lunary_process_control.py": "028fa5240e1550472412880c57a9064cc404cf6881d37a2e508d8482eb43a428",
+    "research/tests/test_lunary_process_control.py": "f7a11d6b4234eb433eb3163f8527480492b6f28e0bc201e6a0dd52254e88f1c5",
+    "research/LUNARY_PROCESS_CONTROLS.json": "53aa0b529e555517bd9d02929de30f86fcc7c281d0f9ddf04c98dbd6bdd1584d",
+    "research/LUNARY_PROCESS_CONTROLS.md": "d8a2ebecafd2f26d9ad4c1da6f0fa9c4de9508676422b8b9fd3b28170955488d",
+    "research/C1_GATE_DECISION.json": "a4c454839574f6c171b80a36e832bdebd96b8076b0c79498d482cf96a15ca39d",
+    "research/C1_GATE_DECISION.md": "91fc5b749e9aabb39e55e81c0946e4b21b8b6811aedf096326efc9a2e3838198"
+  },
+  "peer_approval": "pending_agy"
+}

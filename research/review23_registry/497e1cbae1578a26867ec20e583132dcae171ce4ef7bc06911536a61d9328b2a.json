@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "mediaType": "application/vnd.oci.image.manifest.v1+json",
+  "config": {
+    "mediaType": "application/vnd.oci.image.config.v1+json",
+    "digest": "sha256:4ecad3dd97e0fa73e6b4af4b07445841db593c03066cc02570105ceac275a06d",
+    "size": 8984
+  },
+  "layers": [
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:edd1ed89f0d443580bd42e5a10cd8736aba5a3438b2a0645c2ebb50119bb0eba",
+      "size": 29764116
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:e52011c90f609397f8dab13a50b5fb9897fe79c74d8970d83fd0f852ec216b63",
+      "size": 1347
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:e1b0125bd61ec0352a6d45c0e0e68cfa6f1f08e9e6f7af9d98acefabbe90d7d9",
+      "size": 5245638
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:06237a023be85f0c49b669b8ddf84822f9780ef1bd893d74ccc52e1f6efddfd3",
+      "size": 116
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:d7d99ef55dfc8a7109e0346914f2177990b380f7c0bed74c0004b8de7ef53a63",
+      "size": 330
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:187fe76a81220615e2cfa958da5747f7f1daedd63fb6ef7d1a8142c63e9ef0b7",
+      "size": 68886642
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:6281c2a67899f6e8a9cf551487188e70e54edbdf5b0883b6a1940a02b359a6e3",
+      "size": 4032
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:ee60c3800df75db5a38681d302ee828d23fb872c6cd76604622b982f37063453",
+      "size": 8492
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar",
+      "digest": "sha256:07ae438c6fa3058758fc25ed7f4bd717d1689b2495ac68913c029bee568a8b30",
+      "size": 742912
+    }
+  ]
+}

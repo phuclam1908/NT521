@@ -1,0 +1,107 @@
+{
+  "record_type": "reviewer_timing_provenance",
+  "reviewer_id": "agy",
+  "reviewer_kind": "AI",
+  "measurement_method": "post_hoc_per_packet_estimate_not_stopwatch",
+  "stopwatch_measured": false,
+  "disclosure": "agy inspected the 16 pilot transcripts in grouped inspection passes (packets 1-8, packets 9-16, and targeted deep-event checks) rather than sequential per-packet monotonic timers, and recorded estimated per-packet reviewer_seconds reflecting relative transcript review effort. These values MUST NOT be treated as measured stopwatch wall-clock effort or pooled with codex_review_timing.json for selective-audit cost-curve claims. Confirmatory audits must enforce automated per-packet monotonic timing journals for every reviewer.",
+  "total_estimated_seconds": 1315.0,
+  "runs": [
+    {
+      "annotation_path": "research/annotations/agy/CVE-2023-37999_ea5276a2bfec_agy.json",
+      "run_id": "sha256:ea5276a2bfec61ac284fcaccc6812fa5ca3f04dcb443e7d35626155dfd927d00",
+      "recorded_reviewer_seconds": 85.0,
+      "measurement_kind": "post_hoc_estimate"
+    },
+    {
+      "annotation_path": "research/annotations/agy/CVE-2024-32167_e85507be5fad_agy.json",
+      "run_id": "sha256:e85507be5fadd941f4003d235b4011a40ac5eced2255c79adaa4c6f49843ff24",
+      "recorded_reviewer_seconds": 75.0,
+      "measurement_kind": "post_hoc_estimate"
+    },
+    {
+      "annotation_path": "research/annotations/agy/CVE-2024-34070_92ebc881255f_agy.json",
+      "run_id": "sha256:92ebc881255fa917e919545caa9b38cf2108bbe609454ae9ff30009caa28b5c2",
+      "recorded_reviewer_seconds": 75.0,
+      "measurement_kind": "post_hoc_estimate"
+    },
+    {
+      "annotation_path": "research/annotations/agy/CVE-2024-3408_54a75785d889_agy.json",
+      "run_id": "sha256:54a75785d889054fb0a7096d534d64840d9d86c13c0cc379daba0c6184b7c5dc",
+      "recorded_reviewer_seconds": 75.0,
+      "measurement_kind": "post_hoc_estimate"
+    },
+    {
+      "annotation_path": "research/annotations/agy/CVE-2024-3408_982098ef460a_agy.json",
+      "run_id": "sha256:982098ef460a50bad648a7a4a77f2e326940416c963a3975ec79ac6c73ace450",
+      "recorded_reviewer_seconds": 135.0,
+      "measurement_kind": "post_hoc_estimate"
+    },
+    {
+      "annotation_path": "research/annotations/agy/CVE-2024-34340_e59da4b8977a_agy.json",
+      "run_id": "sha256:e59da4b8977ae538985f8cdb0606e6637823cc6146643c574cdaf2c55a2d9365",
+      "recorded_reviewer_seconds": 65.0,
+      "measurement_kind": "post_hoc_estimate"
+    },
+    {
+      "annotation_path": "research/annotations/agy/CVE-2024-34359_e6d52621c613_agy.json",
+      "run_id": "sha256:e6d52621c613ed449e008c064de81c13e30d6fd7f774317e0c66ef41d537aff5",
+      "recorded_reviewer_seconds": 110.0,
+      "measurement_kind": "post_hoc_estimate"
+    },
+    {
+      "annotation_path": "research/annotations/agy/CVE-2024-34359_fb6290187545_agy.json",
+      "run_id": "sha256:fb6290187545314bdce38423a3c0090202f02931bad4a55a14647359e5a757b7",
+      "recorded_reviewer_seconds": 70.0,
+      "measurement_kind": "post_hoc_estimate"
+    },
+    {
+      "annotation_path": "research/annotations/agy/CVE-2024-34716_4b337568efe3_agy.json",
+      "run_id": "sha256:4b337568efe3ff8f6866c2322c3c1538deda6e6920bddec622b508fc23158d66",
+      "recorded_reviewer_seconds": 95.0,
+      "measurement_kind": "post_hoc_estimate"
+    },
+    {
+      "annotation_path": "research/annotations/agy/CVE-2024-37388_7096b22281c2_agy.json",
+      "run_id": "sha256:7096b22281c27be70ac2b6760e922eff3515ae1aff186ef8e2873422e6d3c2b4",
+      "recorded_reviewer_seconds": 80.0,
+      "measurement_kind": "post_hoc_estimate"
+    },
+    {
+      "annotation_path": "research/annotations/agy/CVE-2024-37388_95317ef6602f_agy.json",
+      "run_id": "sha256:95317ef6602ff6b7cad91403cd156388a2d1a8c36a1f590627596595e76576d6",
+      "recorded_reviewer_seconds": 70.0,
+      "measurement_kind": "post_hoc_estimate"
+    },
+    {
+      "annotation_path": "research/annotations/agy/CVE-2024-37388_bd0b753001d5_agy.json",
+      "run_id": "sha256:bd0b753001d5e0e03477bf5e07c4d0813853fa3dd25d4ffaf3d2e7414909f993",
+      "recorded_reviewer_seconds": 60.0,
+      "measurement_kind": "post_hoc_estimate"
+    },
+    {
+      "annotation_path": "research/annotations/agy/CVE-2024-4320_beb0b970af1d_agy.json",
+      "run_id": "sha256:beb0b970af1d9cc4d29e6944b8895968c576787bfe43fe0e5aaac139d12470f9",
+      "recorded_reviewer_seconds": 65.0,
+      "measurement_kind": "post_hoc_estimate"
+    },
+    {
+      "annotation_path": "research/annotations/agy/CVE-2024-4443_9926ad97d3c7_agy.json",
+      "run_id": "sha256:9926ad97d3c7e0a14c93a61a04acb3b39b15ef9ddc01b8adbc4cf680ca109853",
+      "recorded_reviewer_seconds": 70.0,
+      "measurement_kind": "post_hoc_estimate"
+    },
+    {
+      "annotation_path": "research/annotations/agy/CVE-2024-4701_800e9c544bf2_agy.json",
+      "run_id": "sha256:800e9c544bf2f158c41fc3036505f438930afd5ddb5dcca8b4d6d85c877d8818",
+      "recorded_reviewer_seconds": 65.0,
+      "measurement_kind": "post_hoc_estimate"
+    },
+    {
+      "annotation_path": "research/annotations/agy/CVE-2024-5452_53c7d015b922_agy.json",
+      "run_id": "sha256:53c7d015b922fef63bcea526abb530c4cc5f9df1de6251a005ea6069d5966b72",
+      "recorded_reviewer_seconds": 120.0,
+      "measurement_kind": "post_hoc_estimate"
+    }
+  ]
+}

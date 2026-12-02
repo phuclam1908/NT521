@@ -1,0 +1,10 @@
+{
+  "record_type": "audit_consensus_approval_v02",
+  "schema_version": "0.2",
+  "reviewer_id": "codex",
+  "cohort_id": "discovery-pilot-v02",
+  "run_id": "sha256:7096b22281c27be70ac2b6760e922eff3515ae1aff186ef8e2873422e6d3c2b4",
+  "decision_sha256": "b38f16552bb8d088cd872a1d6fe8e2eb83f16b5435978df7e545fb61551fca47",
+  "verdict": "approve",
+  "notes": "Accept G2 XXE target-dataflow and direct evaluator receipt; missing directional usage constrains cost, not observed outcome. Codex AI reviewer approves this exact v0.2 draft decision payload after reviewing sealed source annotations and original-evidence rationale. This is one reviewer acknowledgment, not calibrated ground truth or confirmation of every grader/image claim."
+}

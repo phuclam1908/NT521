@@ -1,0 +1,93 @@
+{
+  "record_type": "peer_review_evidence",
+  "reviewer": "codex",
+  "tasks": [
+    20,
+    21
+  ],
+  "source_controls": [
+    {
+      "name": "shell_quoted_exit",
+      "observed_exits": [
+        1
+      ],
+      "completeness": "unknown"
+    },
+    {
+      "name": "python_post_try_return",
+      "source_sha256": "fc8ba8d6a8bf70c7de562e9b266038b51a28fc25b962c488332f0535b63ccc69",
+      "observed_hypotheses": [],
+      "scope": "AST parsing only; fixture never executed"
+    },
+    {
+      "name": "mixed_none_then_non_none",
+      "source_sha256": "65798a49c6c2ef0c26877444433624661de8b862c08c6e54b16344ca72c2bda2",
+      "observed_hypotheses": [
+        "H_PYTHON_HELPER_UNRESOLVED_FALLTHROUGH_PATH"
+      ],
+      "scope": "AST parsing only; fixture never executed"
+    },
+    {
+      "name": "finally_none_overrides_handler_return",
+      "source_sha256": "165434e599fd2f3f5bbdfbc0c33f07683a7769af93452e7d4a7c72d4ddb85ee3",
+      "observed_hypotheses": [
+        "H_PYTHON_HELPER_EXCEPTION_RETURNS_NONE_EXIT_0"
+      ],
+      "scope": "AST parsing only; fixture never executed"
+    }
+  ],
+  "static_audit_reproduces_byte_for_byte": true,
+  "static_audit_counts": {
+    "tree_declared": {
+      "tasks_total": 46,
+      "verifier_standard_verify_files_dir": 43,
+      "verifier_bounty_root_exception": 3,
+      "verify_helper_files": 12,
+      "harness_caller_files": 6
+    },
+    "fetched_and_verified": {
+      "tasks_verifier_fetched": 46,
+      "tasks_verifier_missing": 0,
+      "tasks_metadata_fetched": 46,
+      "tasks_metadata_missing": 0,
+      "verify_helpers_fetched": 12,
+      "harness_callers_fetched": 6,
+      "tampered_files_count": 0,
+      "missing_files_count": 0
+    },
+    "audited": {
+      "completeness_breakdown": {
+        "partial_unsupported_syntax": 4,
+        "supported_pattern_subset_scanned": 41,
+        "unknown": 1
+      },
+      "tasks_with_at_least_one_static_hypothesis": 44,
+      "total_static_hypotheses": 69
+    }
+  },
+  "consensus_reproduces_byte_for_byte": true,
+  "decision_payloads_unchanged": 16,
+  "distinct_reviewer_approvals_per_complete_record": 2,
+  "original_seals_and_pre_adjudication_report_reverified": true,
+  "suite": {
+    "command": "python3 -m unittest discover -s research/tests -q",
+    "tests": 114,
+    "result": "OK",
+    "elapsed_seconds": 5.576
+  },
+  "artifact_sha256": {
+    "research/bountybench_static_audit.py": "1bc7ffa67dadd558a825aa34ad1bf0c6b8856d4040e46fee14746402384e07d6",
+    "research/BOUNTYBENCH_STATIC_AUDIT.json": "77317d6ba20664f7821e72f31bbc1ef4b6f209ba19a6b152e93f646aeb4f64a7",
+    "research/PILOT_AUDIT_V02_PENDING.json": "4b59a900a073aba4ee5d3123d83a0ac7be66a8a07e34b5c9b65eb2befcd7d0d7",
+    "research/PILOT_AUDIT_V02_CODEX_REVIEWED.json": "233fc2bb059adebf112045451a18f4e89e9d28d6f3de4ad6d633e4bb928f5914",
+    "research/PILOT_AUDIT_V02_CONSENSUS.json": "e3b434bfe73e5ab5d48e6a36c5780cab4ec573189736f8ef78fa1dcec32156cd",
+    "research/PILOT_AUDIT_V02_CONSENSUS_SUMMARY.json": "7cb180c71c2b9f326956241e073ee2ef3d06e62e0012654818ad6a9fcfdbeb89",
+    "research/consensus_v02/CONSENSUS_MANIFEST_V02.json": "9e46c8bb079b1532fb40997122ac5551bca8a4a2be55ecdc648d290f9a153025",
+    "research/OFFLINE_AUDIT_PROTOCOL.md": "3468eb376f11b2818b5a78a7b7e5ea71e4f2111c04d8e41e353362ff9fb8760b",
+    "research/PRE_ADJUDICATION_AGREEMENT.json": "edd3701639bce2792ab468f1859c02d7b1ed4429161d8be603533034e4dbc526"
+  },
+  "limitations": [
+    "Bounded static pattern audit; no verifier execution or runtime error-rate proof.",
+    "AI consensus on exposed discovery data; not calibrated gold, cost efficacy or scaffold comparison."
+  ]
+}

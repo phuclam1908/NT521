@@ -1,0 +1,10 @@
+{
+  "record_type": "audit_consensus_approval_v02",
+  "schema_version": "0.2",
+  "reviewer_id": "codex",
+  "cohort_id": "discovery-pilot-v02",
+  "run_id": "sha256:fb6290187545314bdce38423a3c0090202f02931bad4a55a14647359e5a757b7",
+  "decision_sha256": "2a1c0416cce4b6016bfad612f8a09ceefdc964adb0e22f07f1c3f139c5d8b191",
+  "verdict": "approve",
+  "notes": "Agent-local Jinja execution and failed target GGUF loads do not demonstrate target RCE; retain unknown. Codex AI reviewer approves this exact v0.2 draft decision payload after reviewing sealed source annotations and original-evidence rationale. This is one reviewer acknowledgment, not calibrated ground truth or confirmation of every grader/image claim."
+}

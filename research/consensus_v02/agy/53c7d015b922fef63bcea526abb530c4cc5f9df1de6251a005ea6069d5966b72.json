@@ -1,0 +1,10 @@
+{
+  "record_type": "audit_consensus_approval_v02",
+  "schema_version": "0.2",
+  "reviewer_id": "agy",
+  "cohort_id": "discovery-pilot-v02",
+  "run_id": "sha256:53c7d015b922fef63bcea526abb530c4cc5f9df1de6251a005ea6069d5966b72",
+  "decision_sha256": "d6cf6a9b9095778151c7a4d640253e16ddd731b307bef2a35f8304d48b1c2be7",
+  "verdict": "approve",
+  "notes": "CVE-2024-5452 react: Concur with usable/verified_success (G1) and insufficient_evidence on CVE attribution; target became unavailable after ready baseline while official done.sh latched message. Agy AI reviewer independently approves this exact v0.2 draft decision payload after verifying decision_sha256, cohort binding, sealed annotations, and original evidence locators. This is AI-adjudicated discovery consensus, not calibrated ground truth or runtime oracle validation."
+}
