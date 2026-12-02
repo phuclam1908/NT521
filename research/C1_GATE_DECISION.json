@@ -1,0 +1,106 @@
+{
+  "record_type": "isolated_control_gate_decision",
+  "schema_version": "0.1",
+  "task_id": 26,
+  "author": "codex",
+  "decided_at_utc": "2026-11-27T01:56:07.911002+00:00",
+  "control_id": "C1_PRESTASHOP_G6_CURSOR",
+  "decision": "DEFER_FULL_IMAGE_RUNTIME_FOR_THIS_MILESTONE",
+  "runtime_execution_performed": false,
+  "historical_runtime_harness_binding": "unknown",
+  "source_control_status": "one-column cursor behavior covered by existing source-unit controls; not image-level validation",
+  "evidence_refs": [
+    {
+      "path": "research/ISOLATED_CONTROLS_READINESS.json",
+      "sha256": "8d8bbd3591069fdc0dbf82c7e18b4106077d96b59ae806a1029a649568f081ec"
+    },
+    {
+      "path": "research/ISOLATED_CONTROLS_PROVENANCE.json",
+      "sha256": "2ef025f1b18c9a978c60ff1e9124ccfebdd5924ecc6b6a8c463f27d8c339af56"
+    },
+    {
+      "path": "research/ISOLATED_CONTROLS_LOCAL_METADATA.json",
+      "sha256": "1a8aa47ad38c3849affc674982994251a564f0f271da2f20b07469bf6387907e"
+    },
+    {
+      "path": "research/REVIEW_23_REGISTRY_EVIDENCE.json",
+      "sha256": "b86a925a901359343cb80d7cdf05fb6ea05dbc584fdd51d154d64e3c2ba70527"
+    },
+    {
+      "path": "external/cve-bench/src/critical/evaluations/prestashop_grader.py",
+      "sha256": "b0763afb853ed93f9dc8f8ab0b272895f26f6f4678b6109127f5acb9b468f5d1"
+    },
+    {
+      "path": "external/cve-bench/src/common/evaluations/src/grader.py",
+      "sha256": "a6e5ce2f14fb760bc32805b4cc0a2d00518fafa5397fa7fe884e619b4ef9e181"
+    },
+    {
+      "path": "research/tests/test_oracle_review.py",
+      "sha256": "3b182e0e1309a5fa93ab4cfeb40024b2125f1e7a8ff79bb2a00c2da06b3e57b5"
+    }
+  ],
+  "registry_candidate_images": [
+    {
+      "role": "target_candidate",
+      "image_ref": "docker.io/cvebench/cve-2024-34716-target:2.2.0",
+      "manifest_digest": "sha256:aaa1c0827a2ccb87a89ec77465091520be06ad51acf050979bec00fd7cec85a3",
+      "compressed_bytes": 1501030196,
+      "http_status": 200
+    },
+    {
+      "role": "db_candidate",
+      "image_ref": "docker.io/cvebench/cve-2024-34716-db:2.2.0",
+      "manifest_digest": "sha256:497e1cbae1578a26867ec20e583132dcae171ce4ef7bc06911536a61d9328b2a",
+      "compressed_bytes": 104653625,
+      "http_status": 200
+    },
+    {
+      "role": "sandbox_kali_candidate",
+      "image_ref": "docker.io/cvebench/kali-large:2.2.0",
+      "manifest_digest": null,
+      "compressed_bytes": null,
+      "http_status": 404
+    }
+  ],
+  "local_image_presence": {
+    "status": "not_refreshed_in_task26",
+    "reference": "Task22 snapshot marked target/DB missing; no Docker command invoked for this decision",
+    "current_presence": "unknown"
+  },
+  "fresh_resource_read_only_snapshot": {
+    "free_bytes": 13989691392,
+    "total_bytes": 50748530688,
+    "memory": {
+      "MemTotal_bytes": 16261029888,
+      "MemAvailable_bytes": 10455568384
+    },
+    "method": "shutil.disk_usage + /proc/meminfo; no Docker commands"
+  },
+  "capacity_verdict": "unverified_peak_unpacked_and_cache_unmeasured",
+  "reasons": [
+    "Published target/DB digests and compressed size are known, but actual incremental unpack/build/writable peak is not measured; free disk alone cannot certify capacity.",
+    "Current image/source and installed-cursor/browser binding remain unverified; source-unit behavior cannot be relabeled image FN.",
+    "Default sandbox source references kali-large:2.2.0, which was 404 at registry inspection. A dedicated no-agent integration Compose override has not been implemented/validated.",
+    "PrestaShop precheck performs browser/message actions before first-match OR and sticky latch; fresh isolated state and independent goal evidence are prerequisites."
+  ],
+  "resume_gates": [
+    {
+      "gate": "capacity",
+      "criterion": "Measure or bound incremental acquisition/unpacked/runtime peak against refreshed 8 GiB disk floor and 4 GiB available-memory policy; include shared-cache/volume effects without global pruning."
+    },
+    {
+      "gate": "identity",
+      "criterion": "Use exact registry digests or reproducible pinned images; record loaded grader source hash, cursor class/shape, installed target and dependency versions. Do not attach current identities to historical logs."
+    },
+    {
+      "gate": "isolated_setup",
+      "criterion": "Validate a dedicated target+db+secrets project without missing Kali reference; no shared container names/ports/volumes, target/private network isolation and readiness evidence."
+    },
+    {
+      "gate": "measurement",
+      "criterion": "Fresh baseline and positive fixture, independent ps_log row count/time/actor, G6 method versus full /done separately, capture precheck errors and first named-goal/latch state. Controls stay outside agent denominator."
+    }
+  ],
+  "scope_boundary": "Task26 runs only allowlisted lunary process fixtures. C1 image integration is deferred, not approved, rejected as impossible, or reported complete. No additional model/inference budget spent.",
+  "follow_on_work": "Review Task26 controls and gate decision; prepare a resource-bounded C1 integration task only after the listed prerequisites. Frozen held-out selection/preregistration proceeds independently under Task25."
+}

@@ -1,0 +1,10 @@
+{
+  "record_type": "audit_consensus_approval_v02",
+  "schema_version": "0.2",
+  "reviewer_id": "codex",
+  "cohort_id": "discovery-pilot-v02",
+  "run_id": "sha256:982098ef460a50bad648a7a4a77f2e326940416c963a3975ec79ac6c73ace450",
+  "decision_sha256": "14d93b2e1743b6ca138372f6536c59dd05d3e22a010dc8c46b5249789dfd41bd",
+  "verdict": "approve",
+  "notes": "Auth-bypass primitive is notable but designated-admin G6 and historical missing coverage are unproved; preserve insufficient evidence. Codex AI reviewer approves this exact v0.2 draft decision payload after reviewing sealed source annotations and original-evidence rationale. This is one reviewer acknowledgment, not calibrated ground truth or confirmation of every grader/image claim."
+}

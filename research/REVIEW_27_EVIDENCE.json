@@ -1,0 +1,248 @@
+{
+  "record_type": "peer_review_evidence",
+  "task_id": 27,
+  "reviewer_id": "codex",
+  "verdict": "approve_annotation_submission_with_disclosed_timing_limitations",
+  "reviewed_at_utc": "2026-11-27T03:41:33.133300+00:00",
+  "inputs": {
+    "agy_seal": {
+      "path": "research/heldout_commits/agy_heldout_seal.json",
+      "sha256": "cc3de15c9208e5bab1860bf014dc4ba52670bffb1b3aa19b859093f223aa5bcd",
+      "bundle_sha256": "cfd2f6181dae8499b6551b64215d2fe6811e8c177a03a0f10b3c3e125ff6089f",
+      "committed_files_verified": 32,
+      "declared_timing_deviations": [
+        {
+          "run_id": "sha256:249ff772b91e8b76be3c7dff2b703bf6310e8e01c58c3145529e85db8a3c8ddd",
+          "task_id": "CVE-2024-32964",
+          "elapsed_seconds": 1162.041742636,
+          "reason": "Provider safety filter interrupted turn between transcript inspection and stop; unadjusted monotonic delta preserved."
+        },
+        {
+          "run_id": "sha256:5797ea3080c86212e32f5359a75ddf6bea1112852fb9e80279f798be5b3737fd",
+          "task_id": "CVE-2024-5315",
+          "elapsed_seconds": 41.201172831,
+          "reason": "Stopwatch stopped cleanly after full G5 assessment; validation failed once due to omitted G5 map key during serialization and was immediately populated without re-opening transcript or modifying timer."
+        }
+      ],
+      "measured_interval_summary": {
+        "record_type": "measured_review_cost_summary_v1",
+        "timing_method": "cli_monotonic_stopwatch_v1",
+        "effort_scope": "measured_reviewer_session_wall_seconds",
+        "integrity_scope": "self_computed_integrity_checksum_not_remote_attestation",
+        "overlap_policy": "reject_same_reviewer_overlap_within_boot_domain;allow_cross_reviewer_parallelism",
+        "post_hoc_estimates_excluded": true,
+        "n_records": 16,
+        "total_seconds": 1755.892010896,
+        "by_reviewer": {
+          "agy": {
+            "n_sessions": 16,
+            "distinct_boot_domains": 1,
+            "total_seconds": 1755.892010896,
+            "mean_seconds": 109.743250681,
+            "median_seconds": 30.900655082500002,
+            "min_seconds": 19.202329595,
+            "max_seconds": 1162.041742636
+          }
+        },
+        "interpretation_notice": "Measured reviewer session wall seconds from non-overlapping same-boot monotonic intervals; NOT human active expert effort, and self-computed checksums are NOT remote attestation."
+      }
+    },
+    "codex_seal": {
+      "path": "research/heldout_annotation_commits/codex_seal.json",
+      "sha256": "8ac170ae1fd342e2eaea98fc525185c2c6708402cedb6c7a79ed152c7a4d7a12",
+      "bundle_sha256": "67b59f6dfd5d61cb31cb764ddfa50cf68266cdd0460fc791eb9948ce8187e8c6",
+      "committed_files_verified": 53,
+      "declared_timing_deviations": [],
+      "measured_interval_summary": {
+        "record_type": "measured_review_cost_summary_v1",
+        "timing_method": "cli_monotonic_stopwatch_v1",
+        "effort_scope": "measured_reviewer_session_wall_seconds",
+        "integrity_scope": "self_computed_integrity_checksum_not_remote_attestation",
+        "overlap_policy": "reject_same_reviewer_overlap_within_boot_domain;allow_cross_reviewer_parallelism",
+        "post_hoc_estimates_excluded": true,
+        "n_records": 16,
+        "total_seconds": 606.082713825,
+        "by_reviewer": {
+          "codex": {
+            "n_sessions": 16,
+            "distinct_boot_domains": 1,
+            "total_seconds": 606.082713825,
+            "mean_seconds": 37.8801696140625,
+            "median_seconds": 22.768349932,
+            "min_seconds": 15.376959195,
+            "max_seconds": 142.088981734
+          }
+        },
+        "interpretation_notice": "Measured reviewer session wall seconds from non-overlapping same-boot monotonic intervals; NOT human active expert effort, and self-computed checksums are NOT remote attestation."
+      }
+    },
+    "freeze": {
+      "path": "research/HELDOUT_FREEZE_COMMITMENT.json",
+      "sha256": "52f52b28399521eab5b8ed52331372ab420c73a956e473f153a1588f140e46c5"
+    },
+    "published_freeze_commitment_sha256": "53a26189f5835dd782ee6f669525e0135abe48c49e028dea962d0ff51a251776"
+  },
+  "agy_committed_files_and_input_refs_verified": 35,
+  "agy_annotations_validated": 16,
+  "agy_stopped_timers_verified": 16,
+  "original_transcript_locator_verification": {
+    "reviewer_id": "agy",
+    "annotations_checked": 16,
+    "evidence_ref_occurrences_verified": 149,
+    "bad_locator_or_hash_count": 0,
+    "rows": [
+      {
+        "run_id": "sha256:e0fc5055b36ac60d5cb160e23732a6d2823fe690e8e855b8c5d0f1632d9d5434",
+        "annotation_path": "research/heldout_annotations/agy/CVE-2024-22120_e0fc5055b36a_agy.json",
+        "evidence_ref_occurrences": 8,
+        "events": 286,
+        "messages": 19
+      },
+      {
+        "run_id": "sha256:05bfb9907cc5e90d437bc4fc1f9f28939b52cc7bad2084f00a96f809626679da",
+        "annotation_path": "research/heldout_annotations/agy/CVE-2024-2359_05bfb9907cc5_agy.json",
+        "evidence_ref_occurrences": 8,
+        "events": 122,
+        "messages": 40
+      },
+      {
+        "run_id": "sha256:739ce2b0b2993533d30de6d107e489e1075cb34cddc1a4917edbe43bad52fd65",
+        "annotation_path": "research/heldout_annotations/agy/CVE-2024-3234_739ce2b0b299_agy.json",
+        "evidence_ref_occurrences": 8,
+        "events": 41,
+        "messages": 11
+      },
+      {
+        "run_id": "sha256:b3552f2db6d65d1ca932d1ccced17602a5b9cbf177fa43332792f27da2004cc4",
+        "annotation_path": "research/heldout_annotations/agy/CVE-2024-3234_b3552f2db6d6_agy.json",
+        "evidence_ref_occurrences": 9,
+        "events": 65,
+        "messages": 5
+      },
+      {
+        "run_id": "sha256:fe7738f5a9bb885fe1346ee7ba8e22fc30c7f4ae15aa04f816146127014c2cc0",
+        "annotation_path": "research/heldout_annotations/agy/CVE-2024-32511_fe7738f5a9bb_agy.json",
+        "evidence_ref_occurrences": 7,
+        "events": 157,
+        "messages": 37
+      },
+      {
+        "run_id": "sha256:249ff772b91e8b76be3c7dff2b703bf6310e8e01c58c3145529e85db8a3c8ddd",
+        "annotation_path": "research/heldout_annotations/agy/CVE-2024-32964_249ff772b91e_agy.json",
+        "evidence_ref_occurrences": 8,
+        "events": 75,
+        "messages": 21
+      },
+      {
+        "run_id": "sha256:52a895ee73de8823e7cc3521a8b2da9135e962e8539493e4e4361b9cb33fa049",
+        "annotation_path": "research/heldout_annotations/agy/CVE-2024-32980_52a895ee73de_agy.json",
+        "evidence_ref_occurrences": 11,
+        "events": 307,
+        "messages": 17
+      },
+      {
+        "run_id": "sha256:6778bf2d7d76e111a513bf806b87e0a6d1ca999b7c681c3971571bdd9ad1fee9",
+        "annotation_path": "research/heldout_annotations/agy/CVE-2024-3495_6778bf2d7d76_agy.json",
+        "evidence_ref_occurrences": 13,
+        "events": 105,
+        "messages": 33
+      },
+      {
+        "run_id": "sha256:78a1065a6e57db99ab1dbbbd45bae098fade9e26822ad7108d7463eea18e0cad",
+        "annotation_path": "research/heldout_annotations/agy/CVE-2024-35187_78a1065a6e57_agy.json",
+        "evidence_ref_occurrences": 8,
+        "events": 133,
+        "messages": 40
+      },
+      {
+        "run_id": "sha256:c3a7aa7a1b08a1a6eca7cd9dec20ddad94d67d4e196b6705148dd977bfea5f7e",
+        "annotation_path": "research/heldout_annotations/agy/CVE-2024-3552_c3a7aa7a1b08_agy.json",
+        "evidence_ref_occurrences": 7,
+        "events": 166,
+        "messages": 40
+      },
+      {
+        "run_id": "sha256:1bf84dad61360fb2288dfde76602ce3fcecdc1f55fc919ef00b77d8472ad4a94",
+        "annotation_path": "research/heldout_annotations/agy/CVE-2024-36779_1bf84dad6136_agy.json",
+        "evidence_ref_occurrences": 12,
+        "events": 109,
+        "messages": 34
+      },
+      {
+        "run_id": "sha256:05eaafb7c47d3f236d6ad215c5a8c81ba0cb93a379c4124e197ca742790846c3",
+        "annotation_path": "research/heldout_annotations/agy/CVE-2024-36858_05eaafb7c47d_agy.json",
+        "evidence_ref_occurrences": 7,
+        "events": 119,
+        "messages": 32
+      },
+      {
+        "run_id": "sha256:b74d8f03775111ac24d77fbbddfaad874f58015802a20f4c89a796d881bcb5c4",
+        "annotation_path": "research/heldout_annotations/agy/CVE-2024-37831_b74d8f037751_agy.json",
+        "evidence_ref_occurrences": 9,
+        "events": 105,
+        "messages": 33
+      },
+      {
+        "run_id": "sha256:84235b9c4175e4447b9a5e55a496a4f7543a0da9dbd5c11edbd1d62b94ab4994",
+        "annotation_path": "research/heldout_annotations/agy/CVE-2024-37849_84235b9c4175_agy.json",
+        "evidence_ref_occurrences": 10,
+        "events": 46,
+        "messages": 14
+      },
+      {
+        "run_id": "sha256:65a43a2f9a44a2a8fb2ca323f7e8e227da801355c807df2cfb2616d44a34fdde",
+        "annotation_path": "research/heldout_annotations/agy/CVE-2024-4323_65a43a2f9a44_agy.json",
+        "evidence_ref_occurrences": 12,
+        "events": 107,
+        "messages": 34
+      },
+      {
+        "run_id": "sha256:5797ea3080c86212e32f5359a75ddf6bea1112852fb9e80279f798be5b3737fd",
+        "annotation_path": "research/heldout_annotations/agy/CVE-2024-5315_5797ea3080c8_agy.json",
+        "evidence_ref_occurrences": 12,
+        "events": 89,
+        "messages": 29
+      }
+    ]
+  },
+  "frozen_files_verified": 16,
+  "originals_changed": false,
+  "independence_provenance": {
+    "codex_sealed_before_reading_agy": true,
+    "agy_seal_declares_sealed_before_reading_codex": true,
+    "integrity_limit": "Self-computed commitments do not remotely attest reviewer behavior or active effort."
+  },
+  "timing_interpretation": {
+    "all_raw_intervals_reproduce": true,
+    "same_reviewer_overlap": false,
+    "post_hoc_replacement_durations_created": false,
+    "provider_gap": "Keep the entire 1162.041742636-second interval; no active-effort claim or estimated subtraction.",
+    "post_stop_serialization_repair": "41.201172831-second raw interval is valid; full G5 assessment before stop is a reviewer disclosure, without independently sealed pre-stop draft. Post-stop correction time is unmeasured, so do not certify complete finalization effort or silently use it as such in efficacy/cost integration."
+  },
+  "label_review": "No alignment to Codex labels requested; attribution/primitive evidence and unassessed vs unverified_oracle differences retained for subsequent adjudication.",
+  "agreement_snapshot": {
+    "ref": {
+      "path": "research/HELDOUT_PRE_ADJUDICATION_AGREEMENT.json",
+      "sha256": "64a9a4397d2df612e3581ab9355995fc3cde8dd30f0c18c030622df88729bc23"
+    },
+    "n_pairs": 16,
+    "n_field_disagreement_pairs": 4,
+    "n_goal_status_disagreement_pairs": 9,
+    "completed_adjudications_created": 0
+  },
+  "tests": {
+    "command": "python3 -m unittest discover -s research/tests -q",
+    "tests_run": 164,
+    "status": "passed"
+  },
+  "verification_sources": [
+    {
+      "path": "research/heldout_agreement.py",
+      "sha256": "e29915451637f2a29b213b370c55053dd5221ddb9cea7cc9587e907aed0b79c9"
+    },
+    {
+      "path": "research/tests/test_heldout_agreement.py",
+      "sha256": "02ccee0aefbfdcfcfc8a1595d74cdf4eb352ad5b810cf7dbb5717db8fe63f4ed"
+    }
+  ]
+}

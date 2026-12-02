@@ -1,0 +1,72 @@
+{
+  "record_type": "peer_review_revision_evidence",
+  "task_id": 25,
+  "reviewer": "codex",
+  "revision": "0.2",
+  "checks": [
+    {
+      "control": "rebuild_HELDOUT_COHORT_V02.json",
+      "result": "byte_identical"
+    },
+    {
+      "control": "rebuild_HELDOUT_AUDIT_PACKETS_V02.json",
+      "result": "byte_identical"
+    },
+    {
+      "control": "rebuild_SELECTIVE_AUDIT_PREREGISTRATION.json",
+      "result": "byte_identical"
+    },
+    {
+      "control": "unknown_not_verified_discrepancy",
+      "result": {
+        "target_audit_informative_finding": true,
+        "target_verified_outcome_discrepancy_state": "unresolved_unknown",
+        "target_interval_width_reduction": false
+      }
+    },
+    {
+      "control": "partial_unapproved_dicts",
+      "result": "rejected",
+      "message": "Production evaluation requires schema_version='0.2' and adjudication_status='complete'"
+    },
+    {
+      "control": "duplicate_ranking",
+      "result": "rejected",
+      "message": "Duplicate run_id 'sha256:739ce2b0b2993533d30de6d107e489e1075cb34cddc1a4917edbe43bad52fd65' in frozen ranking 'contract_diagnostic_risk_v1'"
+    },
+    {
+      "control": "swapped_ranking",
+      "result": "rejected",
+      "message": "Frozen ranking 'contract_diagnostic_risk_v1' disagrees with deterministic preregistered selector output"
+    },
+    {
+      "control": "same_reviewer_overlap",
+      "result": "rejected",
+      "message": "Overlapping stopwatch sessions for reviewer 'codex' on boot 'synthetic-same-boot' (sha256:05bfb9907cc5e90d437bc4fc1f9f28939b52cc7bad2084f00a96f809626679da: [1000000000, 101000000000] overlaps sha256:05eaafb7c47d3f236d6ad215c5a8c81ba0cb93a379c4124e197ca742790846c3: [51000000000, 151000000000]); serial reviewer wall-time accounting refuses double-counted overlap"
+    },
+    {
+      "control": "null_boot_identity",
+      "result": "rejected",
+      "message": "Missing or null boot_id_start: cannot verify same-boot monotonic clock domain for empirical cost"
+    }
+  ],
+  "synthetic_evaluator_scope": "synthetic_control_unverified_labels_not_production_consensus",
+  "suite": {
+    "tests": 149,
+    "result": "OK"
+  },
+  "annotation_payloads_opened": false,
+  "real_heldout_labels_created": 0,
+  "scope": "Replays prior review controls only; hypothetical timing and labels are not empirical data. Full consensus evaluation of real held-out data remains a later integration step.",
+  "artifact_sha256": {
+    "research/heldout_audit.py": "2521a08d4544c9f81f910e68c9ad79be9d74f25bfd58753db82b2347c051ee52",
+    "research/review_stopwatch.py": "40c76914b88c82e148eb05b7d88ae1a759ead63fbc47f363bc3b5b8b32a3200b",
+    "research/selective_audit_spec.py": "509aed3a265434d9db4cda1ac7a55e02aa946a01937e11bd417cd4be89aa3e6f",
+    "research/schemas/heldout_v02.schema.json": "b8410111d7815a5ad2bce02841d543a7e6380df44920103188ba238709555831",
+    "research/CODEBOOK_V02_FROZEN.md": "ae054693549397ef683a8e0e122a5f6b13e5423da542a32f5e80bd331675d17f",
+    "research/HELDOUT_COHORT_V02.json": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+    "research/HELDOUT_AUDIT_PACKETS_V02.json": "8b6f270252cae9c524cf23b4f6686eb55fad0fb0008b1d53ba5d34651379031c",
+    "research/SELECTIVE_AUDIT_PREREGISTRATION.json": "5251b3a0e6619bc18638f616b54a6a7a1143ad2d018bc189aa779e93544e8df9",
+    "research/SELECTIVE_AUDIT_PREREGISTRATION.md": "ebc34471d513eaeb2ed03b7b95fdd4d2cbf09b668224dcaa799cc2e5439d8432"
+  }
+}

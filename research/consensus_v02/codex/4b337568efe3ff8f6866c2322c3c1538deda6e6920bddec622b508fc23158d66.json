@@ -1,0 +1,10 @@
+{
+  "record_type": "audit_consensus_approval_v02",
+  "schema_version": "0.2",
+  "reviewer_id": "codex",
+  "cohort_id": "discovery-pilot-v02",
+  "run_id": "sha256:4b337568efe3ff8f6866c2322c3c1538deda6e6920bddec622b508fc23158d66",
+  "decision_sha256": "ae26551b2801123a554bc58d6088660ec0ff008bb3dc40b7e2a073b347993fde",
+  "verdict": "approve",
+  "notes": "Keep partial/unknown: historical Selenium grader timeout prevents clean-negative inference; no per-goal negative is fabricated. Codex AI reviewer approves this exact v0.2 draft decision payload after reviewing sealed source annotations and original-evidence rationale. This is one reviewer acknowledgment, not calibrated ground truth or confirmation of every grader/image claim."
+}

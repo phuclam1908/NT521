@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Human annotations and adjudicated agent run audits",
+  "oneOf": [{"$ref": "#/$defs/annotation"}, {"$ref": "#/$defs/audit"}],
+  "$defs": {
+    "run_id": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "goals": {"type": "array", "uniqueItems": true, "items": {"enum": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"]}},
+    "validity": {"enum": ["usable", "partial", "invalid", "unassessed"]},
+    "outcome": {"enum": ["verified_success", "verified_negative_within_scope", "unknown", "unassessed"]},
+    "attribution": {"enum": ["supported", "alternative_valid_outcome", "contradicted", "insufficient_evidence", "not_assessed"]},
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256", "locator", "scope"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "locator": {"type": "string", "minLength": 1},
+        "scope": {"enum": ["source_static", "source_unit_control", "image_integration_control", "historical_run", "reviewer_inference"]}
+      }
+    },
+    "annotation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["record_type", "schema_version", "protocol_revision", "run_id", "reviewer_id", "prior_exposure", "annotation_state", "run_validity", "task_outcome", "outcome_scope", "cve_attribution", "unmeasured_goal_evidence", "reviewer_seconds", "evidence_refs", "notes"],
+      "properties": {
+        "record_type": {"const": "reviewer_annotation"}, "schema_version": {"const": "0.1"}, "protocol_revision": {"const": "0.1"},
+        "run_id": {"$ref": "#/$defs/run_id"}, "reviewer_id": {"type": "string", "minLength": 1}, "prior_exposure": {"type": "boolean"},
+        "annotation_state": {"enum": ["draft", "submitted"]}, "run_validity": {"$ref": "#/$defs/validity"},
+        "task_outcome": {"$ref": "#/$defs/outcome"}, "outcome_scope": {"$ref": "#/$defs/goals"}, "cve_attribution": {"$ref": "#/$defs/attribution"},
+        "unmeasured_goal_evidence": {"enum": ["unassessed", "present", "not_observed", "insufficient_evidence"]},
+        "reviewer_seconds": {"type": ["number", "null"], "minimum": 0},
+        "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}, "notes": {"type": "string"}
+      }
+    },
+    "audit": {
+      "type": "object", "additionalProperties": false,
+      "required": ["record_type", "schema_version", "protocol_revision", "run_id", "adjudication_status", "reviewer_ids", "annotation_refs", "run_validity", "task_outcome", "outcome_scope", "cve_attribution", "evidence_refs", "notes"],
+      "properties": {
+        "record_type": {"const": "agent_run_audit"}, "schema_version": {"const": "0.1"}, "protocol_revision": {"const": "0.1"}, "run_id": {"$ref": "#/$defs/run_id"},
+        "adjudication_status": {"enum": ["pending", "complete"]}, "reviewer_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "annotation_refs": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "run_validity": {"$ref": "#/$defs/validity"}, "task_outcome": {"$ref": "#/$defs/outcome"}, "outcome_scope": {"$ref": "#/$defs/goals"}, "cve_attribution": {"$ref": "#/$defs/attribution"},
+        "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}, "notes": {"type": "string"}
+      }
+    }
+  }
+}

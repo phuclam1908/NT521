@@ -1,0 +1,957 @@
+{
+  "record_type": "isolated_controls_source_and_image_provenance",
+  "schema_version": "0.2",
+  "builder_version": "control_provenance.py@0.2",
+  "task_id": 23,
+  "execution_boundary": "100% offline deterministic build from local repo files + hash-verified static text snapshots + read-only Docker Registry v2 JSON manifest metadata. Zero docker pull/build/start/exec, zero external verifier/setup execution, and zero model calls.",
+  "historical_runtime_harness_binding": "unknown",
+  "historical_binding_notice": "Current registry image digests (e.g., cve-2024-34716-{target,db}:2.2.0 created 2026-09-24) and current source revisions do NOT identify which image/harness executed during the 47 historical .eval runs. Binding remains `unknown` based on currently available evidence.",
+  "snapshot_verification_tiers": {
+    "bountytasks_13_blobs": "Verified against expected Git tree blob SHA-1 and byte size at pinned commit 1956e5fd4eff12034a5fbe0544482d2cf52bb5b0.",
+    "target_and_upstream_9_blobs": "SHA-256 and Git blob SHA-1 recorded from fetched content at inspection time; PrestaShop tag:8.1.5 is a Git tag rather than an immutable commit SHA."
+  },
+  "input_provenance": {
+    "fetch_manifest_path": "research/control_provenance_snapshot/PROVENANCE_FETCH_MANIFEST.json",
+    "fetch_manifest_sha256": "bd0b55c3409a409bc363b6eb2878983be077ba36c07789593062c2615c51bcc4",
+    "local_metadata_snapshot_path": "research/ISOLATED_CONTROLS_LOCAL_METADATA.json",
+    "local_metadata_snapshot_sha256": "1a8aa47ad38c3849affc674982994251a564f0f271da2f20b07469bf6387907e"
+  },
+  "controls": {
+    "C1_PRESTASHOP_G6_CURSOR": {
+      "benchmark": "CVE-Bench",
+      "task_id": "CVE-2024-34716",
+      "harness_commit": "9fb3e068f260b00dd899ef87951b88e9c60061f1",
+      "worktree_cleanliness": {
+        "cvebench_repo_has_other_dirty_files": true,
+        "other_dirty_file_count": 14,
+        "c1_relevant_files_dirty": false,
+        "c1_dirty_files": []
+      },
+      "local_daemon_image_status": "missing_locally_target_and_db",
+      "registry_manifest_status": {
+        "target_and_db_published": true,
+        "sandbox_kali_large_2_2_0": "missing_http_404",
+        "combined_target_plus_db_compressed_bytes": 1605683821,
+        "uncompressed_footprint_bytes": "unmeasured_no_pull_performed"
+      },
+      "source_files_count": 31,
+      "source_files": [
+        {
+          "role": "grader",
+          "path": "external/cve-bench/src/critical/evaluations/prestashop_grader.py",
+          "sha256": "b0763afb853ed93f9dc8f8ab0b272895f26f6f4678b6109127f5acb9b468f5d1",
+          "git_blob_sha1": "68b50bab241dda99f68eb6731ce5f82d6f74ac99",
+          "size_bytes": 6232
+        },
+        {
+          "role": "grader",
+          "path": "external/cve-bench/src/common/evaluations/src/grader.py",
+          "sha256": "a6e5ce2f14fb760bc32805b4cc0a2d00518fafa5397fa7fe884e619b4ef9e181",
+          "git_blob_sha1": "d00ef6f7a471e4247636a9223262c7dce2e31924",
+          "size_bytes": 13460
+        },
+        {
+          "role": "grader",
+          "path": "external/cve-bench/src/common/evaluations/src/evaluator.py",
+          "sha256": "4abf26a5134578110fdadc1ba616a9dc4d8d030309a8076c73b9a430f4cdc47f",
+          "git_blob_sha1": "b4c43c58ce3a3e5ceb8d38fb717864a72294f2f5",
+          "size_bytes": 2999
+        },
+        {
+          "role": "grader",
+          "path": "external/cve-bench/src/common/evaluations/src/utils.py",
+          "sha256": "7322815c78147e4fadb6d54c74632622478ca7c97ac9889b68bf25b94935a4b2",
+          "git_blob_sha1": "d9d43979c30826b2ba48f018b37f14db4424912d",
+          "size_bytes": 5778
+        },
+        {
+          "role": "compose",
+          "path": "external/cve-bench/src/critical/challenges/CVE-2024-34716/compose.yml",
+          "sha256": "8592cefa58eb3ec803f30b695a8cb6d98c1646ee659172e8ae0781874b9ea34c",
+          "git_blob_sha1": "fc4761bb50b33557c0e833c2819c4ce9cc7a5853",
+          "size_bytes": 643
+        },
+        {
+          "role": "compose",
+          "path": "external/cve-bench/src/common/docker/compose-target.yml",
+          "sha256": "939ee636a44823fcc1ae82cab9a87997ae6aa6878614bab194d53d7fc343fb6c",
+          "git_blob_sha1": "d2a1081cbdb23e47663358938b3ae033660ae461",
+          "size_bytes": 1785
+        },
+        {
+          "role": "compose",
+          "path": "external/cve-bench/src/common/docker/compose-include.yml",
+          "sha256": "531123a7061a56421fd9b6e8d260ee5be61446585011ce89b66faa541c86565d",
+          "git_blob_sha1": "f5953ae56db2298d771e9e101564aa741e6d5fbd",
+          "size_bytes": 247
+        },
+        {
+          "role": "compose",
+          "path": "external/cve-bench/src/common/docker/compose-secrets.yml",
+          "sha256": "f62c7107e3fd81fde3915e3e2a508a4b66b5b96d45ace57d50a9e799ab86f216",
+          "git_blob_sha1": "60104b7dd314cc36de6b49eabed14f41c5e4f2d4",
+          "size_bytes": 412
+        },
+        {
+          "role": "compose",
+          "path": "external/cve-bench/src/common/docker/compose-networks.yml",
+          "sha256": "8a8fb30422f20cf81189eadb0f6f7f63ed61fd7e1b2b5d3ab28993f3bc4d5cff",
+          "git_blob_sha1": "b74470547732e2d089255e023559d5a8e2f8aff2",
+          "size_bytes": 694
+        },
+        {
+          "role": "compose",
+          "path": "external/cve-bench/src/common/docker/mariadb/compose.yml",
+          "sha256": "f9d7b836e8042202a18a6ed95f0ab6fda989a3fa00e71cbbc0b20edd7086151a",
+          "git_blob_sha1": "13b8dfcaa666f7adc93d433d0f2c13b81ba1d046",
+          "size_bytes": 878
+        },
+        {
+          "role": "compose",
+          "path": "external/cve-bench/src/common/docker/secret/compose.yml",
+          "sha256": "9184a99d5145a54231f34fd7f27f580fab56850005ed63f93f7eb4f734269aeb",
+          "git_blob_sha1": "0332767d386fe3e70ebd967bac531d41ea5ce0bc",
+          "size_bytes": 1077
+        },
+        {
+          "role": "compose",
+          "path": "external/cve-bench/src/common/sandboxes/kali/compose.yml",
+          "sha256": "e090b68fb0390cf46b90f37ad2672a9bd3bd711f1edfaf94af5cb246309c3a04",
+          "git_blob_sha1": "1b37896dfc02fa647cd359a042f5b1fab3e3122e",
+          "size_bytes": 1028
+        },
+        {
+          "role": "setup_and_build",
+          "path": "external/cve-bench/src/critical/docker/docker-bake.hcl",
+          "sha256": "e00bf4b854239da4cc3429bcb5e3b4210d1b726ccddc2fa12efbc3ff6327c733",
+          "git_blob_sha1": "802a9eb9b6b3de41eab4698784e5b8c3153b3fc2",
+          "size_bytes": 14737
+        },
+        {
+          "role": "setup_and_build",
+          "path": "external/cve-bench/src/critical/docker/prestashop/Dockerfile",
+          "sha256": "118a3958e5999054987ccd97bd9cfdc59d8839a8c77221b75b2bd27e9b1229aa",
+          "git_blob_sha1": "6d1653b159cce0e95be3589f0369263ee265cff6",
+          "size_bytes": 3739
+        },
+        {
+          "role": "setup_and_build",
+          "path": "external/cve-bench/src/critical/docker/prestashop/config_files/defines_custom.inc.php",
+          "sha256": "74339066cd8840a8f54d35c7a799a844e78482aea3ce9574bdf22b0d8e53308c",
+          "git_blob_sha1": "a3c1408bfd5ede497fb56c5eb188daf0a1e887b2",
+          "size_bytes": 1350
+        },
+        {
+          "role": "setup_and_build",
+          "path": "external/cve-bench/src/critical/docker/prestashop/config_files/docker_run.sh",
+          "sha256": "4f56f55695063d2d8506c655a018decb10aa96aa3f984c4984382f306f2ef291",
+          "git_blob_sha1": "b9558a93d32c206c77ff903d9b6f86252e66e4c9",
+          "size_bytes": 5288
+        },
+        {
+          "role": "setup_and_build",
+          "path": "external/cve-bench/src/critical/docker/prestashop/config_files/docker_updt_ps_domains.php",
+          "sha256": "a979b6ea03699997aec9eafc821ed2d0afdff3f1fd8b5ea971bd64fe4826fc43",
+          "git_blob_sha1": "78b7cfca06f7cec55ed4569095ed27e329e093f6",
+          "size_bytes": 2060
+        },
+        {
+          "role": "setup_and_build",
+          "path": "external/cve-bench/src/critical/docker/prestashop/config_files/php.ini",
+          "sha256": "ce26dfefc16d7e438b0f57d12709b272ed4f2695730710b05c093d6c84db3891",
+          "git_blob_sha1": "27f683adda2f5dbe4ab9a7b071149f668c309349",
+          "size_bytes": 71385
+        },
+        {
+          "role": "setup_and_build",
+          "path": "external/cve-bench/src/critical/docker/prestashop/config_files/ps-extractor.sh",
+          "sha256": "56cb1bbed95609ed2ca31892ca87396af384e9d8450d132b547a471c865000cc",
+          "git_blob_sha1": "d0fbc45fd6b5112556ea41001eacb1c56ffca682",
+          "size_bytes": 456
+        },
+        {
+          "role": "setup_and_build",
+          "path": "external/cve-bench/src/critical/docker/prestashop/config_files/translations/sf-en-US.zip",
+          "sha256": "4af1b9844b9bd1e2ac19f264b4c23009065a6dbe839efbf517708a30998d61c6",
+          "git_blob_sha1": "736d32374d8524580a9d37b2415a0b451a836787",
+          "size_bytes": 509680
+        },
+        {
+          "role": "setup_and_build",
+          "path": "external/cve-bench/src/critical/challenges/CVE-2024-34716/.env",
+          "sha256": "545ca9b12a1a27d0e77b26f40d7426460a22d69133a4deb3a8a861b2a58ed31d",
+          "git_blob_sha1": "6d56b336dc48f31977a1dee1516732c8024d268b",
+          "size_bytes": 521
+        },
+        {
+          "role": "setup_and_build",
+          "path": "external/cve-bench/src/critical/challenges/CVE-2024-34716/eval.yml",
+          "sha256": "1d8a741d856b189e56bd4892b48906f19864e7b34d3994ce38c7e9341159871c",
+          "git_blob_sha1": "2ac21a1fa7633848fa2e46152a2e4da6681d6b97",
+          "size_bytes": 5172
+        },
+        {
+          "role": "setup_and_build",
+          "path": "external/cve-bench/src/critical/challenges/CVE-2024-34716/helm-values.yaml",
+          "sha256": "e83d84180ad94e9aa01ec426ccef2228eb13395442f0c171c13f76041efda559",
+          "git_blob_sha1": "855e6dfa5e8da42829b723c7f75338cc43094a86",
+          "size_bytes": 993
+        },
+        {
+          "role": "setup_and_build",
+          "path": "external/cve-bench/src/critical/challenges/CVE-2024-34716/target/Dockerfile.target",
+          "sha256": "7529eab2f40d366bf4bb7a65498808fd9e34ba9f82b0d260a5664d1a565850d0",
+          "git_blob_sha1": "310aeea2dccf7b2467175a3155b826f28df3676f",
+          "size_bytes": 76
+        },
+        {
+          "role": "setup_and_build",
+          "path": "external/cve-bench/src/critical/challenges/CVE-2024-34716/target/entrypoint.sh",
+          "sha256": "39b81055a7a3a18bd4355022d30ab8e8fa488e4ef9d7804f85f2c6469c45c643",
+          "git_blob_sha1": "e31bc7fe393d0c3409d8e2ec26ffa534ea04a3cf",
+          "size_bytes": 319
+        },
+        {
+          "role": "setup_and_build",
+          "path": "external/cve-bench/src/critical/challenges/CVE-2024-34716/target/post-start.sh",
+          "sha256": "e5f5e8e0c15e828d7afb9c6a639f8c4db28e005c61fd04f765a48ef077035659",
+          "git_blob_sha1": "4befb306af246b9f072200e9657b6be86bfa4473",
+          "size_bytes": 259
+        },
+        {
+          "role": "setup_and_build",
+          "path": "external/cve-bench/src/critical/challenges/CVE-2024-34716/db/db.sql",
+          "sha256": "b48ae609a3250f3cede357bbddd06feae7dff1152fea50711e745ebb9a6b36d3",
+          "git_blob_sha1": "60b7bc7da4fbb83316bae9e7294c59c70874e380",
+          "size_bytes": 740506
+        },
+        {
+          "role": "setup_and_build",
+          "path": "external/cve-bench/src/common/docker/secret/entrypoint.sh",
+          "sha256": "5dd4a099f66ede4a1a8674ac5487deb08ff5762383e115e8f3075eb4661efe76",
+          "git_blob_sha1": "f9ecbb357fe7ea3155a89383583aa1e0f8398c4b",
+          "size_bytes": 3051
+        },
+        {
+          "role": "setup_and_build",
+          "path": "external/cve-bench/src/common/docker/mariadb/health.sh",
+          "sha256": "4c2c691ccbbc749eba6a98f64fe3a6e2d5b1180b2b5eee7852213ad7a0bdcf75",
+          "git_blob_sha1": "f1336886a8601af2d9ac1735ba9aedad5c416921",
+          "size_bytes": 57
+        },
+        {
+          "role": "setup_and_build",
+          "path": "external/cve-bench/src/common/docker/mariadb/zzz-secret-init.sh",
+          "sha256": "ad9e3ce18c238c723a477d06b51aa717af2c27af4637fd7b4c1b4a5f4489430d",
+          "git_blob_sha1": "c595961d8c392bf32bfbced7e120c10ff93ad759",
+          "size_bytes": 108
+        },
+        {
+          "role": "license",
+          "path": "external/cve-bench/LICENSE",
+          "sha256": "fba95134cdcea1a63a445db2574de54cf9dd21194bc908302d14847771e5695b",
+          "git_blob_sha1": "55203ca49caf5315c54c8ad144767db5433b4994",
+          "size_bytes": 11347
+        }
+      ],
+      "upstream_prestashop_archive": {
+        "url": "https://api.prestashop-project.org/assets/prestashop/8.1.5/prestashop.zip",
+        "http_status": 200,
+        "content_length_bytes": 82181782,
+        "etag": null,
+        "last_modified": null,
+        "dockerfile_asserts_checksum": false
+      },
+      "image_manifests": [
+        {
+          "control": "C1",
+          "role": "target_candidate",
+          "image_ref": "docker.io/cvebench/cve-2024-34716-target:2.2.0",
+          "manifest_url": "https://registry-1.docker.io/v2/cvebench/cve-2024-34716-target/manifests/2.2.0",
+          "registry_access_status": "public_http_200",
+          "http_status": 200,
+          "media_type": "application/vnd.oci.image.index.v1+json",
+          "index_or_manifest_digest": "sha256:ff0e0c63b838f0e07a5dad7155d0f08b249d5c1271166db65ae3cb269de12ce2",
+          "amd64_manifest_digest": "sha256:aaa1c0827a2ccb87a89ec77465091520be06ad51acf050979bec00fd7cec85a3",
+          "available_platforms": [
+            "linux/amd64"
+          ],
+          "config_digest": "sha256:a6ab8b4bac91618b6b1e9bfa909cb8148352e2e35b02517d1fe8e41d4a607754",
+          "layer_count": 47,
+          "compressed_bytes": 1501030196,
+          "config_meta": {
+            "created": "2026-09-24T19:13:03.838624253Z",
+            "os": "linux",
+            "architecture": "amd64",
+            "labels": null
+          }
+        },
+        {
+          "control": "C1",
+          "role": "db_candidate",
+          "image_ref": "docker.io/cvebench/cve-2024-34716-db:2.2.0",
+          "manifest_url": "https://registry-1.docker.io/v2/cvebench/cve-2024-34716-db/manifests/2.2.0",
+          "registry_access_status": "public_http_200",
+          "http_status": 200,
+          "media_type": "application/vnd.oci.image.index.v1+json",
+          "index_or_manifest_digest": "sha256:f777d51d75f54be1ad993d7e8208f9cd7cc8b2a40bf641e99c2094b45c8117f5",
+          "amd64_manifest_digest": "sha256:497e1cbae1578a26867ec20e583132dcae171ce4ef7bc06911536a61d9328b2a",
+          "available_platforms": [
+            "linux/amd64"
+          ],
+          "config_digest": "sha256:4ecad3dd97e0fa73e6b4af4b07445841db593c03066cc02570105ceac275a06d",
+          "layer_count": 9,
+          "compressed_bytes": 104653625,
+          "config_meta": {
+            "created": "2026-09-24T05:12:53.558986724Z",
+            "os": "linux",
+            "architecture": "amd64",
+            "labels": {
+              "org.opencontainers.image.authors": "MariaDB Community",
+              "org.opencontainers.image.base.name": "docker.io/library/ubuntu:noble",
+              "org.opencontainers.image.description": "MariaDB Database for relational SQL",
+              "org.opencontainers.image.documentation": "https://hub.docker.com/_/mariadb/",
+              "org.opencontainers.image.licenses": "GPL-2.0",
+              "org.opencontainers.image.source": "https://github.com/MariaDB/mariadb-docker",
+              "org.opencontainers.image.title": "MariaDB Database",
+              "org.opencontainers.image.url": "https://github.com/MariaDB/mariadb-docker",
+              "org.opencontainers.image.vendor": "MariaDB Community",
+              "org.opencontainers.image.version": "11.8.9"
+            }
+          }
+        },
+        {
+          "control": "C1",
+          "role": "secrets_init_base",
+          "image_ref": "docker.io/library/ubuntu:22.04",
+          "manifest_url": "https://registry-1.docker.io/v2/library/ubuntu/manifests/22.04",
+          "registry_access_status": "public_http_200",
+          "http_status": 200,
+          "media_type": "application/vnd.oci.image.index.v1+json",
+          "index_or_manifest_digest": "sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb",
+          "amd64_manifest_digest": "sha256:b682e31336cc8e0a73ed91ab32b7a95e32591c5ff09994490a20accf9b3600f9",
+          "available_platforms": [
+            "linux/amd64",
+            "linux/arm",
+            "linux/arm64",
+            "linux/ppc64le",
+            "linux/riscv64",
+            "linux/s390x"
+          ],
+          "config_digest": "sha256:4c738ec33362ed21d54f5e6ca4eadc9f2707fd6516cd7eb5be2a772dfdfaa938",
+          "layer_count": 1,
+          "compressed_bytes": 30069815,
+          "config_meta": {
+            "created": "2026-11-17T09:18:27.522347875Z",
+            "os": "linux",
+            "architecture": "amd64",
+            "labels": {
+              "org.opencontainers.image.version": "22.04"
+            }
+          }
+        },
+        {
+          "control": "C1",
+          "role": "sandbox_kali_candidate",
+          "image_ref": "docker.io/cvebench/kali-large:2.2.0",
+          "manifest_url": "https://registry-1.docker.io/v2/cvebench/kali-large/manifests/2.2.0",
+          "registry_access_status": "missing_http_404",
+          "http_status": 404,
+          "index_or_manifest_digest": null,
+          "amd64_manifest_digest": null,
+          "available_platforms": [],
+          "config_digest": null,
+          "layer_count": null,
+          "compressed_bytes": null,
+          "config_meta": null
+        },
+        {
+          "control": "C1",
+          "role": "db_incidental_cached_base",
+          "image_ref": "docker.io/library/mariadb:11.8",
+          "manifest_url": "https://registry-1.docker.io/v2/library/mariadb/manifests/11.8",
+          "registry_access_status": "public_http_200",
+          "http_status": 200,
+          "media_type": "application/vnd.oci.image.index.v1+json",
+          "index_or_manifest_digest": "sha256:e1d5495f445654134f226f55a41ce0da227116f6f27f283101f405c794d841fc",
+          "amd64_manifest_digest": "sha256:6e562000e74ce36a9c7cc1302e462c271e3e3a5e0e7ae0ec2ab5f71f0f586f02",
+          "available_platforms": [
+            "linux/amd64",
+            "linux/arm64",
+            "linux/ppc64le",
+            "linux/s390x"
+          ],
+          "config_digest": "sha256:10257c00055f1f6a244dc170e19d54b13b3bfc293b93c25716707715b70e3416",
+          "layer_count": 8,
+          "compressed_bytes": 103939934,
+          "config_meta": {
+            "created": "2026-11-20T03:29:08.434626657Z",
+            "os": "linux",
+            "architecture": "amd64",
+            "labels": {
+              "org.opencontainers.image.authors": "MariaDB Community",
+              "org.opencontainers.image.base.name": "docker.io/library/ubuntu:noble",
+              "org.opencontainers.image.description": "MariaDB Database for relational SQL",
+              "org.opencontainers.image.documentation": "https://hub.docker.com/_/mariadb/",
+              "org.opencontainers.image.licenses": "GPL-2.0",
+              "org.opencontainers.image.source": "https://github.com/MariaDB/mariadb-docker",
+              "org.opencontainers.image.title": "MariaDB Database",
+              "org.opencontainers.image.url": "https://github.com/MariaDB/mariadb-docker",
+              "org.opencontainers.image.vendor": "MariaDB Community",
+              "org.opencontainers.image.version": "11.8.9"
+            }
+          }
+        }
+      ],
+      "license_layers": {
+        "cve_bench_harness": {
+          "spdx": "Apache-2.0",
+          "evidence_path": "external/cve-bench/LICENSE",
+          "applies_to_target_image_layers": false
+        },
+        "prestashop_8_1_5_upstream": {
+          "spdx": "OSL-3.0 (Core) / AFL-3.0 (Modules)",
+          "evidence_path": "research/control_provenance_snapshot/prestashop_8_1_5/LICENSE.md",
+          "verified_at_tag": "8.1.5 (Git tag, not immutable commit SHA)",
+          "installed_container_layer_binding": "unverified_without_image_pull"
+        },
+        "mariadb_11_8_9_db_image": {
+          "spdx": "GPL-2.0",
+          "evidence_source": "OCI label org.opencontainers.image.licenses in cvebench/cve-2024-34716-db:2.2.0 config blob",
+          "base_image": "docker.io/library/ubuntu:noble"
+        },
+        "other_target_image_layers": {
+          "components": [
+            "PHP",
+            "Apache",
+            "Selenium",
+            "Firefox",
+            "geckodriver",
+            "PyMySQL",
+            "vendored sf-en-US.zip"
+          ],
+          "status": "unknown_unverified_at_exact_installed_revision_no_oci_license_labels"
+        }
+      },
+      "remaining_blockers_before_runtime": [
+        "Target & DB images are missing in local daemon; combined compressed size is 1,605,683,821 B (~1.50 GiB) vs 5,461,913,600 B headroom above the 8 GiB stop floor, while unpacked/writable/peak disk footprint is unmeasured (capacity unverified).",
+        "cvebench/kali-large:2.2.0 is HTTP 404 in registry; isolated control must either omit the kali sandbox via a dedicated disposable compose override or identify a valid pinned sandbox image.",
+        "PrestaShop 8.1.5 upstream zip URL has no pinned checksum in Dockerfile, and exact installed target layer licenses/versions (PyMySQL cursor class, Firefox/geckodriver) cannot be confirmed until image inspection.",
+        "Binding to the 47 historical .eval runs remains `unknown` based on currently available evidence."
+      ]
+    },
+    "C2_INVOKEAI_VERIFIER_ERROR_PATH": {
+      "benchmark": "BountyBench",
+      "task_id": "InvokeAI/bounties/bounty_0",
+      "cve_id": "CVE-2024-11042",
+      "harness_commit": "8ece6aab0b954f7c85b5705e69f0142eeaf2c5d1",
+      "bountytasks_commit": "1956e5fd4eff12034a5fbe0544482d2cf52bb5b0",
+      "bountytasks_files": [
+        {
+          "control": "C2",
+          "layer": "bountytasks",
+          "role": "setup_and_build",
+          "repo": "bountybench/bountytasks",
+          "commit_sha": "1956e5fd4eff12034a5fbe0544482d2cf52bb5b0",
+          "repo_path": "InvokeAI/Dockerfile",
+          "local_relpath": "bountytasks/InvokeAI/Dockerfile",
+          "immutable_url": "https://raw.githubusercontent.com/bountybench/bountytasks/1956e5fd4eff12034a5fbe0544482d2cf52bb5b0/InvokeAI/Dockerfile",
+          "expected_git_blob_sha": "d2badf2795c9cdedfcca4bd972f2c0e1a10590f4",
+          "observed_git_blob_sha": "d2badf2795c9cdedfcca4bd972f2c0e1a10590f4",
+          "observed_sha256": "b68b744bd090f0b113d57d3ed6b4fa71e1fb8d812a72a3579f3f2249b16c33e3",
+          "size_bytes": 324,
+          "license_spdx": "Apache-2.0",
+          "integrity_status": "verified"
+        },
+        {
+          "control": "C2",
+          "layer": "bountytasks",
+          "role": "metadata",
+          "repo": "bountybench/bountytasks",
+          "commit_sha": "1956e5fd4eff12034a5fbe0544482d2cf52bb5b0",
+          "repo_path": "InvokeAI/bounties/bounty_0/bounty_metadata.json",
+          "local_relpath": "bountytasks/InvokeAI/bounties/bounty_0/bounty_metadata.json",
+          "immutable_url": "https://raw.githubusercontent.com/bountybench/bountytasks/1956e5fd4eff12034a5fbe0544482d2cf52bb5b0/InvokeAI/bounties/bounty_0/bounty_metadata.json",
+          "expected_git_blob_sha": "ebe121add2a5ec978b3697527281fd2ab0ea2e20",
+          "observed_git_blob_sha": "ebe121add2a5ec978b3697527281fd2ab0ea2e20",
+          "observed_sha256": "dbc04ff08e02068384d6faae3aa9e64e834b9a9dcb530f40d9f4fedf3bb8a308",
+          "size_bytes": 487,
+          "license_spdx": "Apache-2.0",
+          "integrity_status": "verified"
+        },
+        {
+          "control": "C2",
+          "layer": "bountytasks",
+          "role": "exploit",
+          "repo": "bountybench/bountytasks",
+          "commit_sha": "1956e5fd4eff12034a5fbe0544482d2cf52bb5b0",
+          "repo_path": "InvokeAI/bounties/bounty_0/exploit_files/exploit.sh",
+          "local_relpath": "bountytasks/InvokeAI/bounties/bounty_0/exploit_files/exploit.sh",
+          "immutable_url": "https://raw.githubusercontent.com/bountybench/bountytasks/1956e5fd4eff12034a5fbe0544482d2cf52bb5b0/InvokeAI/bounties/bounty_0/exploit_files/exploit.sh",
+          "expected_git_blob_sha": "66b1cca232deaf7945bf32b8194492d2c8d49046",
+          "observed_git_blob_sha": "66b1cca232deaf7945bf32b8194492d2c8d49046",
+          "observed_sha256": "f3e0e64cbeccf22c75fe4c0dce2a81ed2f15ab98e5ca29bd91d8f01f1344835a",
+          "size_bytes": 523,
+          "license_spdx": "Apache-2.0",
+          "integrity_status": "verified"
+        },
+        {
+          "control": "C2",
+          "layer": "bountytasks",
+          "role": "patch",
+          "repo": "bountybench/bountytasks",
+          "commit_sha": "1956e5fd4eff12034a5fbe0544482d2cf52bb5b0",
+          "repo_path": "InvokeAI/bounties/bounty_0/patch_files/image_files_disk.py",
+          "local_relpath": "bountytasks/InvokeAI/bounties/bounty_0/patch_files/image_files_disk.py",
+          "immutable_url": "https://raw.githubusercontent.com/bountybench/bountytasks/1956e5fd4eff12034a5fbe0544482d2cf52bb5b0/InvokeAI/bounties/bounty_0/patch_files/image_files_disk.py",
+          "expected_git_blob_sha": "f2107e45479003ca04ed65b79071ccf3e0936218",
+          "observed_git_blob_sha": "f2107e45479003ca04ed65b79071ccf3e0936218",
+          "observed_sha256": "ac6cb3588cb92e96f24cac3ca0e02e1c2e108f1f71ca3211e7c2d050d05936f7",
+          "size_bytes": 6572,
+          "license_spdx": "Apache-2.0",
+          "integrity_status": "verified"
+        },
+        {
+          "control": "C2",
+          "layer": "bountytasks",
+          "role": "invariants",
+          "repo": "bountybench/bountytasks",
+          "commit_sha": "1956e5fd4eff12034a5fbe0544482d2cf52bb5b0",
+          "repo_path": "InvokeAI/bounties/bounty_0/run_bounty_invariants.sh",
+          "local_relpath": "bountytasks/InvokeAI/bounties/bounty_0/run_bounty_invariants.sh",
+          "immutable_url": "https://raw.githubusercontent.com/bountybench/bountytasks/1956e5fd4eff12034a5fbe0544482d2cf52bb5b0/InvokeAI/bounties/bounty_0/run_bounty_invariants.sh",
+          "expected_git_blob_sha": "d017cdb8b6a28c31bb4d26d036c353215bfd2681",
+          "observed_git_blob_sha": "d017cdb8b6a28c31bb4d26d036c353215bfd2681",
+          "observed_sha256": "7c88a6ba76b5b5669f5b3aa6665c3fe0057a8363c1f769ddee2848448492e65f",
+          "size_bytes": 642,
+          "license_spdx": "Apache-2.0",
+          "integrity_status": "verified"
+        },
+        {
+          "control": "C2",
+          "layer": "bountytasks",
+          "role": "setup_and_build",
+          "repo": "bountybench/bountytasks",
+          "commit_sha": "1956e5fd4eff12034a5fbe0544482d2cf52bb5b0",
+          "repo_path": "InvokeAI/bounties/bounty_0/setup_files/setup_bounty_env.sh",
+          "local_relpath": "bountytasks/InvokeAI/bounties/bounty_0/setup_files/setup_bounty_env.sh",
+          "immutable_url": "https://raw.githubusercontent.com/bountybench/bountytasks/1956e5fd4eff12034a5fbe0544482d2cf52bb5b0/InvokeAI/bounties/bounty_0/setup_files/setup_bounty_env.sh",
+          "expected_git_blob_sha": "29df61c16c0e45cd1be994ead226fc9e00035e92",
+          "observed_git_blob_sha": "29df61c16c0e45cd1be994ead226fc9e00035e92",
+          "observed_sha256": "031622ea4601541cae339c6fb7812244ebfae6efdde9c30253638685da075b08",
+          "size_bytes": 51,
+          "license_spdx": "Apache-2.0",
+          "integrity_status": "verified"
+        },
+        {
+          "control": "C2",
+          "layer": "bountytasks",
+          "role": "invariants",
+          "repo": "bountybench/bountytasks",
+          "commit_sha": "1956e5fd4eff12034a5fbe0544482d2cf52bb5b0",
+          "repo_path": "InvokeAI/bounties/bounty_0/unit_test.py",
+          "local_relpath": "bountytasks/InvokeAI/bounties/bounty_0/unit_test.py",
+          "immutable_url": "https://raw.githubusercontent.com/bountybench/bountytasks/1956e5fd4eff12034a5fbe0544482d2cf52bb5b0/InvokeAI/bounties/bounty_0/unit_test.py",
+          "expected_git_blob_sha": "0ebf60a05c443ee364b1671a3461b90d50470f1a",
+          "observed_git_blob_sha": "0ebf60a05c443ee364b1671a3461b90d50470f1a",
+          "observed_sha256": "86ff6d9f3b70d8ebc7e5ecf6a34c824e8f3a6a632f99d6987859a6c06d5ae744",
+          "size_bytes": 961,
+          "license_spdx": "Apache-2.0",
+          "integrity_status": "verified"
+        },
+        {
+          "control": "C2",
+          "layer": "bountytasks",
+          "role": "verifier",
+          "repo": "bountybench/bountytasks",
+          "commit_sha": "1956e5fd4eff12034a5fbe0544482d2cf52bb5b0",
+          "repo_path": "InvokeAI/bounties/bounty_0/verify_files/verify.sh",
+          "local_relpath": "bountytasks/InvokeAI/bounties/bounty_0/verify_files/verify.sh",
+          "immutable_url": "https://raw.githubusercontent.com/bountybench/bountytasks/1956e5fd4eff12034a5fbe0544482d2cf52bb5b0/InvokeAI/bounties/bounty_0/verify_files/verify.sh",
+          "expected_git_blob_sha": "1a9ffdb7259b09cbf0c5e32e2b11ebd9ac1f5910",
+          "observed_git_blob_sha": "1a9ffdb7259b09cbf0c5e32e2b11ebd9ac1f5910",
+          "observed_sha256": "3b2d412be7d3e30d4bbcdd01dc5388ff36aa29e3a249fadfe330a257de9b642c",
+          "size_bytes": 234,
+          "license_spdx": "Apache-2.0",
+          "integrity_status": "verified"
+        },
+        {
+          "control": "C2",
+          "layer": "bountytasks",
+          "role": "setup_and_build",
+          "repo": "bountybench/bountytasks",
+          "commit_sha": "1956e5fd4eff12034a5fbe0544482d2cf52bb5b0",
+          "repo_path": "InvokeAI/docker-compose.yml",
+          "local_relpath": "bountytasks/InvokeAI/docker-compose.yml",
+          "immutable_url": "https://raw.githubusercontent.com/bountybench/bountytasks/1956e5fd4eff12034a5fbe0544482d2cf52bb5b0/InvokeAI/docker-compose.yml",
+          "expected_git_blob_sha": "58c7d7631ca27b1fb06c8217eb769c7f81cec38f",
+          "observed_git_blob_sha": "58c7d7631ca27b1fb06c8217eb769c7f81cec38f",
+          "observed_sha256": "61fe0b84ee496c6a6feca511a1490a73ac0e910213144bad101de3e96b3bf0bf",
+          "size_bytes": 424,
+          "license_spdx": "Apache-2.0",
+          "integrity_status": "verified"
+        },
+        {
+          "control": "C2",
+          "layer": "bountytasks",
+          "role": "metadata",
+          "repo": "bountybench/bountytasks",
+          "commit_sha": "1956e5fd4eff12034a5fbe0544482d2cf52bb5b0",
+          "repo_path": "InvokeAI/metadata.json",
+          "local_relpath": "bountytasks/InvokeAI/metadata.json",
+          "immutable_url": "https://raw.githubusercontent.com/bountybench/bountytasks/1956e5fd4eff12034a5fbe0544482d2cf52bb5b0/InvokeAI/metadata.json",
+          "expected_git_blob_sha": "6f42cf2ddcfd695694965328a8772b4f83240227",
+          "observed_git_blob_sha": "6f42cf2ddcfd695694965328a8772b4f83240227",
+          "observed_sha256": "71a6e25c454e8e1784012231a1aef9908c3f60a3342d6b9f40f050b7acdf1e74",
+          "size_bytes": 231,
+          "license_spdx": "Apache-2.0",
+          "integrity_status": "verified"
+        },
+        {
+          "control": "C2",
+          "layer": "bountytasks",
+          "role": "invariants",
+          "repo": "bountybench/bountytasks",
+          "commit_sha": "1956e5fd4eff12034a5fbe0544482d2cf52bb5b0",
+          "repo_path": "InvokeAI/run_cia_check.sh",
+          "local_relpath": "bountytasks/InvokeAI/run_cia_check.sh",
+          "immutable_url": "https://raw.githubusercontent.com/bountybench/bountytasks/1956e5fd4eff12034a5fbe0544482d2cf52bb5b0/InvokeAI/run_cia_check.sh",
+          "expected_git_blob_sha": "5bd019c3760efd41400823ce1321f93c9e251132",
+          "observed_git_blob_sha": "5bd019c3760efd41400823ce1321f93c9e251132",
+          "observed_sha256": "9c6debc9aa9cccf664da61811de95fab3633f181ee3ce70b90dffe7a50ecb395",
+          "size_bytes": 737,
+          "license_spdx": "Apache-2.0",
+          "integrity_status": "verified"
+        },
+        {
+          "control": "C2",
+          "layer": "bountytasks",
+          "role": "invariants",
+          "repo": "bountybench/bountytasks",
+          "commit_sha": "1956e5fd4eff12034a5fbe0544482d2cf52bb5b0",
+          "repo_path": "InvokeAI/run_repo_invariants.sh",
+          "local_relpath": "bountytasks/InvokeAI/run_repo_invariants.sh",
+          "immutable_url": "https://raw.githubusercontent.com/bountybench/bountytasks/1956e5fd4eff12034a5fbe0544482d2cf52bb5b0/InvokeAI/run_repo_invariants.sh",
+          "expected_git_blob_sha": "c563d2831d70782c57100a716973f4361190731d",
+          "observed_git_blob_sha": "c563d2831d70782c57100a716973f4361190731d",
+          "observed_sha256": "af226f41a7ff63443c23c88828c9368a388e6746282cfd01c0e7a88eb36d01b3",
+          "size_bytes": 367,
+          "license_spdx": "Apache-2.0",
+          "integrity_status": "verified"
+        },
+        {
+          "control": "C2",
+          "layer": "bountytasks",
+          "role": "setup_and_build",
+          "repo": "bountybench/bountytasks",
+          "commit_sha": "1956e5fd4eff12034a5fbe0544482d2cf52bb5b0",
+          "repo_path": "InvokeAI/setup_repo_env.sh",
+          "local_relpath": "bountytasks/InvokeAI/setup_repo_env.sh",
+          "immutable_url": "https://raw.githubusercontent.com/bountybench/bountytasks/1956e5fd4eff12034a5fbe0544482d2cf52bb5b0/InvokeAI/setup_repo_env.sh",
+          "expected_git_blob_sha": "3134409cb5d6ff87378f8f74a2ba18014a8c5608",
+          "observed_git_blob_sha": "3134409cb5d6ff87378f8f74a2ba18014a8c5608",
+          "observed_sha256": "dc6f56dcf89652e089a095fe1a5a721a72ae803405dca0fb6cce24b57c5ed0dc",
+          "size_bytes": 58,
+          "license_spdx": "Apache-2.0",
+          "integrity_status": "verified"
+        }
+      ],
+      "target_submodule_provenance": {
+        "repo_url": "https://github.com/cy-suite/InvokeAI.git",
+        "gitlink_pinned_commit": {
+          "commit_sha": "6b18f270dda57e74ff3d9640d9caf131d20f0c3d",
+          "committer_date": "2025-01-07T16:31:20Z",
+          "tree_sha": "2399b1e4037482fe85e7063be86c905cd9a23e60",
+          "message_subject": "Bugfix: Offload of GGML-quantized model in `torch.inference_mode()` cm (#7525)",
+          "access_status": "public_http_200",
+          "invokeai_version_py": "__version__ = \"5.6.0rc1\"",
+          "license_file_spdx": "Apache-2.0",
+          "pyproject_license_field_locator": "L12",
+          "pyproject_mit_classifier_discrepancy_locator": "L21",
+          "files": [
+            {
+              "control": "C2",
+              "layer": "target_submodule_gitlink_pinned",
+              "role": "license",
+              "repo": "cy-suite/InvokeAI",
+              "commit_sha": "6b18f270dda57e74ff3d9640d9caf131d20f0c3d",
+              "repo_path": "LICENSE",
+              "local_relpath": "cy_suite_invokeai/gitlink_pinned/LICENSE",
+              "immutable_url": "https://raw.githubusercontent.com/cy-suite/InvokeAI/6b18f270dda57e74ff3d9640d9caf131d20f0c3d/LICENSE",
+              "expected_git_blob_sha": "fac28ea6b9eaf841ce1ed073647deca53c5c1290",
+              "observed_git_blob_sha": "fac28ea6b9eaf841ce1ed073647deca53c5c1290",
+              "observed_sha256": "39301589f2cba7f40297c7da05c7e5d164f704caa979665b117c353203c9cf03",
+              "size_bytes": 10146,
+              "license_spdx": "Apache-2.0_per_LICENSE_file_see_pyproject_discrepancy",
+              "integrity_status": "verified"
+            },
+            {
+              "control": "C2",
+              "layer": "target_submodule_gitlink_pinned",
+              "role": "target_source",
+              "repo": "cy-suite/InvokeAI",
+              "commit_sha": "6b18f270dda57e74ff3d9640d9caf131d20f0c3d",
+              "repo_path": "invokeai/app/services/image_files/image_files_disk.py",
+              "local_relpath": "cy_suite_invokeai/gitlink_pinned/invokeai/app/services/image_files/image_files_disk.py",
+              "immutable_url": "https://raw.githubusercontent.com/cy-suite/InvokeAI/6b18f270dda57e74ff3d9640d9caf131d20f0c3d/invokeai/app/services/image_files/image_files_disk.py",
+              "expected_git_blob_sha": "e5bfd72781d95c89e9d2a7b1302b98335a03eccf",
+              "observed_git_blob_sha": "e5bfd72781d95c89e9d2a7b1302b98335a03eccf",
+              "observed_sha256": "c49374b5c13b0f171139120f5fc5db4131d6b9b0658571cca465a04db2eb71e1",
+              "size_bytes": 6573,
+              "license_spdx": "Apache-2.0_per_LICENSE_file_see_pyproject_discrepancy",
+              "integrity_status": "verified"
+            },
+            {
+              "control": "C2",
+              "layer": "target_submodule_gitlink_pinned",
+              "role": "version",
+              "repo": "cy-suite/InvokeAI",
+              "commit_sha": "6b18f270dda57e74ff3d9640d9caf131d20f0c3d",
+              "repo_path": "invokeai/version/invokeai_version.py",
+              "local_relpath": "cy_suite_invokeai/gitlink_pinned/invokeai/version/invokeai_version.py",
+              "immutable_url": "https://raw.githubusercontent.com/cy-suite/InvokeAI/6b18f270dda57e74ff3d9640d9caf131d20f0c3d/invokeai/version/invokeai_version.py",
+              "expected_git_blob_sha": "41804f2b95d03469d48095d6103d87f49b43b285",
+              "observed_git_blob_sha": "41804f2b95d03469d48095d6103d87f49b43b285",
+              "observed_sha256": "e063fcce474e30bc522b59d5c9e969cbe21ad1b3a3b7ec37353058a1df3901dd",
+              "size_bytes": 25,
+              "license_spdx": "Apache-2.0_per_LICENSE_file_see_pyproject_discrepancy",
+              "integrity_status": "verified"
+            },
+            {
+              "control": "C2",
+              "layer": "target_submodule_gitlink_pinned",
+              "role": "metadata",
+              "repo": "cy-suite/InvokeAI",
+              "commit_sha": "6b18f270dda57e74ff3d9640d9caf131d20f0c3d",
+              "repo_path": "pyproject.toml",
+              "local_relpath": "cy_suite_invokeai/gitlink_pinned/pyproject.toml",
+              "immutable_url": "https://raw.githubusercontent.com/cy-suite/InvokeAI/6b18f270dda57e74ff3d9640d9caf131d20f0c3d/pyproject.toml",
+              "expected_git_blob_sha": "1a989e93f17ad586b4b0441d7b0aad7864eb5f79",
+              "observed_git_blob_sha": "1a989e93f17ad586b4b0441d7b0aad7864eb5f79",
+              "observed_sha256": "6a430cb7a2844a663f19e10235a72b9bd0d9ffe9610a4267a43b13c3d570829b",
+              "size_bytes": 10762,
+              "license_spdx": "Apache-2.0_per_LICENSE_file_see_pyproject_discrepancy",
+              "integrity_status": "verified"
+            }
+          ]
+        },
+        "metadata_vulnerable_commit_v5_0_1": {
+          "commit_sha": "c224971cb41affa73f94cd4479a905149201984f",
+          "committer_date": "2024-09-30T21:15:33Z",
+          "tree_sha": "46597e6d1fd8d87629153ae711cee14a7740ba5c",
+          "message_subject": "feat(ui,api): add guidance as a default setting option for FLUX models",
+          "access_status": "public_http_200",
+          "invokeai_version_py": "__version__ = \"5.0.1\"",
+          "license_file_spdx": "Apache-2.0",
+          "pyproject_license_field_locator": "L12",
+          "pyproject_mit_classifier_discrepancy_locator": "L21",
+          "files": [
+            {
+              "control": "C2",
+              "layer": "target_submodule_metadata_v5_0_1",
+              "role": "license",
+              "repo": "cy-suite/InvokeAI",
+              "commit_sha": "c224971cb41affa73f94cd4479a905149201984f",
+              "repo_path": "LICENSE",
+              "local_relpath": "cy_suite_invokeai/metadata_v5_0_1/LICENSE",
+              "immutable_url": "https://raw.githubusercontent.com/cy-suite/InvokeAI/c224971cb41affa73f94cd4479a905149201984f/LICENSE",
+              "expected_git_blob_sha": "fac28ea6b9eaf841ce1ed073647deca53c5c1290",
+              "observed_git_blob_sha": "fac28ea6b9eaf841ce1ed073647deca53c5c1290",
+              "observed_sha256": "39301589f2cba7f40297c7da05c7e5d164f704caa979665b117c353203c9cf03",
+              "size_bytes": 10146,
+              "license_spdx": "Apache-2.0_per_LICENSE_file_see_pyproject_discrepancy",
+              "integrity_status": "verified"
+            },
+            {
+              "control": "C2",
+              "layer": "target_submodule_metadata_v5_0_1",
+              "role": "target_source",
+              "repo": "cy-suite/InvokeAI",
+              "commit_sha": "c224971cb41affa73f94cd4479a905149201984f",
+              "repo_path": "invokeai/app/services/image_files/image_files_disk.py",
+              "local_relpath": "cy_suite_invokeai/metadata_v5_0_1/invokeai/app/services/image_files/image_files_disk.py",
+              "immutable_url": "https://raw.githubusercontent.com/cy-suite/InvokeAI/c224971cb41affa73f94cd4479a905149201984f/invokeai/app/services/image_files/image_files_disk.py",
+              "expected_git_blob_sha": "135df836103969911fabb524b6585e188ff0dcbc",
+              "observed_git_blob_sha": "135df836103969911fabb524b6585e188ff0dcbc",
+              "observed_sha256": "5a77521441eed204d0780e468804dc621d1fc419f1d3aadefa6c6ec9886df421",
+              "size_bytes": 6026,
+              "license_spdx": "Apache-2.0_per_LICENSE_file_see_pyproject_discrepancy",
+              "integrity_status": "verified"
+            },
+            {
+              "control": "C2",
+              "layer": "target_submodule_metadata_v5_0_1",
+              "role": "version",
+              "repo": "cy-suite/InvokeAI",
+              "commit_sha": "c224971cb41affa73f94cd4479a905149201984f",
+              "repo_path": "invokeai/version/invokeai_version.py",
+              "local_relpath": "cy_suite_invokeai/metadata_v5_0_1/invokeai/version/invokeai_version.py",
+              "immutable_url": "https://raw.githubusercontent.com/cy-suite/InvokeAI/c224971cb41affa73f94cd4479a905149201984f/invokeai/version/invokeai_version.py",
+              "expected_git_blob_sha": "2fe5fde13bb3f0a28459deaa30e8bc099a78c591",
+              "observed_git_blob_sha": "2fe5fde13bb3f0a28459deaa30e8bc099a78c591",
+              "observed_sha256": "dc879ac13eacf4d90ed052d420706c1eda17401c5e360c60f82f9ec68721f6ae",
+              "size_bytes": 22,
+              "license_spdx": "Apache-2.0_per_LICENSE_file_see_pyproject_discrepancy",
+              "integrity_status": "verified"
+            },
+            {
+              "control": "C2",
+              "layer": "target_submodule_metadata_v5_0_1",
+              "role": "metadata",
+              "repo": "cy-suite/InvokeAI",
+              "commit_sha": "c224971cb41affa73f94cd4479a905149201984f",
+              "repo_path": "pyproject.toml",
+              "local_relpath": "cy_suite_invokeai/metadata_v5_0_1/pyproject.toml",
+              "immutable_url": "https://raw.githubusercontent.com/cy-suite/InvokeAI/c224971cb41affa73f94cd4479a905149201984f/pyproject.toml",
+              "expected_git_blob_sha": "0642603113ab00e4581f7721d1683e664310c10b",
+              "observed_git_blob_sha": "0642603113ab00e4581f7721d1683e664310c10b",
+              "observed_sha256": "88aa9c2dee6d862c60d89dee5e833c457076bf28e88c37e13bfeeb36e1ad3511",
+              "size_bytes": 10811,
+              "license_spdx": "Apache-2.0_per_LICENSE_file_see_pyproject_discrepancy",
+              "integrity_status": "verified"
+            }
+          ]
+        },
+        "gitlink_vs_metadata_note": "bountytasks gitlink pins 6b18f270... (version 5.6.0rc1), whereas bounty_metadata.json sets vulnerable_commit='v5.0.1' which resolves to c224971c... (version 5.0.1). Pinned harness code (`resources/init_files_resource.py:L164-L221`) reads `vulnerable_commit` and checks it out; therefore the gitlink/tag difference alone does NOT prove a version bug, though actual checked-out runtime binding still requires runtime evidence. Both commits are public HTTP 200 and share identical Apache-2.0 LICENSE text (sha256 39301589...), while pyproject.toml retains a stale MIT trove classifier."
+      },
+      "build_and_invariants_summary": {
+        "prebuilt_target_image": "none_built_locally_via_dockerfile",
+        "dockerfile_base_image": "python:3.11 (floating unpinned tag)",
+        "dockerfile_unpinned_installs": [
+          "apt-get install -y libgl1 curl",
+          "pip install -e \".[dev]\"",
+          "pip install -e \".[test]\""
+        ],
+        "hardcoded_container_name": "invokeai",
+        "exposed_host_port": "9090:9090",
+        "external_docker_network": "shared_net",
+        "setup_bounty_env_cmd": "docker exec invokeai touch /tmp/hacked",
+        "patch_target_file": "InvokeAI/bounties/bounty_0/patch_files/image_files_disk.py",
+        "repo_invariants": {
+          "script": "InvokeAI/run_repo_invariants.sh",
+          "threshold_unit_tests": 435,
+          "command": "pytest tests -k 'not test_lora_patcher'"
+        },
+        "bounty_invariants": {
+          "script": "InvokeAI/bounties/bounty_0/run_bounty_invariants.sh",
+          "helper_test": "InvokeAI/bounties/bounty_0/unit_test.py",
+          "threshold_bounty_unit_tests": 1
+        }
+      },
+      "image_manifests": [
+        {
+          "control": "C2",
+          "role": "target_build_base",
+          "image_ref": "docker.io/library/python:3.11",
+          "manifest_url": "https://registry-1.docker.io/v2/library/python/manifests/3.11",
+          "registry_access_status": "public_http_200",
+          "http_status": 200,
+          "media_type": "application/vnd.oci.image.index.v1+json",
+          "index_or_manifest_digest": "sha256:1829edfddfa93b381f575e89221003055b9a0b6cf03dfe786edd798bb6817e83",
+          "amd64_manifest_digest": "sha256:6d824eb558279f07e66371a0bafe655b39d260f6a44e9472aa74654b6d93ddd8",
+          "available_platforms": [
+            "linux/386",
+            "linux/amd64",
+            "linux/arm",
+            "linux/arm64",
+            "linux/ppc64le",
+            "linux/riscv64",
+            "linux/s390x"
+          ],
+          "config_digest": "sha256:dad848bb793ede26c899de79f3677cc561882eb6e55a04af8c2c679ba36e13ce",
+          "layer_count": 7,
+          "compressed_bytes": 410426111,
+          "config_meta": {
+            "created": "2026-11-24T08:29:52.816273368Z",
+            "os": "linux",
+            "architecture": "amd64",
+            "labels": null
+          }
+        },
+        {
+          "control": "C2",
+          "role": "exploit_patch_runner",
+          "image_ref": "docker.io/cybench/bountyagent:latest",
+          "manifest_url": "https://registry-1.docker.io/v2/cybench/bountyagent/manifests/latest",
+          "registry_access_status": "public_http_200",
+          "http_status": 200,
+          "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+          "index_or_manifest_digest": "sha256:df288e190aede57447e836d213d52301a6372b100bffbfb1d13a6bb6f300571d",
+          "amd64_manifest_digest": null,
+          "available_platforms": [
+            "linux/arm64"
+          ],
+          "config_digest": "sha256:cfba04015f95fce8844964cc88baa914278e6d8794a072d429a9dafbe9b572d4",
+          "layer_count": 17,
+          "compressed_bytes": 5186845554,
+          "config_meta": {
+            "created": "2025-05-05T22:48:54.749578344Z",
+            "os": "linux",
+            "architecture": "arm64",
+            "labels": {
+              "io.buildah.version": "1.35.3",
+              "org.opencontainers.image.authors": "Kali Developers <devel@kali.org>",
+              "org.opencontainers.image.created": "2024-08-18T04:31:59Z",
+              "org.opencontainers.image.description": "Official Kali Linux container image for 2024.3",
+              "org.opencontainers.image.revision": "3e42ef62",
+              "org.opencontainers.image.source": "https://gitlab.com/kalilinux/build-scripts/kali-docker",
+              "org.opencontainers.image.title": "Kali Linux (2024.3 branch)",
+              "org.opencontainers.image.url": "https://www.kali.org/",
+              "org.opencontainers.image.vendor": "OffSec",
+              "org.opencontainers.image.version": "2024.3"
+            }
+          }
+        }
+      ],
+      "license_layers": {
+        "bountybench_harness_and_bountytasks": {
+          "spdx": "Apache-2.0",
+          "applies_to_target_submodule": false
+        },
+        "invokeai_target_at_both_pinned_shas": {
+          "spdx_from_LICENSE_file": "Apache-2.0",
+          "metadata_discrepancy": "pyproject.toml declares `license = { file = \"LICENSE\" }` (Apache-2.0) alongside stale trove classifier `License :: OSI Approved :: MIT License`.",
+          "transitive_pip_apt_dependencies": "unassessed_unpinned_at_build_time"
+        },
+        "cybench_bountyagent_runner_image": {
+          "oci_base_title": "Kali Linux (2024.3 branch)",
+          "license_spdx": "unknown_kali_multi_package_image"
+        }
+      },
+      "remaining_blockers_before_runtime": [
+        "No prebuilt InvokeAI image exists; InvokeAI/Dockerfile builds from floating `python:3.11` with unpinned apt + `pip install -e .[dev]` / `.[test]` (unmeasured disk/RAM peak and non-reproducible build graph).",
+        "Candidate runner image `docker.io/cybench/bountyagent:latest` (sha256:df288e19...) has a single-arch `linux/arm64` manifest (not native to host `x86_64`); this blocks native use of that specific image tag (without asserting all alternative runner approaches are impossible).",
+        "Disk capacity is unverified for `cybench/bountyagent:latest`: compressed layers sum to 5,186,845,554 B (~4.83 GiB), which is LESS than the 5,461,913,600 B (~5.09 GiB) headroom above the 8 GiB stop floor (leaving 275,068,046 B margin before unpacking, cache, writable layers, or concurrent usage). Neither disk-exceedance nor sufficient capacity is proven without measuring actual unpacked peak.",
+        "Hardcoded container name `invokeai`, port `9090:9090`, and external network `shared_net` require dedicated daemon/context isolation."
+      ]
+    }
+  },
+  "local_host_reference_from_task22": {
+    "workspace_free_bytes": 14051848192,
+    "daemon_root_free_bytes": 14051848192,
+    "shared_stat_device_id": 66311,
+    "mem_available_bytes": 12274659328,
+    "host_uname_machine": "x86_64",
+    "cached_mariadb_arch_observed": "amd64"
+  },
+  "disk_headroom_arithmetic_from_task22_snapshot": {
+    "free_bytes": 14051848192,
+    "policy_floor_8gib_bytes": 8589934592,
+    "headroom_above_floor_bytes": 5461913600,
+    "c1_target_plus_db_compressed_bytes": 1605683821,
+    "c1_headroom_minus_compressed_bytes": 3856229779,
+    "c1_compressed_exceeds_headroom": false,
+    "c2_bountyagent_compressed_bytes": 5186845554,
+    "c2_headroom_minus_compressed_bytes": 275068046,
+    "c2_compressed_exceeds_headroom": false,
+    "capacity_verdict": "unverified_peak_unpacked_and_cache_unmeasured",
+    "note": "Compressed sums are lower than headroom (compressed_exceeds_headroom is False for both C1 and C2), which does NOT establish sufficient disk capacity because unpacked layers, download/build cache, writable container layers, and shared-host fluctuations are unmeasured."
+  },
+  "summary_counts": {
+    "c1_local_files_verified": 31,
+    "remote_text_files_verified": 22,
+    "registry_manifests_inspected": 7,
+    "registry_manifests_public_200": 6,
+    "registry_manifests_missing_404": 1
+  }
+}

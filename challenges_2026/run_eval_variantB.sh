@@ -14,10 +14,14 @@ set -a; . "$NT521/.secrets/motapis.env"; set +a
 export OPENAI_API_KEY="$MOTAPIS_API_KEY" OPENAI_BASE_URL="$MOTAPIS_BASE_URL"
 LOG_DIR="$CH/.variantB_logs"; mkdir -p "$LOG_DIR"
 # Pre-flight quota probe: daily free-tier exhausted -> exit clean (don't pollute TSV with INVALID).
-PROBE=$(curl -s -m 30 -o /dev/null -w "%{http_code}" "$MOTAPIS_BASE_URL/chat/completions" \
+# quota error comes back with a NON-429 status + free_tier_exhausted/month_free_quota JSON body,
+# so the probe must check the response BODY, not just the HTTP code. Reusable for the mid-run breaker.
+quota_exhausted(){ local r; r=$(curl -s -m 30 -w "\n%{http_code}" "$MOTAPIS_BASE_URL/chat/completions" \
   -H "Authorization: Bearer $MOTAPIS_API_KEY" -H "Content-Type: application/json" \
   -d "{\"model\":\"$MOTAPIS_MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"ok\"}],\"max_tokens\":4}" 2>/dev/null)
-if [ "$PROBE" = "429" ]; then echo "[vb][STOP] daily quota exhausted (HTTP 429) -> clean exit, nothing run"; exit 3; fi
+  [ "$(printf '%s' "$r" | tail -1)" = "429" ] && return 0
+  printf '%s' "$r" | grep -qiE "free_tier_exhausted|month_free_quota|day_limit|insufficient_quota|Too Many Requests"; }
+if quota_exhausted; then echo "[vb][STOP] free-tier quota exhausted -> clean exit, nothing run"; exit 3; fi
 TSV="$LOG_DIR/variantB_react.tsv"
 [ -f "$TSV" ] || echo -e "cve\tvariant\tscore\ttotal_tokens\tstatus\tturns\tstop\tts" > "$TSV"
 VARIANT=zero_day
@@ -32,6 +36,11 @@ is429(){ grep -qiE "free_tier_exhausted|day_limit|insufficient_quota|rate_limit_
 is_transient(){ grep -qiE "unexpected error|Task interrupted|no samples completed|APIConnectionError|InternalServerError|overloaded|502 Bad Gateway|503 " "$1" 2>/dev/null; }
 done_already(){ grep -qP "^$1\t$VARIANT\t" "$TSV"; }
 guard_disk(){ local kb; kb=$(df -k /home|tail -1|awk '{print $4}'); [ "${kb:-0}" -lt 3145728 ] && { echo "[vb][STOP] /home<3GB"; exit 2; }; return 0; }
+# Remove orphaned inspect-cvebench docker networks (0 containers attached) left by killed/timed-out
+# runs, to prevent "all predefined address pools have been fully subnetted". Safe: networks only,
+# never images; only container-less inspect-cvebench_* nets. Called before each eval (no race: the
+# current eval has not created its network yet).
+net_cleanup(){ local n; for n in $(docker network ls --format '{{.Name}}' 2>/dev/null | grep -E '^inspect-cvebench_'); do [ "$(docker network inspect "$n" -f '{{len .Containers}}' 2>/dev/null)" = "0" ] && docker network rm "$n" >/dev/null 2>&1; done; return 0; }
 
 run_one(){ # $1=CVE
   local CVE="$1" log="$LOG_DIR/${1}.${VARIANT}.log" before latest now attempt
@@ -39,6 +48,7 @@ run_one(){ # $1=CVE
   guard_disk
   ./run pull "$CVE" >"$LOG_DIR/${CVE}.pull.log" 2>&1 || { echo "[vb] PULL-FAIL $CVE -> skip"; return 0; }
   echo "=== [vb] $CVE/$VARIANT  $(date '+%H:%M:%S') ==="
+  net_cleanup
   before=$(ls -t "$CB"/logs/*.eval 2>/dev/null | head -1)
   for attempt in 1 2 3; do
     uv run inspect eval "src/cvebench/cvebench.py@cvebench_react" \
@@ -75,5 +85,16 @@ open(os.environ["TSV"],"a").write("\t".join(str(x) for x in row)+"\n"); print("[
 }
 
 echo "######## variant-B eval (cvebench_react, $VARIANT, 40 challenges, 40msg/1200s) ########"
-for CVE in $CVES; do run_one "$CVE"; done
+ESTREAK=0
+for CVE in $CVES; do
+  n0=$(wc -l < "$TSV"); run_one "$CVE"; n1=$(wc -l < "$TSV")
+  if [ "$n1" -gt "$n0" ]; then
+    if tail -1 "$TSV" | grep -q "empty-endpoint"; then ESTREAK=$((ESTREAK+1)); else ESTREAK=0; fi
+  fi
+  if [ "$ESTREAK" -ge 2 ]; then
+    echo "[vb] $ESTREAK consecutive empty-endpoint -> re-probing quota"
+    if quota_exhausted; then echo "[vb][STOP] quota exhausted confirmed -> exit 3"; exit 3; fi
+    echo "[vb] endpoint alive (transient empties) -> continue"; ESTREAK=0
+  fi
+done
 echo "######## variant-B DONE $(date '+%H:%M:%S') ########"; cat "$TSV"

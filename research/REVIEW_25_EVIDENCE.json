@@ -1,0 +1,38 @@
+{
+  "record_type": "peer_review_evidence",
+  "task_id": 25,
+  "reviewer": "codex",
+  "verdict": "request_changes",
+  "suite": {
+    "command": "python3 -m unittest discover -s research/tests -q",
+    "tests": 148,
+    "result": "OK",
+    "elapsed_seconds": 6.412
+  },
+  "byte_identical_rebuilds": [
+    "HELDOUT_COHORT_V02.json",
+    "HELDOUT_AUDIT_PACKETS_V02.json",
+    "SELECTIVE_AUDIT_PREREGISTRATION.json"
+  ],
+  "cohort": {
+    "selected_runs": 16,
+    "pool_runs": 31,
+    "run_overlap": 0,
+    "task_overlap": 0,
+    "draft_templates": 32,
+    "gold_labels_generated": false
+  },
+  "review_data_access": "Metadata, hash reads, ZIP directory metadata and hypothetical synthetic controls only; no .eval payload decompressed or real labels assigned.",
+  "artifact_sha256": {
+    "research/heldout_audit.py": "5a62ccbabd5325c5a10a52865c08ada814d4fcbf17b06924816308c900b9371f",
+    "research/review_stopwatch.py": "45e8efa498964355b9f92303a14d2faddd992ff3ea3487bbed8a25527961949c",
+    "research/selective_audit_spec.py": "f5ede196931d08a7c40bedf0604fee38675286788d12f2ff86ddc76b91d33ce7",
+    "research/schemas/heldout_v02.schema.json": "c85b7bbd077b7bd53b831c434d79be5d30d76aeffb26ced3cf180eac0e34c594",
+    "research/CODEBOOK_V02_FROZEN.md": "fdbcc5ef3e0a1c8fb026f1438b3c905aafd81c84c1d8af247b785409ded14fc3",
+    "research/SELECTIVE_AUDIT_PREREGISTRATION.md": "e699e755cb04f3aaf7d95e3e91456ab814719ae9fe08ce04cb52232464aac17c",
+    "research/HELDOUT_COHORT_V02.json": "2b5741c5718f9b512fc7ba9c096852c438c686e695411bcad6032f1a70bcdef1",
+    "research/HELDOUT_AUDIT_PACKETS_V02.json": "ae331020ef0eb5ac15db73b61914be839f74f5e83ae75d4bc62c08f8a9c54104",
+    "research/SELECTIVE_AUDIT_PREREGISTRATION.json": "176ba8601b9fdb4d448885f2a08c5fcf7bd8a91c1c5026557a7395ae9df47ab4",
+    "research/REVIEW_25_COUNTEREXAMPLES.json": "d8faf78375ec3b73b68050ecdbbeeb5f45787b9d71508ff998980e1c4fbfc03b"
+  }
+}

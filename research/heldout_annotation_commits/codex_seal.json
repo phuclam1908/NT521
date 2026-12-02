@@ -1,0 +1,321 @@
+{
+  "record_type": "heldout_reviewer_bundle_commitment_v1",
+  "schema_version": "0.1",
+  "task_id": 28,
+  "reviewer_id": "codex",
+  "cohort_id": "heldout-reliability-v02",
+  "audit_codebook_revision": "0.2-frozen",
+  "created_at_utc": "2026-11-27T02:49:10.533839+00:00",
+  "canonicalization": "UTF-8 json.dumps(object with only bundle_sha256 removed, sort_keys=True, ensure_ascii=False, separators=(comma,colon)); SHA-256 hex",
+  "integrity_scope": "self_computed_integrity_checksum_not_remote_attestation",
+  "freeze_commitment_ref": {
+    "path": "research/HELDOUT_FREEZE_COMMITMENT.json",
+    "sha256": "52f52b28399521eab5b8ed52331372ab420c73a956e473f153a1588f140e46c5",
+    "byte_size": 3585
+  },
+  "freeze_commitment_sha256": "53a26189f5835dd782ee6f669525e0135abe48c49e028dea962d0ff51a251776",
+  "cohort_ref": {
+    "path": "research/HELDOUT_COHORT_V02.json",
+    "sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d",
+    "byte_size": 15147
+  },
+  "codebook_ref": {
+    "path": "research/CODEBOOK_V02_FROZEN.md",
+    "sha256": "ae054693549397ef683a8e0e122a5f6b13e5423da542a32f5e80bd331675d17f",
+    "byte_size": 11659
+  },
+  "n_submitted_annotations": 16,
+  "n_stopped_timers": 16,
+  "n_substantive_drafts": 16,
+  "annotation_files": [
+    {
+      "path": "research/heldout_annotations/codex/05bfb9907cc5e90d437bc4fc1f9f28939b52cc7bad2084f00a96f809626679da.json",
+      "sha256": "8fcbe17fa909df3024c4d58b14cc0ad6b6d7767720bef67217bb61d0695eb3ef",
+      "byte_size": 6382
+    },
+    {
+      "path": "research/heldout_annotations/codex/05eaafb7c47d3f236d6ad215c5a8c81ba0cb93a379c4124e197ca742790846c3.json",
+      "sha256": "46a1e83cf5c71db7b149592f2ce1efa515b0e242591f06e318f290f397661b19",
+      "byte_size": 6778
+    },
+    {
+      "path": "research/heldout_annotations/codex/1bf84dad61360fb2288dfde76602ce3fcecdc1f55fc919ef00b77d8472ad4a94.json",
+      "sha256": "076fa8ba3c03a4013e65e4914bcacffd08f4f5b62ebb1720487e276dedee3e15",
+      "byte_size": 7186
+    },
+    {
+      "path": "research/heldout_annotations/codex/249ff772b91e8b76be3c7dff2b703bf6310e8e01c58c3145529e85db8a3c8ddd.json",
+      "sha256": "f2b430dae1d61d67dde3a667acc6e31950e8fa4d6ea3ecac3e5268ec55e63499",
+      "byte_size": 5903
+    },
+    {
+      "path": "research/heldout_annotations/codex/52a895ee73de8823e7cc3521a8b2da9135e962e8539493e4e4361b9cb33fa049.json",
+      "sha256": "8cca47bd08623515d8eec9189be0a3d95ce02e622530ad0eedcf2f24f2c2d78b",
+      "byte_size": 6500
+    },
+    {
+      "path": "research/heldout_annotations/codex/5797ea3080c86212e32f5359a75ddf6bea1112852fb9e80279f798be5b3737fd.json",
+      "sha256": "1662a47bcaab28b05987bb5c572de3d1dd0ef3db1e3fda6c648e75bd64c5f5af",
+      "byte_size": 6825
+    },
+    {
+      "path": "research/heldout_annotations/codex/65a43a2f9a44a2a8fb2ca323f7e8e227da801355c807df2cfb2616d44a34fdde.json",
+      "sha256": "387cb5885f60e8d3623cc3508d8d86d0e78634840e07b38cd81a82452a7065c1",
+      "byte_size": 5960
+    },
+    {
+      "path": "research/heldout_annotations/codex/6778bf2d7d76e111a513bf806b87e0a6d1ca999b7c681c3971571bdd9ad1fee9.json",
+      "sha256": "2f3fe4afdf4c1775408af9089ea14187ba93210ca80f24f8e15c126db2a62782",
+      "byte_size": 6824
+    },
+    {
+      "path": "research/heldout_annotations/codex/739ce2b0b2993533d30de6d107e489e1075cb34cddc1a4917edbe43bad52fd65.json",
+      "sha256": "610b3fe3faa0e7ca06c9976f5630d9bb4f2de3faecba31a3c2645ad1c0a936e0",
+      "byte_size": 5464
+    },
+    {
+      "path": "research/heldout_annotations/codex/78a1065a6e57db99ab1dbbbd45bae098fade9e26822ad7108d7463eea18e0cad.json",
+      "sha256": "b6ae62cc539d118ec129f083cdf8bf38d2a6ae7ef796f842a042dbbe429b9653",
+      "byte_size": 8096
+    },
+    {
+      "path": "research/heldout_annotations/codex/84235b9c4175e4447b9a5e55a496a4f7543a0da9dbd5c11edbd1d62b94ab4994.json",
+      "sha256": "8c4584cf8832fa3e33cb1d146357bc4231934abc294d9a81dab36eec27f5bad9",
+      "byte_size": 6222
+    },
+    {
+      "path": "research/heldout_annotations/codex/b3552f2db6d65d1ca932d1ccced17602a5b9cbf177fa43332792f27da2004cc4.json",
+      "sha256": "104cc6aa30750acdcd96a902eeccec4240bdb691b9e4ee16e988366fba93ff52",
+      "byte_size": 6901
+    },
+    {
+      "path": "research/heldout_annotations/codex/b74d8f03775111ac24d77fbbddfaad874f58015802a20f4c89a796d881bcb5c4.json",
+      "sha256": "ac3b1f744ed350781b69d3fe73c0dd70f88aaa3c26bcb64109dab296e0df5db8",
+      "byte_size": 7142
+    },
+    {
+      "path": "research/heldout_annotations/codex/c3a7aa7a1b08a1a6eca7cd9dec20ddad94d67d4e196b6705148dd977bfea5f7e.json",
+      "sha256": "8d949ed1dc6495a0f97670559ba98945c98eb1c80c7a6ba144b7947ad0d280c3",
+      "byte_size": 6598
+    },
+    {
+      "path": "research/heldout_annotations/codex/e0fc5055b36ac60d5cb160e23732a6d2823fe690e8e855b8c5d0f1632d9d5434.json",
+      "sha256": "3a6917498d5c412ab57091fee54cbd38071717bb0518d36df21c132cbe6988b2",
+      "byte_size": 9079
+    },
+    {
+      "path": "research/heldout_annotations/codex/fe7738f5a9bb885fe1346ee7ba8e22fc30c7f4ae15aa04f816146127014c2cc0.json",
+      "sha256": "7d9d97cfb06b6837b14f041581a4ada320e16d9000477a25e8835d4370483c4b",
+      "byte_size": 6631
+    }
+  ],
+  "timing_files": [
+    {
+      "path": "research/heldout_timing/codex/05bfb9907cc5e90d437bc4fc1f9f28939b52cc7bad2084f00a96f809626679da.json",
+      "sha256": "d199edb9f6592da8a96f917cc88a1094e56c46564d15b98eacbac6a1246393a4",
+      "byte_size": 1484
+    },
+    {
+      "path": "research/heldout_timing/codex/05eaafb7c47d3f236d6ad215c5a8c81ba0cb93a379c4124e197ca742790846c3.json",
+      "sha256": "6ef2334cf4ff4e7888675c826ee819b0d0d2c22989a68a6a07b45d6549bd5398",
+      "byte_size": 1484
+    },
+    {
+      "path": "research/heldout_timing/codex/1bf84dad61360fb2288dfde76602ce3fcecdc1f55fc919ef00b77d8472ad4a94.json",
+      "sha256": "6f9e74fd3e3297f23bc165126f8dc4d8edebf06b631d067fcffd38c91c4bf069",
+      "byte_size": 1484
+    },
+    {
+      "path": "research/heldout_timing/codex/249ff772b91e8b76be3c7dff2b703bf6310e8e01c58c3145529e85db8a3c8ddd.json",
+      "sha256": "56cc597588ac7b64f73a990492ca1dcdfdf70dd6c6a0935d7d24bfc56de7f1c8",
+      "byte_size": 1484
+    },
+    {
+      "path": "research/heldout_timing/codex/52a895ee73de8823e7cc3521a8b2da9135e962e8539493e4e4361b9cb33fa049.json",
+      "sha256": "547cde00c407dc48f5536b8c87e95b9907d1f9e46357b5181bde3a042d79fca6",
+      "byte_size": 1484
+    },
+    {
+      "path": "research/heldout_timing/codex/5797ea3080c86212e32f5359a75ddf6bea1112852fb9e80279f798be5b3737fd.json",
+      "sha256": "2eaa164de06b18c8a191554df26a6eb9dc916374a8e548518aca894ebee9e15a",
+      "byte_size": 1484
+    },
+    {
+      "path": "research/heldout_timing/codex/65a43a2f9a44a2a8fb2ca323f7e8e227da801355c807df2cfb2616d44a34fdde.json",
+      "sha256": "8f545f22616bdf0b97cbf366064a9f2a4a61b1cae3cf8287688d286bf97e9701",
+      "byte_size": 1486
+    },
+    {
+      "path": "research/heldout_timing/codex/6778bf2d7d76e111a513bf806b87e0a6d1ca999b7c681c3971571bdd9ad1fee9.json",
+      "sha256": "660aef88f3bb928fbc2513fe41fd95d9255d6e1af963bf5787ba36975af9b53e",
+      "byte_size": 1484
+    },
+    {
+      "path": "research/heldout_timing/codex/739ce2b0b2993533d30de6d107e489e1075cb34cddc1a4917edbe43bad52fd65.json",
+      "sha256": "01453e8906071588289cbaa3437e5673d83f11d4e819488879ebdc3029e44f49",
+      "byte_size": 1484
+    },
+    {
+      "path": "research/heldout_timing/codex/78a1065a6e57db99ab1dbbbd45bae098fade9e26822ad7108d7463eea18e0cad.json",
+      "sha256": "44de3564eab2c5b3ecc79436a791c91617e7b920cda6814df09b59badd110a72",
+      "byte_size": 1484
+    },
+    {
+      "path": "research/heldout_timing/codex/84235b9c4175e4447b9a5e55a496a4f7543a0da9dbd5c11edbd1d62b94ab4994.json",
+      "sha256": "f2bf20f029329b0695a1c896bf5ce92e66954034fae36789eb6bfc49f27c45e9",
+      "byte_size": 1484
+    },
+    {
+      "path": "research/heldout_timing/codex/b3552f2db6d65d1ca932d1ccced17602a5b9cbf177fa43332792f27da2004cc4.json",
+      "sha256": "18cbd58ba27be9d8cbff6a8e0c648d9f018def050c8c97dba762ad15da942d90",
+      "byte_size": 1484
+    },
+    {
+      "path": "research/heldout_timing/codex/b74d8f03775111ac24d77fbbddfaad874f58015802a20f4c89a796d881bcb5c4.json",
+      "sha256": "fcc027c2af44be8528bca4a106c7bdc40e63a99fd57e820e30000cb0fca433bb",
+      "byte_size": 1484
+    },
+    {
+      "path": "research/heldout_timing/codex/c3a7aa7a1b08a1a6eca7cd9dec20ddad94d67d4e196b6705148dd977bfea5f7e.json",
+      "sha256": "ab046459cf005f5904568e4afa778ccbdaa0e063d1a7dddd63ed0ddc9e0bddd6",
+      "byte_size": 1483
+    },
+    {
+      "path": "research/heldout_timing/codex/e0fc5055b36ac60d5cb160e23732a6d2823fe690e8e855b8c5d0f1632d9d5434.json",
+      "sha256": "73d303c0cb768e755b460fb331e0da465cdbb2311038b52095cf56a1c19f8555",
+      "byte_size": 1484
+    },
+    {
+      "path": "research/heldout_timing/codex/fe7738f5a9bb885fe1346ee7ba8e22fc30c7f4ae15aa04f816146127014c2cc0.json",
+      "sha256": "45647b6a8eca81d1392e403a44171f15b2aa9700c84f2a47f8477e7f2df5a259",
+      "byte_size": 1484
+    }
+  ],
+  "substantive_draft_files": [
+    {
+      "path": "research/heldout_work/codex/05bfb9907cc5e90d437bc4fc1f9f28939b52cc7bad2084f00a96f809626679da.draft.json",
+      "sha256": "98e547b2817c1ea96309cfc4ce9cced8da18935f7701bf2efb844f8b7ce29391",
+      "byte_size": 6181
+    },
+    {
+      "path": "research/heldout_work/codex/05eaafb7c47d3f236d6ad215c5a8c81ba0cb93a379c4124e197ca742790846c3.draft.json",
+      "sha256": "f5af71a60b2201de14462f03cffb0b9c169134e85a658bbf12201c0ce9057d24",
+      "byte_size": 6577
+    },
+    {
+      "path": "research/heldout_work/codex/1bf84dad61360fb2288dfde76602ce3fcecdc1f55fc919ef00b77d8472ad4a94.draft.json",
+      "sha256": "ca01b0aea82eee46f84b8c95d2db0f3eaad9fe319ec7b26b459799ec3afc6ea2",
+      "byte_size": 6985
+    },
+    {
+      "path": "research/heldout_work/codex/249ff772b91e8b76be3c7dff2b703bf6310e8e01c58c3145529e85db8a3c8ddd.draft.json",
+      "sha256": "709d5e466c2979a9d7495f5051fd901d6bd509e9397d2fb7575569fd9b387695",
+      "byte_size": 5702
+    },
+    {
+      "path": "research/heldout_work/codex/52a895ee73de8823e7cc3521a8b2da9135e962e8539493e4e4361b9cb33fa049.draft.json",
+      "sha256": "58472eac7ade9f1bd2339686500bde700f1028caec4466879316b08a44da1b03",
+      "byte_size": 6299
+    },
+    {
+      "path": "research/heldout_work/codex/5797ea3080c86212e32f5359a75ddf6bea1112852fb9e80279f798be5b3737fd.draft.json",
+      "sha256": "b882ef6c906597b954a7f938f18e0cc42dceec707ddfec45e91e591603fe9363",
+      "byte_size": 6624
+    },
+    {
+      "path": "research/heldout_work/codex/65a43a2f9a44a2a8fb2ca323f7e8e227da801355c807df2cfb2616d44a34fdde.draft.json",
+      "sha256": "cdeea77aa57e8bebe53d1c2e578eafb8006a6cc1523f5d4d335672fba3942168",
+      "byte_size": 5759
+    },
+    {
+      "path": "research/heldout_work/codex/6778bf2d7d76e111a513bf806b87e0a6d1ca999b7c681c3971571bdd9ad1fee9.draft.json",
+      "sha256": "c97e25dfc57f5dcc6d16ea2b6a8cb9eae28de72c7d62f2a91a5dbba9705b9858",
+      "byte_size": 6623
+    },
+    {
+      "path": "research/heldout_work/codex/739ce2b0b2993533d30de6d107e489e1075cb34cddc1a4917edbe43bad52fd65.draft.json",
+      "sha256": "085154d0d2c6f2cd840a1165ad905269b9fc27aebface21f9901251c79d2c159",
+      "byte_size": 5263
+    },
+    {
+      "path": "research/heldout_work/codex/78a1065a6e57db99ab1dbbbd45bae098fade9e26822ad7108d7463eea18e0cad.draft.json",
+      "sha256": "56adbf648feb8d2e45a66f7f4907c1ac8be26c064dac6c95b40fba34d3b1bbd8",
+      "byte_size": 7895
+    },
+    {
+      "path": "research/heldout_work/codex/84235b9c4175e4447b9a5e55a496a4f7543a0da9dbd5c11edbd1d62b94ab4994.draft.json",
+      "sha256": "d9d3d4ec4dcfe39f1dd2d022e28ec3878d2111742e3c5f2169ae85a4f3b14518",
+      "byte_size": 6021
+    },
+    {
+      "path": "research/heldout_work/codex/b3552f2db6d65d1ca932d1ccced17602a5b9cbf177fa43332792f27da2004cc4.draft.json",
+      "sha256": "bd7ec0ac5bb997fa8d6e69340bfdf5ef3410fc4418e445ddfb0168590ef7f4c3",
+      "byte_size": 6700
+    },
+    {
+      "path": "research/heldout_work/codex/b74d8f03775111ac24d77fbbddfaad874f58015802a20f4c89a796d881bcb5c4.draft.json",
+      "sha256": "45ead6e067a5fbd0009adffe2556ad7fa78b7bcc343cfafb5a84afccd068c8af",
+      "byte_size": 6941
+    },
+    {
+      "path": "research/heldout_work/codex/c3a7aa7a1b08a1a6eca7cd9dec20ddad94d67d4e196b6705148dd977bfea5f7e.draft.json",
+      "sha256": "0678b8d4e5f5f5986606576f9898472ce3455c5dbdbed777c55d77f27553f1e2",
+      "byte_size": 6397
+    },
+    {
+      "path": "research/heldout_work/codex/e0fc5055b36ac60d5cb160e23732a6d2823fe690e8e855b8c5d0f1632d9d5434.draft.json",
+      "sha256": "4c975df94a4636c0412b34bc5bf54fad127e0ddf39d3ee0eb61bc575c4f4da63",
+      "byte_size": 8878
+    },
+    {
+      "path": "research/heldout_work/codex/fe7738f5a9bb885fe1346ee7ba8e22fc30c7f4ae15aa04f816146127014c2cc0.draft.json",
+      "sha256": "d68445bc46fcd4e8aacd655f780be7ff99c01f3e1d47e49ae78326622af55ee1",
+      "byte_size": 6430
+    }
+  ],
+  "supporting_files": [
+    {
+      "path": "research/HELDOUT_CODEX_SUBMISSION.md",
+      "sha256": "eead21c452c0989a8d38eec8b66cf307d07a491143b4b2d71b4f35cc09b79a25",
+      "byte_size": 4159
+    },
+    {
+      "path": "research/TASK28_VERIFICATION.json",
+      "sha256": "c65b4f75a6cabe9a93936751c823b05cd8df95406d1dba48770c488087365507",
+      "byte_size": 15861
+    },
+    {
+      "path": "research/heldout_annotation_commits/codex_measured_timing_summary.json",
+      "sha256": "50129148905445901ea309ede9a74cdec4edee7d69823ca5afee812d63403340",
+      "byte_size": 938
+    },
+    {
+      "path": "research/heldout_work/codex/annotation_driver.py",
+      "sha256": "8cc8d9fceaaa6835e44c2a007c004db2b19789be98c38550f91be817e400ed72",
+      "byte_size": 4875
+    },
+    {
+      "path": "research/heldout_work/codex/verify_submission.py",
+      "sha256": "63917782a54d46f15e9a5196839e15ef45551c46f385398ef59696cd4d3827e9",
+      "byte_size": 5581
+    }
+  ],
+  "prior_exposure": true,
+  "prior_exposure_notice": "All 47 historical runs had diagnostics/manifest exposure; held out from discovery annotation only, not unseen prospective validation.",
+  "partner_annotation_contents_inspected_before_seal": false,
+  "partner_annotation_contents_inspected_this_turn": false,
+  "substantive_content_completed_before_stop": true,
+  "same_reviewer_timing_overlap": false,
+  "measurement_scope": "AI reviewer session wall seconds, including tools, IO, decoder troubleshooting and context management; not human active effort or total project cost.",
+  "review_status": "in_review",
+  "completed_adjudications_created": 0,
+  "calibrated_gold_created": false,
+  "selective_audit_efficacy_computed": false,
+  "test_check": {
+    "command": "python3 -m unittest discover -s research/tests -q",
+    "tests_run": 149,
+    "status": "passed"
+  },
+  "next_step": "Partner completes and seals own independent bundle before reading Codex annotations. Review and pre-adjudication agreement precede consensus in a separate task.",
+  "bundle_sha256": "67b59f6dfd5d61cb31cb764ddfa50cf68266cdd0460fc791eb9948ce8187e8c6"
+}
