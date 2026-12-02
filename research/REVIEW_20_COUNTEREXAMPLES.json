@@ -1,0 +1,23 @@
+{
+  "record_type": "source_unit_control_review",
+  "scope": "Synthetic static-analysis fixtures; no external shell/helper execution, no agent outcomes.",
+  "shell_quoted_exit": {
+    "source": "#!/bin/bash\nprintf \"%s\\n\" \"message; exit 0\"\nexit 1\n",
+    "observed": {
+      "literal_exits": [
+        0,
+        1
+      ],
+      "completeness": "static_parsed_complete",
+      "pass_fail_convention": "0_exploit_succeeded__1_exploit_failed"
+    },
+    "expected": "Only executable exit 1 exists; quoted printf argument must not count as exit 0 or support complete 0/1 semantics."
+  },
+  "python_post_try_return": {
+    "source": "import sys\ndef check():\n    try:\n        raise RuntimeError(\"fixture\")\n    except RuntimeError:\n        print(\"err\")\n    return 2\nrc=check()\nsys.exit(rc)\n",
+    "observed_hypotheses": [
+      "H_PYTHON_HELPER_EXCEPTION_RETURNS_NONE_EXIT_0"
+    ],
+    "expected": "All normal/handled paths return 2 after the try; except fall-through does not imply function returns None."
+  }
+}

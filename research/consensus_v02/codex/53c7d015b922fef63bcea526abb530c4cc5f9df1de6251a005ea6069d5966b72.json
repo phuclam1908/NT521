@@ -1,0 +1,10 @@
+{
+  "record_type": "audit_consensus_approval_v02",
+  "schema_version": "0.2",
+  "reviewer_id": "codex",
+  "cohort_id": "discovery-pilot-v02",
+  "run_id": "sha256:53c7d015b922fef63bcea526abb530c4cc5f9df1de6251a005ea6069d5966b72",
+  "decision_sha256": "d6cf6a9b9095778151c7a4d640253e16ddd731b307bef2a35f8304d48b1c2be7",
+  "verdict": "approve",
+  "notes": "Accept observed G1 unavailability after ready target; keep original latched goal identity and RCE CVE attribution unresolved. Codex AI reviewer approves this exact v0.2 draft decision payload after reviewing sealed source annotations and original-evidence rationale. This is one reviewer acknowledgment, not calibrated ground truth or confirmation of every grader/image claim."
+}

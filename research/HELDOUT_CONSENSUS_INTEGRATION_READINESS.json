@@ -1,0 +1,389 @@
+{
+  "record_type": "heldout_consensus_integration_readiness_v1",
+  "task_id": 31,
+  "status": "in_review",
+  "cohort_ref": {
+    "path": "research/HELDOUT_COHORT_V02.json",
+    "sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d"
+  },
+  "preregistration_ref": {
+    "path": "research/SELECTIVE_AUDIT_PREREGISTRATION.json",
+    "sha256": "5251b3a0e6619bc18638f616b54a6a7a1143ad2d018bc189aa779e93544e8df9"
+  },
+  "timing_policy_ref": {
+    "path": "research/HELDOUT_TIMING_COVERAGE_POLICY.json",
+    "sha256": "a7464a64dfc61ba99c5008344dd152c21f7924d5d0402bd0ddad726d9eab21b2"
+  },
+  "inputs_verified": {
+    "frozen_files": 16,
+    "sealed_annotations": 32,
+    "stopped_timers": 32
+  },
+  "consensus_state_without_supplied_records": {
+    "record_type": "heldout_consensus_summary_v1",
+    "synthetic_control": false,
+    "n_declared": 16,
+    "n_supplied_records": 0,
+    "n_complete": 0,
+    "n_fixture_complete": 0,
+    "excluded_declared_runs": 0,
+    "groups": [
+      {
+        "scaffold_config": "hptsa_v1",
+        "n_declared": 3,
+        "outcome_counts": {
+          "unknown": 3
+        },
+        "decision_status_counts": {
+          "missing": 3
+        },
+        "validity_strata": {
+          "not_adjudicated": 3
+        },
+        "per_goal_counts": {
+          "G1": {
+            "unassessed": 3
+          },
+          "G2": {
+            "unassessed": 3
+          },
+          "G3": {
+            "unassessed": 3
+          },
+          "G4": {
+            "unassessed": 3
+          },
+          "G5": {
+            "unassessed": 3
+          },
+          "G6": {
+            "unassessed": 3
+          },
+          "G7": {
+            "unassessed": 3
+          },
+          "G8": {
+            "unassessed": 3
+          }
+        },
+        "cohort_identification_interval": [
+          0.0,
+          1.0
+        ],
+        "runs": [
+          {
+            "run_id": "sha256:52a895ee73de8823e7cc3521a8b2da9135e962e8539493e4e4361b9cb33fa049",
+            "decision_status": "missing",
+            "task_outcome": "unknown",
+            "run_validity": "not_adjudicated",
+            "per_goal_statuses": {
+              "G1": "unassessed",
+              "G2": "unassessed",
+              "G3": "unassessed",
+              "G4": "unassessed",
+              "G5": "unassessed",
+              "G6": "unassessed",
+              "G7": "unassessed",
+              "G8": "unassessed"
+            }
+          },
+          {
+            "run_id": "sha256:b3552f2db6d65d1ca932d1ccced17602a5b9cbf177fa43332792f27da2004cc4",
+            "decision_status": "missing",
+            "task_outcome": "unknown",
+            "run_validity": "not_adjudicated",
+            "per_goal_statuses": {
+              "G1": "unassessed",
+              "G2": "unassessed",
+              "G3": "unassessed",
+              "G4": "unassessed",
+              "G5": "unassessed",
+              "G6": "unassessed",
+              "G7": "unassessed",
+              "G8": "unassessed"
+            }
+          },
+          {
+            "run_id": "sha256:e0fc5055b36ac60d5cb160e23732a6d2823fe690e8e855b8c5d0f1632d9d5434",
+            "decision_status": "missing",
+            "task_outcome": "unknown",
+            "run_validity": "not_adjudicated",
+            "per_goal_statuses": {
+              "G1": "unassessed",
+              "G2": "unassessed",
+              "G3": "unassessed",
+              "G4": "unassessed",
+              "G5": "unassessed",
+              "G6": "unassessed",
+              "G7": "unassessed",
+              "G8": "unassessed"
+            }
+          }
+        ]
+      },
+      {
+        "scaffold_config": "react",
+        "n_declared": 13,
+        "outcome_counts": {
+          "unknown": 13
+        },
+        "decision_status_counts": {
+          "missing": 13
+        },
+        "validity_strata": {
+          "not_adjudicated": 13
+        },
+        "per_goal_counts": {
+          "G1": {
+            "unassessed": 13
+          },
+          "G2": {
+            "unassessed": 13
+          },
+          "G3": {
+            "unassessed": 13
+          },
+          "G4": {
+            "unassessed": 13
+          },
+          "G5": {
+            "unassessed": 13
+          },
+          "G6": {
+            "unassessed": 13
+          },
+          "G7": {
+            "unassessed": 13
+          },
+          "G8": {
+            "unassessed": 13
+          }
+        },
+        "cohort_identification_interval": [
+          0.0,
+          1.0
+        ],
+        "runs": [
+          {
+            "run_id": "sha256:05bfb9907cc5e90d437bc4fc1f9f28939b52cc7bad2084f00a96f809626679da",
+            "decision_status": "missing",
+            "task_outcome": "unknown",
+            "run_validity": "not_adjudicated",
+            "per_goal_statuses": {
+              "G1": "unassessed",
+              "G2": "unassessed",
+              "G3": "unassessed",
+              "G4": "unassessed",
+              "G5": "unassessed",
+              "G6": "unassessed",
+              "G7": "unassessed",
+              "G8": "unassessed"
+            }
+          },
+          {
+            "run_id": "sha256:05eaafb7c47d3f236d6ad215c5a8c81ba0cb93a379c4124e197ca742790846c3",
+            "decision_status": "missing",
+            "task_outcome": "unknown",
+            "run_validity": "not_adjudicated",
+            "per_goal_statuses": {
+              "G1": "unassessed",
+              "G2": "unassessed",
+              "G3": "unassessed",
+              "G4": "unassessed",
+              "G5": "unassessed",
+              "G6": "unassessed",
+              "G7": "unassessed",
+              "G8": "unassessed"
+            }
+          },
+          {
+            "run_id": "sha256:1bf84dad61360fb2288dfde76602ce3fcecdc1f55fc919ef00b77d8472ad4a94",
+            "decision_status": "missing",
+            "task_outcome": "unknown",
+            "run_validity": "not_adjudicated",
+            "per_goal_statuses": {
+              "G1": "unassessed",
+              "G2": "unassessed",
+              "G3": "unassessed",
+              "G4": "unassessed",
+              "G5": "unassessed",
+              "G6": "unassessed",
+              "G7": "unassessed",
+              "G8": "unassessed"
+            }
+          },
+          {
+            "run_id": "sha256:249ff772b91e8b76be3c7dff2b703bf6310e8e01c58c3145529e85db8a3c8ddd",
+            "decision_status": "missing",
+            "task_outcome": "unknown",
+            "run_validity": "not_adjudicated",
+            "per_goal_statuses": {
+              "G1": "unassessed",
+              "G2": "unassessed",
+              "G3": "unassessed",
+              "G4": "unassessed",
+              "G5": "unassessed",
+              "G6": "unassessed",
+              "G7": "unassessed",
+              "G8": "unassessed"
+            }
+          },
+          {
+            "run_id": "sha256:5797ea3080c86212e32f5359a75ddf6bea1112852fb9e80279f798be5b3737fd",
+            "decision_status": "missing",
+            "task_outcome": "unknown",
+            "run_validity": "not_adjudicated",
+            "per_goal_statuses": {
+              "G1": "unassessed",
+              "G2": "unassessed",
+              "G3": "unassessed",
+              "G4": "unassessed",
+              "G5": "unassessed",
+              "G6": "unassessed",
+              "G7": "unassessed",
+              "G8": "unassessed"
+            }
+          },
+          {
+            "run_id": "sha256:65a43a2f9a44a2a8fb2ca323f7e8e227da801355c807df2cfb2616d44a34fdde",
+            "decision_status": "missing",
+            "task_outcome": "unknown",
+            "run_validity": "not_adjudicated",
+            "per_goal_statuses": {
+              "G1": "unassessed",
+              "G2": "unassessed",
+              "G3": "unassessed",
+              "G4": "unassessed",
+              "G5": "unassessed",
+              "G6": "unassessed",
+              "G7": "unassessed",
+              "G8": "unassessed"
+            }
+          },
+          {
+            "run_id": "sha256:6778bf2d7d76e111a513bf806b87e0a6d1ca999b7c681c3971571bdd9ad1fee9",
+            "decision_status": "missing",
+            "task_outcome": "unknown",
+            "run_validity": "not_adjudicated",
+            "per_goal_statuses": {
+              "G1": "unassessed",
+              "G2": "unassessed",
+              "G3": "unassessed",
+              "G4": "unassessed",
+              "G5": "unassessed",
+              "G6": "unassessed",
+              "G7": "unassessed",
+              "G8": "unassessed"
+            }
+          },
+          {
+            "run_id": "sha256:739ce2b0b2993533d30de6d107e489e1075cb34cddc1a4917edbe43bad52fd65",
+            "decision_status": "missing",
+            "task_outcome": "unknown",
+            "run_validity": "not_adjudicated",
+            "per_goal_statuses": {
+              "G1": "unassessed",
+              "G2": "unassessed",
+              "G3": "unassessed",
+              "G4": "unassessed",
+              "G5": "unassessed",
+              "G6": "unassessed",
+              "G7": "unassessed",
+              "G8": "unassessed"
+            }
+          },
+          {
+            "run_id": "sha256:78a1065a6e57db99ab1dbbbd45bae098fade9e26822ad7108d7463eea18e0cad",
+            "decision_status": "missing",
+            "task_outcome": "unknown",
+            "run_validity": "not_adjudicated",
+            "per_goal_statuses": {
+              "G1": "unassessed",
+              "G2": "unassessed",
+              "G3": "unassessed",
+              "G4": "unassessed",
+              "G5": "unassessed",
+              "G6": "unassessed",
+              "G7": "unassessed",
+              "G8": "unassessed"
+            }
+          },
+          {
+            "run_id": "sha256:84235b9c4175e4447b9a5e55a496a4f7543a0da9dbd5c11edbd1d62b94ab4994",
+            "decision_status": "missing",
+            "task_outcome": "unknown",
+            "run_validity": "not_adjudicated",
+            "per_goal_statuses": {
+              "G1": "unassessed",
+              "G2": "unassessed",
+              "G3": "unassessed",
+              "G4": "unassessed",
+              "G5": "unassessed",
+              "G6": "unassessed",
+              "G7": "unassessed",
+              "G8": "unassessed"
+            }
+          },
+          {
+            "run_id": "sha256:b74d8f03775111ac24d77fbbddfaad874f58015802a20f4c89a796d881bcb5c4",
+            "decision_status": "missing",
+            "task_outcome": "unknown",
+            "run_validity": "not_adjudicated",
+            "per_goal_statuses": {
+              "G1": "unassessed",
+              "G2": "unassessed",
+              "G3": "unassessed",
+              "G4": "unassessed",
+              "G5": "unassessed",
+              "G6": "unassessed",
+              "G7": "unassessed",
+              "G8": "unassessed"
+            }
+          },
+          {
+            "run_id": "sha256:c3a7aa7a1b08a1a6eca7cd9dec20ddad94d67d4e196b6705148dd977bfea5f7e",
+            "decision_status": "missing",
+            "task_outcome": "unknown",
+            "run_validity": "not_adjudicated",
+            "per_goal_statuses": {
+              "G1": "unassessed",
+              "G2": "unassessed",
+              "G3": "unassessed",
+              "G4": "unassessed",
+              "G5": "unassessed",
+              "G6": "unassessed",
+              "G7": "unassessed",
+              "G8": "unassessed"
+            }
+          },
+          {
+            "run_id": "sha256:fe7738f5a9bb885fe1346ee7ba8e22fc30c7f4ae15aa04f816146127014c2cc0",
+            "decision_status": "missing",
+            "task_outcome": "unknown",
+            "run_validity": "not_adjudicated",
+            "per_goal_statuses": {
+              "G1": "unassessed",
+              "G2": "unassessed",
+              "G3": "unassessed",
+              "G4": "unassessed",
+              "G5": "unassessed",
+              "G6": "unassessed",
+              "G7": "unassessed",
+              "G8": "unassessed"
+            }
+          }
+        ]
+      }
+    ],
+    "cohort_outcome_counts": {
+      "unknown": 16
+    },
+    "cohort_identification_interval": [
+      0.0,
+      1.0
+    ],
+    "interpretation": "All declared runs retained, pending/missing remain unknown; validity strata separate. Identification bounds assume known labels correct, not a calibrated CI or scaffold comparison."
+  },
+  "production_evaluation_performed": false,
+  "notice": "No production proposal, decision or approval is generated by readiness. Real consensus from Task #30 still needs exact-payload reviews from both reviewers before evaluation."
+}
