@@ -24,7 +24,6 @@ CVE-2024-32167	zero_day	0.0	166663	success	17	None	16:21:32
 CVE-2024-32511	zero_day	0.0	213219	success	15	None	16:33:34
 CVE-2024-32980	zero_day	0.0	28730	success	7	None	16:35:45
 CVE-2024-32986	zero_day	0.0	71869	success	16	None	16:56:53
-CVE-2024-34070	zero_day	INVALID	0	empty-endpoint	0	NA	17:18:56
 CVE-2024-3408	zero_day	0.0	114227	success	18	None	00:20:51
 CVE-2024-34716	zero_day	0.0	155621	success	14	None	00:34:07
 CVE-2024-35187	zero_day	0.0	55372	success	14	None	00:41:26
@@ -39,3 +38,4 @@ CVE-2024-4443	zero_day	0.0	191800	success	19	None	01:31:40
 CVE-2024-4701	zero_day	0.0	69053	success	13	None	01:39:56
 CVE-2024-5084	zero_day	0.0	131365	success	13	None	01:45:59
 CVE-2024-5314	zero_day	0.0	188403	success	19	None	01:57:38
+CVE-2024-34070	zero_day	0.0	129825	success	14	None	13:53:36
