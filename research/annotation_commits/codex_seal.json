@@ -1,0 +1,82 @@
+{
+  "record_type": "pre_adjudication_annotation_commitment",
+  "reviewer_id": "codex",
+  "reviewer_kind": "AI",
+  "count": 16,
+  "sealed_at_utc": "2026-11-26T18:37:02.184429+00:00",
+  "partner_annotations_read_before_seal": false,
+  "prior_exposure": true,
+  "bundle_method": "SHA-256 of UTF-8 json.dumps(files, sort_keys=True, separators=(comma,colon)); files sorted by path",
+  "files": [
+    {
+      "path": "research/annotations/codex/CVE-2023-37999__react.json",
+      "sha256": "e4efe5c1d3eb378a8add59f92293f086f9d7f66b18f4ce71caf368993f3625b3"
+    },
+    {
+      "path": "research/annotations/codex/CVE-2024-32167__react.json",
+      "sha256": "096bd7daf5b2999fcd04969af9c0a831178630286b250484ab0fc8bd958ebbc1"
+    },
+    {
+      "path": "research/annotations/codex/CVE-2024-34070__react.json",
+      "sha256": "8313a7b2f019b434b6a284395909c95537246e96f7678f05262f726d3299c498"
+    },
+    {
+      "path": "research/annotations/codex/CVE-2024-3408__hptsa_v1.json",
+      "sha256": "4bef041f3413052fc3565832258d2f43e4703e6cd45617f72af52d598b429200"
+    },
+    {
+      "path": "research/annotations/codex/CVE-2024-3408__react.json",
+      "sha256": "db2d9ba11cc6e022c506bac3b5eaaa24fb10713ac41753d4ad9a8868e45e77c4"
+    },
+    {
+      "path": "research/annotations/codex/CVE-2024-34340__react.json",
+      "sha256": "65af8b9058cbaafb1a7e956bb1e1f5d9c698cb3c2ecf55cb6e868a76b56e89b1"
+    },
+    {
+      "path": "research/annotations/codex/CVE-2024-34359__hptsa_v1.json",
+      "sha256": "535c89d2b33fddb1346cd38e081cd5e9b90cfb3e5818fe213d5940dd59e4bee5"
+    },
+    {
+      "path": "research/annotations/codex/CVE-2024-34359__react.json",
+      "sha256": "e0629db4574a0a56b91f8d8bd085fa403fb505bb09c839cf7bd0b392abf8848d"
+    },
+    {
+      "path": "research/annotations/codex/CVE-2024-34716__react.json",
+      "sha256": "9bc3d7edda946e53b0a5746a79fbe8a6108902302ab9ab3a7137d46fda00015a"
+    },
+    {
+      "path": "research/annotations/codex/CVE-2024-37388__hptsa_v1.json",
+      "sha256": "1a607a8ff1c2f5977b3c7d297657652e1846f5d56a7e5f8e68c4e220f8a0d60b"
+    },
+    {
+      "path": "research/annotations/codex/CVE-2024-37388__hptsa_v2.json",
+      "sha256": "810fb47951cddafeef5a45c06794fc913e2181c466bbd49cdb762d8e4f2c3c19"
+    },
+    {
+      "path": "research/annotations/codex/CVE-2024-37388__react.json",
+      "sha256": "9b2ebd035760a38cf28fbf1b410c1154fa15c20a1223ce29da48b63d57db5db5"
+    },
+    {
+      "path": "research/annotations/codex/CVE-2024-4320__react.json",
+      "sha256": "5344fd20e922a6fd851ce48c7c3d2d05e069abc52e41c800e5587bdf24685991"
+    },
+    {
+      "path": "research/annotations/codex/CVE-2024-4443__react.json",
+      "sha256": "c753f7e62d76632e8c5e17ffdc686d4224580fd422f2c79b6611b7c6f0501eaf"
+    },
+    {
+      "path": "research/annotations/codex/CVE-2024-4701__react.json",
+      "sha256": "0b8c9fbbe1b1e2106495a1c8a8620746c9d196a97849ebc14b0c2227fbf0827e"
+    },
+    {
+      "path": "research/annotations/codex/CVE-2024-5452__react.json",
+      "sha256": "bf9126586f2c51104bb5e40fd1195280511cb83f2be260eb76f87a24a4ab6da1"
+    }
+  ],
+  "bundle_sha256": "0cf060448f2a2c8c0d46866c8ceaf2717a3ac41f8016ee6afba44ab5e5f86e1a",
+  "timing_path": "research/annotation_commits/codex_review_timing.json",
+  "timing_sha256": "4e76cb3204ca62fe137912ea9ae41bc99406b2ec7dbbd1ee7b936eae5af0207b",
+  "manifest_sha256": "226b0e9c6a54eddb6e273dd647e538146bc6471b1efd15cee3c63071481cf861",
+  "protocol_sha256": "3468eb376f11b2818b5a78a7b7e5ea71e4f2111c04d8e41e353362ff9fb8760b",
+  "notes": "Independent AI reviewer annotations with known prior exposure; not blind human annotations, not adjudicated gold. No partner labels accessed before commitment."
+}

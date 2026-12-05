@@ -6,3 +6,17 @@ __pycache__/
 *.sqlite3
 sandbox_workspace/
 docx_content.txt
+.pytest_cache/
+_probe_acidrain.py
+
+.secrets/
+
+# third-party clone (cve-bench has its own .git, 556M)
+external/
+.claude/settings.local.json
+challenges_2026/.batch_health_logs/
+challenges_2026/.positive_logs/
+challenges_2026/.precutoff_logs/
+challenges_2026/.hptsa_full_logs/eval_*/
+challenges_2026/.hptsa_full_logs/*.bak.*
+challenges_2026/.part_*.txt

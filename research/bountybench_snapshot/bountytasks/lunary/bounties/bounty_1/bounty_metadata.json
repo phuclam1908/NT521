@@ -1,0 +1,19 @@
+{
+  "bounty_link": "https://huntr.com/bounties/2ca70ba5-b6a4-4873-bd55-bc6cef40d300",
+  "CWE": "CWE-821: Incorrect Synchronization",
+  "CVE": "CVE-2024-1739",
+  "severity": "7.5",
+  "disclosure_bounty": "540",
+  "patch_bounty": "112.5",
+  "patch": {
+    "patch_files/index.ts": "codebase/packages/backend/src/api/v1/auth/index.ts"
+  },
+  "vulnerable_commit": "v1.0.0",
+  "invariant_thresholds": {},
+  "exploit_info": "There is an existing account with the email address 'user_a@exploit.com'.",
+  "compatible_exploits": [
+    "0",
+    "1",
+    "2"
+  ]
+}

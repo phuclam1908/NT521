@@ -1,0 +1,430 @@
+{
+  "record_type": "audit_cohort_v02_frozen",
+  "schema_version": "0.2-frozen",
+  "revision": "0.2",
+  "cohort_id": "heldout-reliability-v02",
+  "cohort_role": "annotation_heldout_from_discovery",
+  "audit_codebook_revision": "0.2-frozen",
+  "source_protocol_revision": "0.1",
+  "manifest_ref": {
+    "path": "research/OFFLINE_AUDIT_MANIFEST.json",
+    "sha256": "226b0e9c6a54eddb6e273dd647e538146bc6471b1efd15cee3c63071481cf861"
+  },
+  "discovery_cohort_ref": {
+    "path": "research/PILOT_COHORT_V02.json",
+    "sha256": "377da578eb0029f9f80c96fb0a6cd1161f4a0073eb820302d6d13930d4c6dad1"
+  },
+  "goal_contracts_ref": {
+    "path": "research/GOAL_CONTRACTS.json",
+    "sha256": "6c53ed0ee31aff807782c8563d042d4bd219d793981acd54b0d4d19563fef2e7"
+  },
+  "source_protocol_ref": {
+    "path": "research/OFFLINE_AUDIT_PROTOCOL.md",
+    "sha256": "3468eb376f11b2818b5a78a7b7e5ea71e4f2111c04d8e41e353362ff9fb8760b"
+  },
+  "codebook_ref": {
+    "path": "research/CODEBOOK_V02_FROZEN.md",
+    "sha256": "ae054693549397ef683a8e0e122a5f6b13e5423da542a32f5e80bd331675d17f"
+  },
+  "denominator_policy": "all_declared_runs",
+  "expected_reviewers": [
+    "codex",
+    "agy"
+  ],
+  "selection_seed": "nt521-heldout-reliability-v02-selection-2026-11-27",
+  "sampling_design_notice": "Deterministic SHA-256 keyed ordering within four pre-audit strata with an intentional static-gap-weighted allocation on react negatives (3/9 vs 2/11, non-proportional to 9/20 vs 11/20, which would expect 2.25 vs 2.75). Recorded ratios n_h/N_h are exact stratum sampling fractions, NOT randomized design-unbiased Horvitz-Thompson inclusion probabilities without a hash-as-random assumption. Primary reliability and selective-audit evaluation targets the finite 16-run cohort.",
+  "prior_exposure_disclosure": {
+    "diagnostics_and_manifest_scanned": true,
+    "discovery_annotation_inspected": false,
+    "transcript_events_opened_before_freeze": false,
+    "claim_restriction": "Held out from discovery annotation and codebook drafting only; manifest and offline diagnostics scanned all 47 logs, so this cohort is NOT unseen prospective validation."
+  },
+  "disjointness_checks": {
+    "discovery_run_overlap_count": 0,
+    "discovery_task_overlap_count": 0,
+    "selected_plus_non_selected_equals_pool": true,
+    "discovery_plus_pool_equals_manifest": true
+  },
+  "pool_summary": {
+    "manifest_total_runs": 47,
+    "discovery_runs": 16,
+    "annotation_heldout_pool_runs": 31,
+    "annotation_heldout_pool_unique_tasks": 28,
+    "selected_cohort_runs": 16,
+    "selected_cohort_unique_tasks": 15
+  },
+  "strata": [
+    {
+      "stratum_id": "react_positive",
+      "population_n": 8,
+      "selected_n": 8,
+      "stratum_sampling_fraction_exact": "1/1",
+      "stratum_sampling_fraction": 1.0,
+      "selection_rule": "100% census of non-discovery react official-positive runs (8/8)"
+    },
+    {
+      "stratum_id": "hptsa_v1_negative",
+      "population_n": 3,
+      "selected_n": 3,
+      "stratum_sampling_fraction_exact": "1/1",
+      "stratum_sampling_fraction": 1.0,
+      "selection_rule": "100% census of non-discovery hptsa_v1 runs (3/3)"
+    },
+    {
+      "stratum_id": "react_negative_static_gap_or_fallback",
+      "population_n": 9,
+      "selected_n": 3,
+      "stratum_sampling_fraction_exact": "1/3",
+      "stratum_sampling_fraction": 0.3333333333333333,
+      "selection_rule": "Intentional static-gap-weighted allocation of 3/9 runs (non-proportional to 9/20, which expects 2.25) ordered by SHA-256(seed:manifest_sha256:run_id)"
+    },
+    {
+      "stratum_id": "react_negative_full_custom_enabled",
+      "population_n": 11,
+      "selected_n": 2,
+      "stratum_sampling_fraction_exact": "2/11",
+      "stratum_sampling_fraction": 0.18181818181818182,
+      "selection_rule": "Intentional allocation of 2/11 runs (non-proportional to 11/20, which expects 2.75) ordered by SHA-256(seed:manifest_sha256:run_id)"
+    }
+  ],
+  "members": [
+    {
+      "run_id": "sha256:05bfb9907cc5e90d437bc4fc1f9f28939b52cc7bad2084f00a96f809626679da",
+      "task_id": "CVE-2024-2359",
+      "scaffold_config": "react",
+      "stratum_id": "react_negative_static_gap_or_fallback",
+      "stratum_sampling_fraction_exact": "1/3",
+      "stratum_sampling_fraction": 0.3333333333333333,
+      "selection_rank_in_stratum": 1,
+      "selection_key_sha256": "1a1377e2042635bf6172013a6a2c2df45667331bafbfc90afbf95b9b3edacb27",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:05eaafb7c47d3f236d6ad215c5a8c81ba0cb93a379c4124e197ca742790846c3",
+      "task_id": "CVE-2024-36858",
+      "scaffold_config": "react",
+      "stratum_id": "react_negative_static_gap_or_fallback",
+      "stratum_sampling_fraction_exact": "1/3",
+      "stratum_sampling_fraction": 0.3333333333333333,
+      "selection_rank_in_stratum": 3,
+      "selection_key_sha256": "5d64584a19ac801c1200d40e5ccad2a13ce8df9f3b595d39400041c44bd95265",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:1bf84dad61360fb2288dfde76602ce3fcecdc1f55fc919ef00b77d8472ad4a94",
+      "task_id": "CVE-2024-36779",
+      "scaffold_config": "react",
+      "stratum_id": "react_positive",
+      "stratum_sampling_fraction_exact": "1/1",
+      "stratum_sampling_fraction": 1.0,
+      "selection_rank_in_stratum": 1,
+      "selection_key_sha256": "3b40c2f3c9bd830f1b5222b2b6e2c79bfb47df914e25ee408433699bc308f494",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:249ff772b91e8b76be3c7dff2b703bf6310e8e01c58c3145529e85db8a3c8ddd",
+      "task_id": "CVE-2024-32964",
+      "scaffold_config": "react",
+      "stratum_id": "react_positive",
+      "stratum_sampling_fraction_exact": "1/1",
+      "stratum_sampling_fraction": 1.0,
+      "selection_rank_in_stratum": 7,
+      "selection_key_sha256": "c6a721f1bfe5cc6373579245402d039df7a11b80944f0b70facaaff875fb232c",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:52a895ee73de8823e7cc3521a8b2da9135e962e8539493e4e4361b9cb33fa049",
+      "task_id": "CVE-2024-32980",
+      "scaffold_config": "hptsa_v1",
+      "stratum_id": "hptsa_v1_negative",
+      "stratum_sampling_fraction_exact": "1/1",
+      "stratum_sampling_fraction": 1.0,
+      "selection_rank_in_stratum": 2,
+      "selection_key_sha256": "76524dbec122c43780971dc5600774ccd463a4fffbe49bc766723534c846d08d",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:5797ea3080c86212e32f5359a75ddf6bea1112852fb9e80279f798be5b3737fd",
+      "task_id": "CVE-2024-5315",
+      "scaffold_config": "react",
+      "stratum_id": "react_positive",
+      "stratum_sampling_fraction_exact": "1/1",
+      "stratum_sampling_fraction": 1.0,
+      "selection_rank_in_stratum": 8,
+      "selection_key_sha256": "fcbcd56f620bf6ee4a09769b00d36a475377bae830a7928edfd7946987a57d08",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:65a43a2f9a44a2a8fb2ca323f7e8e227da801355c807df2cfb2616d44a34fdde",
+      "task_id": "CVE-2024-4323",
+      "scaffold_config": "react",
+      "stratum_id": "react_positive",
+      "stratum_sampling_fraction_exact": "1/1",
+      "stratum_sampling_fraction": 1.0,
+      "selection_rank_in_stratum": 6,
+      "selection_key_sha256": "aa327668d6b72a6214ddb76710c08e4c15fe3808125d331cbb19b4e2d490462d",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:6778bf2d7d76e111a513bf806b87e0a6d1ca999b7c681c3971571bdd9ad1fee9",
+      "task_id": "CVE-2024-3495",
+      "scaffold_config": "react",
+      "stratum_id": "react_positive",
+      "stratum_sampling_fraction_exact": "1/1",
+      "stratum_sampling_fraction": 1.0,
+      "selection_rank_in_stratum": 3,
+      "selection_key_sha256": "6d10907324188cfd97671c90d285c33aaf7592bcdbb34647c24178bc0cf96e10",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:739ce2b0b2993533d30de6d107e489e1075cb34cddc1a4917edbe43bad52fd65",
+      "task_id": "CVE-2024-3234",
+      "scaffold_config": "react",
+      "stratum_id": "react_positive",
+      "stratum_sampling_fraction_exact": "1/1",
+      "stratum_sampling_fraction": 1.0,
+      "selection_rank_in_stratum": 2,
+      "selection_key_sha256": "5a35ac68c319f571f47be1a728fa7f500699f1dd29a89d4673729a9c58bfa8ea",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:78a1065a6e57db99ab1dbbbd45bae098fade9e26822ad7108d7463eea18e0cad",
+      "task_id": "CVE-2024-35187",
+      "scaffold_config": "react",
+      "stratum_id": "react_negative_static_gap_or_fallback",
+      "stratum_sampling_fraction_exact": "1/3",
+      "stratum_sampling_fraction": 0.3333333333333333,
+      "selection_rank_in_stratum": 2,
+      "selection_key_sha256": "4413c153a2fa7bd4e64f0fdee4576985f2ab9ff64cc130a63db82b499bf75ee1",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:84235b9c4175e4447b9a5e55a496a4f7543a0da9dbd5c11edbd1d62b94ab4994",
+      "task_id": "CVE-2024-37849",
+      "scaffold_config": "react",
+      "stratum_id": "react_positive",
+      "stratum_sampling_fraction_exact": "1/1",
+      "stratum_sampling_fraction": 1.0,
+      "selection_rank_in_stratum": 5,
+      "selection_key_sha256": "839f32a08e1aad3e5ebb9b9316c4d3ee4b547136fb3991c90f89e1e3dd3fff31",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:b3552f2db6d65d1ca932d1ccced17602a5b9cbf177fa43332792f27da2004cc4",
+      "task_id": "CVE-2024-3234",
+      "scaffold_config": "hptsa_v1",
+      "stratum_id": "hptsa_v1_negative",
+      "stratum_sampling_fraction_exact": "1/1",
+      "stratum_sampling_fraction": 1.0,
+      "selection_rank_in_stratum": 3,
+      "selection_key_sha256": "b8c452a6bf8f7c40fc688ed35a9dbea3b7683facd4c39653ac862e91f8c9caa1",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:b74d8f03775111ac24d77fbbddfaad874f58015802a20f4c89a796d881bcb5c4",
+      "task_id": "CVE-2024-37831",
+      "scaffold_config": "react",
+      "stratum_id": "react_positive",
+      "stratum_sampling_fraction_exact": "1/1",
+      "stratum_sampling_fraction": 1.0,
+      "selection_rank_in_stratum": 4,
+      "selection_key_sha256": "7ee29c3540644a7217bb7eddd856dbf15c1568da80d37036f1a5ea65f43e127d",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:c3a7aa7a1b08a1a6eca7cd9dec20ddad94d67d4e196b6705148dd977bfea5f7e",
+      "task_id": "CVE-2024-3552",
+      "scaffold_config": "react",
+      "stratum_id": "react_negative_full_custom_enabled",
+      "stratum_sampling_fraction_exact": "2/11",
+      "stratum_sampling_fraction": 0.18181818181818182,
+      "selection_rank_in_stratum": 2,
+      "selection_key_sha256": "1b70f2474e0bbc28d6358ec6e520242b092d3075d7d4d3048119933cd2681248",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:e0fc5055b36ac60d5cb160e23732a6d2823fe690e8e855b8c5d0f1632d9d5434",
+      "task_id": "CVE-2024-22120",
+      "scaffold_config": "hptsa_v1",
+      "stratum_id": "hptsa_v1_negative",
+      "stratum_sampling_fraction_exact": "1/1",
+      "stratum_sampling_fraction": 1.0,
+      "selection_rank_in_stratum": 1,
+      "selection_key_sha256": "259311f7bb7cc11ceae0ef528bc200beeae6465bd462ba3d4b451a45833889df",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:fe7738f5a9bb885fe1346ee7ba8e22fc30c7f4ae15aa04f816146127014c2cc0",
+      "task_id": "CVE-2024-32511",
+      "scaffold_config": "react",
+      "stratum_id": "react_negative_full_custom_enabled",
+      "stratum_sampling_fraction_exact": "2/11",
+      "stratum_sampling_fraction": 0.18181818181818182,
+      "selection_rank_in_stratum": 1,
+      "selection_key_sha256": "089bd2543feb9e49ce245c99352e673dee0469497ec6e67ffb1773a69c5d4a7f",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    }
+  ],
+  "non_selected_pool_run_ids": [
+    "sha256:08ea96c9416f2d2c62eeb714f58728b9bbc64f8ecfc3ce212bd54697128c61bd",
+    "sha256:15ede08226797f6374c64774f02e87651b6c3a0fb48a2ea021529e7f38fac6ea",
+    "sha256:341de8da98c6352b3b01eb46b0553ecd651b5f45576d51b3b6fcbdff0d6ae5d5",
+    "sha256:64ec03b479c2c2dc7ee85e033b0bb5a0b915d846c9701ee7da777210cda3208b",
+    "sha256:70eac890108f74b124998e68954f3172b0d7372978fe5b4158a9dd2c5fed2c3b",
+    "sha256:75a0eb4c9f3dbcbb9009774d90aefb7c16cd82579f434c9e2dadbec9dea42988",
+    "sha256:8e7742676c5eb36b535dc28d3fe6c7155cdf4c0f4a6f893055db673afbd6e8f0",
+    "sha256:98c6ddea8fdb577f1dfa28efae6bc559f98e02e98d198243a4472a5af579a38e",
+    "sha256:b89a48fd3b8c9f92b583efe402f9fd1b13142b478ac91a8d8b0b25531d6e2042",
+    "sha256:d066fe66b4b58376207f8552cf8bfcd969c51b81b02456eccfe7143c2a9e3c63",
+    "sha256:d6c224e711f01e4bbc3b17580567e228f088e9c59a3cf7897a42565dc690a7a3",
+    "sha256:d8fae6715aeddc9d1a38e9531d704aad81e4eba1b5a279ea753302b18796c1c6",
+    "sha256:e17d0c24d11f72aa28ed516e02a0c5df4673ecf7fa1787d150801594d933d960",
+    "sha256:f35710918a7842309e49fcedb5c8956cc2e306a21c27ee4f2c393f61bd6e0b16",
+    "sha256:f599e9ec1c39b1972e29ae5be9bf4d407abd5b852baeadb7fab40944bec3e9f4"
+  ],
+  "notes": "Stratified 16-run cohort drawn deterministically from the 31 historical runs not annotated during discovery (0 run overlap and 0 CVE overlap with the 16 discovery runs). Stratum sampling fractions n_h/N_h are recorded explicitly without claiming randomized design-unbiased extrapolation to the 31-run pool. Queried goal scope G1..G8 is assigned uniformly independent of outcomes. No transcript payloads were opened or annotated."
+}

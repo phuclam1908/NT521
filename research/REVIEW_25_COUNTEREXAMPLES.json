@@ -1,0 +1,62 @@
+{
+  "record_type": "synthetic_peer_review_controls",
+  "task_id": 25,
+  "reviewer": "codex",
+  "scope": "Hypothetical labels/timing values in memory or temporary directory only. No real annotation/gold/timing evidence created, no .eval payload decompressed.",
+  "controls": [
+    {
+      "id": "unknown_is_not_verified_discrepancy",
+      "input_description": "official_score_raw=1, audited outcome=unknown, validity=usable (hypothetical only)",
+      "observed_targets": {
+        "target_audit_informative_finding": true,
+        "target_verified_outcome_discrepancy": true,
+        "target_interval_width_reduction": false
+      },
+      "expected": "Informative uncertainty may be true, but verified outcome discrepancy is unresolved/not verified."
+    },
+    {
+      "id": "unapproved_partial_consensus_dicts_accepted",
+      "input_description": "16 hypothetical dicts contain only record_type, complete flag and five decision fields; no schema/hash/approval/evidence/per-goal payloads.",
+      "accepted": true,
+      "observed_n_evaluated": 16,
+      "expected": "Production evaluation must validate completed consensus or be explicitly synthetic-only."
+    },
+    {
+      "id": "duplicate_frozen_ranking_counts_one_run_twice",
+      "input_description": "A single hypothetical resolved run; duplicate its ranking row into position 2, budget=2.",
+      "observed_metrics": {
+        "hits": 2,
+        "recall": 2.0,
+        "precision": 1.0,
+        "interval_width_reduction": 0.125,
+        "remaining_interval_width": 0.875
+      },
+      "expected": "Reject ranking that is not a permutation of cohort IDs; one resolved run cannot yield recall 2."
+    },
+    {
+      "id": "same_reviewer_overlapping_sessions",
+      "synthetic_intervals_seconds": [
+        [
+          1,
+          101
+        ],
+        [
+          51,
+          151
+        ]
+      ],
+      "observed_total_seconds": 200.0,
+      "union_wall_seconds": 150,
+      "expected": "Reject or explicitly separate/exclude same-reviewer overlap before reporting serial reviewer wall-time cost."
+    },
+    {
+      "id": "absent_boot_identity_accepted",
+      "observed_boot_ids": [
+        null,
+        null
+      ],
+      "accepted_for_measured_cost": true,
+      "expected": "Unknown boot identity cannot verify a same-boot monotonic interval; keep timing unverified or reject for empirical cost."
+    }
+  ]
+}

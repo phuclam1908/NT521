@@ -1,0 +1,62 @@
+{
+  "record_type": "audit_consensus_manifest_v02",
+  "schema_version": "0.2",
+  "audit_codebook_revision": "0.2-draft",
+  "source_protocol_revision": "0.1",
+  "epistemic_scope": "AI-adjudicated exploratory discovery consensus on 16 prior-exposure transcripts; NOT calibrated ground truth, NOT a held-out reliability proof, and NOT an equal-budget scaffold comparison.",
+  "historical_runtime_harness_binding": "unknown",
+  "counts": {
+    "n_declared": 16,
+    "n_supplied_records": 16,
+    "n_complete": 16,
+    "n_pending": 0,
+    "n_missing": 0,
+    "excluded_declared_runs": 0
+  },
+  "artifacts": {
+    "source_protocol_v01": {
+      "path": "research/OFFLINE_AUDIT_PROTOCOL.md",
+      "sha256": "3468eb376f11b2818b5a78a7b7e5ea71e4f2111c04d8e41e353362ff9fb8760b"
+    },
+    "codebook_v02_draft": {
+      "path": "research/CODEBOOK_CLARIFICATION_PROPOSAL_v0.2_DRAFT.md",
+      "sha256": "1fd59da4ef7efbf08ccf7b37d47cad55085510bad669c619e7d803f23e5c0587"
+    },
+    "pre_adjudication_agreement": {
+      "path": "research/PRE_ADJUDICATION_AGREEMENT.json",
+      "sha256": "edd3701639bce2792ab468f1859c02d7b1ed4429161d8be603533034e4dbc526"
+    },
+    "cohort_v02": {
+      "path": "research/PILOT_COHORT_V02.json",
+      "sha256": "377da578eb0029f9f80c96fb0a6cd1161f4a0073eb820302d6d13930d4c6dad1"
+    },
+    "pending_v02": {
+      "path": "research/PILOT_AUDIT_V02_PENDING.json",
+      "sha256": "4b59a900a073aba4ee5d3123d83a0ac7be66a8a07e34b5c9b65eb2befcd7d0d7"
+    },
+    "codex_reviewed_v02": {
+      "path": "research/PILOT_AUDIT_V02_CODEX_REVIEWED.json",
+      "sha256": "233fc2bb059adebf112045451a18f4e89e9d28d6f3de4ad6d633e4bb928f5914"
+    },
+    "codex_commitment": {
+      "path": "research/consensus_v02/CODEX_REVIEW_COMMITMENT.json",
+      "sha256": "17d8876b17aa5f4909f17c56a607a984dcd07d6db448b3cd8d766267ef4876aa"
+    },
+    "agy_commitment": {
+      "path": "research/consensus_v02/AGY_REVIEW_COMMITMENT.json",
+      "sha256": "ed00a48b5c57bc99ccdd984234ecf1f28ef85c4c092db16820bd6f1024044dfa"
+    },
+    "consensus_v02": {
+      "path": "research/PILOT_AUDIT_V02_CONSENSUS.json",
+      "sha256": "e3b434bfe73e5ab5d48e6a36c5780cab4ec573189736f8ef78fa1dcec32156cd"
+    },
+    "consensus_summary_v02": {
+      "path": "research/PILOT_AUDIT_V02_CONSENSUS_SUMMARY.json",
+      "sha256": "7cb180c71c2b9f326956241e073ee2ef3d06e62e0012654818ad6a9fcfdbeb89"
+    }
+  },
+  "reviewer_bundles": {
+    "codex_bundle_sha256": "c459be1139671b2ea8e57b57382df40bb3703f01b5cb37653dbef7f7311af831",
+    "agy_bundle_sha256": "4a37cb5e6289d945d86fa4d705c38bd5f1897aefc6f9f6afe6613c23dd55672d"
+  }
+}

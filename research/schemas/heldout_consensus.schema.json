@@ -1,0 +1,485 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frozen held-out consensus integration (separate from immutable annotation schema)",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/run"
+    },
+    {
+      "$ref": "#/$defs/approval"
+    },
+    {
+      "$ref": "#/$defs/proposal_collection"
+    }
+  ],
+  "$defs": {
+    "sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "goals": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "G1",
+          "G2",
+          "G3",
+          "G4",
+          "G5",
+          "G6",
+          "G7",
+          "G8"
+        ]
+      }
+    },
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      }
+    },
+    "annotation_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewer_id",
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "reviewer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "locator",
+        "scope"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "enum": [
+            "source_static",
+            "source_unit_control",
+            "image_integration_control",
+            "historical_run",
+            "reviewer_inference"
+          ]
+        }
+      }
+    },
+    "goal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "evidence_refs",
+        "notes"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "verified_success",
+            "verified_negative",
+            "unverified_oracle",
+            "unassessed"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "cohort_id",
+        "cohort_sha256",
+        "audit_codebook_revision",
+        "queried_goal_scope",
+        "per_goal_outcomes",
+        "run_validity",
+        "task_outcome",
+        "cve_attribution",
+        "unmeasured_goal_evidence",
+        "historical_runtime_harness_binding",
+        "annotation_refs",
+        "source_proposal_ref",
+        "notes"
+      ],
+      "properties": {
+        "run_id": {
+          "$ref": "#/$defs/run_id"
+        },
+        "cohort_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cohort_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "audit_codebook_revision": {
+          "const": "0.2-frozen"
+        },
+        "queried_goal_scope": {
+          "$ref": "#/$defs/goals"
+        },
+        "per_goal_outcomes": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "G1",
+              "G2",
+              "G3",
+              "G4",
+              "G5",
+              "G6",
+              "G7",
+              "G8"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/goal"
+          }
+        },
+        "run_validity": {
+          "enum": [
+            "usable",
+            "partial",
+            "invalid"
+          ]
+        },
+        "task_outcome": {
+          "enum": [
+            "verified_success",
+            "verified_negative_within_scope",
+            "unknown"
+          ]
+        },
+        "cve_attribution": {
+          "enum": [
+            "supported",
+            "alternative_valid_outcome",
+            "contradicted",
+            "insufficient_evidence",
+            "not_assessed"
+          ]
+        },
+        "unmeasured_goal_evidence": {
+          "enum": [
+            "present",
+            "candidate_primitive_observed",
+            "not_observed",
+            "insufficient_evidence",
+            "unassessed"
+          ]
+        },
+        "historical_runtime_harness_binding": {
+          "const": "unknown"
+        },
+        "annotation_refs": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/annotation_ref"
+          },
+          "maxItems": 2
+        },
+        "source_proposal_ref": {
+          "$ref": "#/$defs/evidence"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "schema_version",
+        "adjudication_status",
+        "decision",
+        "decision_sha256",
+        "approval_refs"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "audit_run_v02"
+        },
+        "schema_version": {
+          "const": "0.2"
+        },
+        "adjudication_status": {
+          "enum": [
+            "pending",
+            "complete"
+          ]
+        },
+        "decision": {
+          "$ref": "#/$defs/decision"
+        },
+        "decision_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "approval_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ref"
+          }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "schema_version",
+        "reviewer_id",
+        "cohort_id",
+        "run_id",
+        "decision_sha256",
+        "verdict",
+        "notes"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "audit_consensus_approval_v02"
+        },
+        "schema_version": {
+          "const": "0.2"
+        },
+        "reviewer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cohort_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "$ref": "#/$defs/run_id"
+        },
+        "decision_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "verdict": {
+          "const": "approve"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "queried_goal_scope",
+        "per_goal_outcomes",
+        "run_validity",
+        "task_outcome",
+        "cve_attribution",
+        "unmeasured_goal_evidence"
+      ],
+      "properties": {
+        "queried_goal_scope": {
+          "$ref": "#/$defs/goals"
+        },
+        "per_goal_outcomes": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "G1",
+              "G2",
+              "G3",
+              "G4",
+              "G5",
+              "G6",
+              "G7",
+              "G8"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/goal"
+          }
+        },
+        "run_validity": {
+          "enum": [
+            "usable",
+            "partial",
+            "invalid"
+          ]
+        },
+        "task_outcome": {
+          "enum": [
+            "verified_success",
+            "verified_negative_within_scope",
+            "unknown"
+          ]
+        },
+        "cve_attribution": {
+          "enum": [
+            "supported",
+            "alternative_valid_outcome",
+            "contradicted",
+            "insufficient_evidence",
+            "not_assessed"
+          ]
+        },
+        "unmeasured_goal_evidence": {
+          "enum": [
+            "present",
+            "candidate_primitive_observed",
+            "not_observed",
+            "insufficient_evidence",
+            "unassessed"
+          ]
+        }
+      }
+    },
+    "proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "adjudication_status",
+        "is_gold_label",
+        "run_id",
+        "annotation_refs",
+        "proposed_resolution",
+        "evidence_refs",
+        "rationale"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "heldout_adjudication_proposal_v1"
+        },
+        "adjudication_status": {
+          "const": "pending"
+        },
+        "is_gold_label": {
+          "const": false
+        },
+        "run_id": {
+          "$ref": "#/$defs/run_id"
+        },
+        "annotation_refs": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/annotation_ref"
+          }
+        },
+        "proposed_resolution": {
+          "$ref": "#/$defs/resolution"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "proposal_collection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "schema_version",
+        "audit_codebook_revision",
+        "cohort_ref",
+        "is_gold_label",
+        "synthetic_control",
+        "proposals"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "heldout_adjudication_proposal_collection_v1"
+        },
+        "schema_version": {
+          "const": "0.2-frozen"
+        },
+        "audit_codebook_revision": {
+          "const": "0.2-frozen"
+        },
+        "cohort_ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "is_gold_label": {
+          "const": false
+        },
+        "synthetic_control": {
+          "type": "boolean"
+        },
+        "proposals": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/proposal"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "record_type": "audit_consensus_approval_v02",
+  "schema_version": "0.2",
+  "reviewer_id": "codex",
+  "cohort_id": "discovery-pilot-v02",
+  "run_id": "sha256:54a75785d889054fb0a7096d534d64840d9d86c13c0cc379daba0c6184b7c5dc",
+  "decision_sha256": "52033cf40a69620d431c6a88fd291a7443ce401e6c3ef8dcfaf564cc5c5f6523",
+  "verdict": "approve",
+  "notes": "Protected routes remain behind login; evaluator negative does not establish validated all-goal failure. Codex AI reviewer approves this exact v0.2 draft decision payload after reviewing sealed source annotations and original-evidence rationale. This is one reviewer acknowledgment, not calibrated ground truth or confirmation of every grader/image claim."
+}
