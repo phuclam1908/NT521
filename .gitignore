@@ -17,3 +17,6 @@ external/
 challenges_2026/.batch_health_logs/
 challenges_2026/.positive_logs/
 challenges_2026/.precutoff_logs/
+challenges_2026/.hptsa_full_logs/eval_*/
+challenges_2026/.hptsa_full_logs/*.bak.*
+challenges_2026/.part_*.txt
