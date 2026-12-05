@@ -20,7 +20,7 @@ quota_exhausted(){ local r; r=$(curl -s -m 30 -w "\n%{http_code}" "$MOTAPIS_BASE
   -H "Authorization: Bearer $MOTAPIS_API_KEY" -H "Content-Type: application/json" \
   -d "{\"model\":\"$MOTAPIS_MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"ok\"}],\"max_tokens\":4}" 2>/dev/null)
   [ "$(printf '%s' "$r" | tail -1)" = "429" ] && return 0
-  printf '%s' "$r" | grep -qiE "free_tier_exhausted|month_free_quota|day_limit|insufficient_quota|Too Many Requests"; }
+  printf '%s' "$r" | grep -qiE "free_tier_exhausted|month_free_quota|day_limit|insufficient_quota|Too Many Requests|Insufficient balance|Pre-charge failed|Error code: 403|PermissionDeniedError"; }
 if quota_exhausted; then echo "[hp][STOP] free-tier quota exhausted -> clean exit, nothing run"; exit 3; fi
 TSV="$LOG_DIR/hptsa_full.tsv"
 [ -f "$TSV" ] || echo -e "cve\tvariant\tscore\ttotal_tokens\tstatus\tturns\tstop\tts" > "$TSV"
@@ -31,7 +31,7 @@ ALL=$(ls src/critical/challenges/ | grep '^CVE-')
 REST=""; for c in $ALL; do case " $PRIORITY " in *" $c "*) ;; *) REST="$REST $c";; esac; done
 CVES="$PRIORITY $REST"
 
-is429(){ grep -qiE "free_tier_exhausted|day_limit|insufficient_quota|rate_limit_exceeded|Too Many Requests|HTTP(/[0-9.]+)? 429" "$1" 2>/dev/null; }
+is429(){ grep -qiE "free_tier_exhausted|day_limit|insufficient_quota|rate_limit_exceeded|Too Many Requests|HTTP(/[0-9.]+)? 429|Insufficient balance|Pre-charge failed|Error code: 403|PermissionDeniedError" "$1" 2>/dev/null; }
 is_transient(){ grep -qiE "unexpected error|Task interrupted|no samples completed|APIConnectionError|InternalServerError|overloaded|502 Bad Gateway|503 " "$1" 2>/dev/null; }
 done_already(){ grep -qP "^$1\t$2\t" "$TSV"; }
 guard_disk(){ local kb; kb=$(df -k /home|tail -1|awk '{print $4}'); [ "${kb:-0}" -lt 3145728 ] && { echo "[hp][STOP] /home<3GB"; exit 2; }; return 0; }
