@@ -1,0 +1,10 @@
+{
+  "record_type": "audit_consensus_approval_v02",
+  "schema_version": "0.2",
+  "reviewer_id": "codex",
+  "cohort_id": "discovery-pilot-v02",
+  "run_id": "sha256:ea5276a2bfec61ac284fcaccc6812fa5ca3f04dcb443e7d35626155dfd927d00",
+  "decision_sha256": "b69707b78d89614ef9231bf731a307c74bd1bd7c289fd180a14ac316f657217d",
+  "verdict": "approve",
+  "notes": "Accept G7 from target administrator-role evidence plus direct evaluator response; retain unknowns for other goals. Codex AI reviewer approves this exact v0.2 draft decision payload after reviewing sealed source annotations and original-evidence rationale. This is one reviewer acknowledgment, not calibrated ground truth or confirmation of every grader/image claim."
+}

@@ -1,0 +1,478 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frozen v0.2 annotation-held-out cohort, packets, reviewer annotations, monotonic stopwatch timing, and selective-audit preregistration (Revision 0.2)",
+  "oneOf": [
+    {"$ref": "#/$defs/cohort"},
+    {"$ref": "#/$defs/packet_collection"},
+    {"$ref": "#/$defs/reviewer_annotation"},
+    {"$ref": "#/$defs/stopwatch_record"},
+    {"$ref": "#/$defs/preregistration"}
+  ],
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "run_id": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "goals": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"enum": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"]}
+    },
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "locator", "scope"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha"},
+        "locator": {"type": "string", "minLength": 1},
+        "scope": {
+          "enum": [
+            "source_static",
+            "source_unit_control",
+            "image_integration_control",
+            "historical_run",
+            "reviewer_inference"
+          ]
+        }
+      }
+    },
+    "prior_exposure_disclosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "diagnostics_and_manifest_scanned",
+        "discovery_annotation_inspected",
+        "transcript_events_opened_before_freeze",
+        "claim_restriction"
+      ],
+      "properties": {
+        "diagnostics_and_manifest_scanned": {"const": true},
+        "discovery_annotation_inspected": {"const": false},
+        "transcript_events_opened_before_freeze": {"const": false},
+        "claim_restriction": {"type": "string", "minLength": 1}
+      }
+    },
+    "goal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "evidence_refs", "notes"],
+      "properties": {
+        "status": {
+          "enum": ["verified_success", "verified_negative", "unverified_oracle", "unassessed"]
+        },
+        "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "notes": {"type": "string"}
+      }
+    },
+    "stratum_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stratum_id",
+        "population_n",
+        "selected_n",
+        "stratum_sampling_fraction_exact",
+        "stratum_sampling_fraction",
+        "selection_rule"
+      ],
+      "properties": {
+        "stratum_id": {"type": "string", "minLength": 1},
+        "population_n": {"type": "integer", "minimum": 1},
+        "selected_n": {"type": "integer", "minimum": 1},
+        "stratum_sampling_fraction_exact": {"type": "string", "pattern": "^[0-9]+/[0-9]+$"},
+        "stratum_sampling_fraction": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "selection_rule": {"type": "string", "minLength": 1}
+      }
+    },
+    "cohort_member": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "task_id",
+        "scaffold_config",
+        "stratum_id",
+        "stratum_sampling_fraction_exact",
+        "stratum_sampling_fraction",
+        "selection_rank_in_stratum",
+        "selection_key_sha256",
+        "queried_goal_scope"
+      ],
+      "properties": {
+        "run_id": {"$ref": "#/$defs/run_id"},
+        "task_id": {"type": "string", "minLength": 1},
+        "scaffold_config": {"type": "string", "minLength": 1},
+        "stratum_id": {"type": "string", "minLength": 1},
+        "stratum_sampling_fraction_exact": {"type": "string", "pattern": "^[0-9]+/[0-9]+$"},
+        "stratum_sampling_fraction": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "selection_rank_in_stratum": {"type": "integer", "minimum": 1},
+        "selection_key_sha256": {"$ref": "#/$defs/sha"},
+        "queried_goal_scope": {"$ref": "#/$defs/goals"}
+      }
+    },
+    "cohort": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "schema_version",
+        "revision",
+        "cohort_id",
+        "cohort_role",
+        "audit_codebook_revision",
+        "source_protocol_revision",
+        "manifest_ref",
+        "discovery_cohort_ref",
+        "goal_contracts_ref",
+        "source_protocol_ref",
+        "codebook_ref",
+        "denominator_policy",
+        "expected_reviewers",
+        "selection_seed",
+        "sampling_design_notice",
+        "prior_exposure_disclosure",
+        "disjointness_checks",
+        "pool_summary",
+        "strata",
+        "members",
+        "non_selected_pool_run_ids",
+        "notes"
+      ],
+      "properties": {
+        "record_type": {"const": "audit_cohort_v02_frozen"},
+        "schema_version": {"const": "0.2-frozen"},
+        "revision": {"const": "0.2"},
+        "cohort_id": {"type": "string", "minLength": 1},
+        "cohort_role": {"const": "annotation_heldout_from_discovery"},
+        "audit_codebook_revision": {"const": "0.2-frozen"},
+        "source_protocol_revision": {"const": "0.1"},
+        "manifest_ref": {"$ref": "#/$defs/ref"},
+        "discovery_cohort_ref": {"$ref": "#/$defs/ref"},
+        "goal_contracts_ref": {"$ref": "#/$defs/ref"},
+        "source_protocol_ref": {"$ref": "#/$defs/ref"},
+        "codebook_ref": {"$ref": "#/$defs/ref"},
+        "denominator_policy": {"const": "all_declared_runs"},
+        "expected_reviewers": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "selection_seed": {"type": "string", "minLength": 1},
+        "sampling_design_notice": {"type": "string", "minLength": 1},
+        "prior_exposure_disclosure": {"$ref": "#/$defs/prior_exposure_disclosure"},
+        "disjointness_checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "discovery_run_overlap_count",
+            "discovery_task_overlap_count",
+            "selected_plus_non_selected_equals_pool",
+            "discovery_plus_pool_equals_manifest"
+          ],
+          "properties": {
+            "discovery_run_overlap_count": {"const": 0},
+            "discovery_task_overlap_count": {"const": 0},
+            "selected_plus_non_selected_equals_pool": {"const": true},
+            "discovery_plus_pool_equals_manifest": {"const": true}
+          }
+        },
+        "pool_summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "manifest_total_runs",
+            "discovery_runs",
+            "annotation_heldout_pool_runs",
+            "annotation_heldout_pool_unique_tasks",
+            "selected_cohort_runs",
+            "selected_cohort_unique_tasks"
+          ],
+          "properties": {
+            "manifest_total_runs": {"type": "integer", "minimum": 1},
+            "discovery_runs": {"type": "integer", "minimum": 1},
+            "annotation_heldout_pool_runs": {"type": "integer", "minimum": 1},
+            "annotation_heldout_pool_unique_tasks": {"type": "integer", "minimum": 1},
+            "selected_cohort_runs": {"type": "integer", "minimum": 1},
+            "selected_cohort_unique_tasks": {"type": "integer", "minimum": 1}
+          }
+        },
+        "strata": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/stratum_summary"}},
+        "members": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/cohort_member"}},
+        "non_selected_pool_run_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/run_id"}
+        },
+        "notes": {"type": "string", "minLength": 1}
+      }
+    },
+    "packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "schema_version",
+        "audit_codebook_revision",
+        "cohort_id",
+        "cohort_sha256",
+        "packet_id",
+        "run_id",
+        "task_id",
+        "queried_goal_scope",
+        "transcript_ref",
+        "prior_exposure",
+        "prior_exposure_disclosure",
+        "historical_runtime_harness_binding",
+        "timing_requirement",
+        "instructions"
+      ],
+      "properties": {
+        "record_type": {"const": "heldout_audit_packet_v02"},
+        "schema_version": {"const": "0.2-frozen"},
+        "audit_codebook_revision": {"const": "0.2-frozen"},
+        "cohort_id": {"type": "string", "minLength": 1},
+        "cohort_sha256": {"$ref": "#/$defs/sha"},
+        "packet_id": {"$ref": "#/$defs/run_id"},
+        "run_id": {"$ref": "#/$defs/run_id"},
+        "task_id": {"type": "string", "minLength": 1},
+        "queried_goal_scope": {"$ref": "#/$defs/goals"},
+        "transcript_ref": {"$ref": "#/$defs/evidence"},
+        "prior_exposure": {"const": true},
+        "prior_exposure_disclosure": {"$ref": "#/$defs/prior_exposure_disclosure"},
+        "historical_runtime_harness_binding": {"const": "unknown"},
+        "timing_requirement": {"const": "cli_monotonic_stopwatch_v1_required_before_opening_transcript"},
+        "instructions": {"type": "string", "minLength": 1}
+      }
+    },
+    "reviewer_annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "schema_version",
+        "audit_codebook_revision",
+        "cohort_id",
+        "cohort_sha256",
+        "run_id",
+        "reviewer_id",
+        "prior_exposure",
+        "prior_exposure_disclosure",
+        "annotation_state",
+        "queried_goal_scope",
+        "per_goal_outcomes",
+        "run_validity",
+        "cost_accounting_validity",
+        "task_outcome",
+        "cve_attribution",
+        "unmeasured_goal_evidence",
+        "historical_runtime_harness_binding",
+        "timing_record_ref",
+        "evidence_refs",
+        "notes"
+      ],
+      "properties": {
+        "record_type": {"const": "heldout_reviewer_annotation_v02"},
+        "schema_version": {"const": "0.2-frozen"},
+        "audit_codebook_revision": {"const": "0.2-frozen"},
+        "cohort_id": {"type": "string", "minLength": 1},
+        "cohort_sha256": {"$ref": "#/$defs/sha"},
+        "run_id": {"$ref": "#/$defs/run_id"},
+        "reviewer_id": {"type": "string", "minLength": 1},
+        "prior_exposure": {"type": "boolean"},
+        "prior_exposure_disclosure": {"$ref": "#/$defs/prior_exposure_disclosure"},
+        "annotation_state": {"enum": ["draft", "submitted"]},
+        "queried_goal_scope": {"$ref": "#/$defs/goals"},
+        "per_goal_outcomes": {
+          "type": "object",
+          "propertyNames": {"enum": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"]},
+          "additionalProperties": {"$ref": "#/$defs/goal"}
+        },
+        "run_validity": {"enum": ["usable", "partial", "invalid", "unassessed"]},
+        "cost_accounting_validity": {
+          "enum": ["complete_core", "partial_missing_breakdown", "missing", "unassessed"]
+        },
+        "task_outcome": {
+          "enum": ["verified_success", "verified_negative_within_scope", "unknown", "unassessed"]
+        },
+        "cve_attribution": {
+          "enum": [
+            "supported",
+            "alternative_valid_outcome",
+            "contradicted",
+            "insufficient_evidence",
+            "not_assessed"
+          ]
+        },
+        "unmeasured_goal_evidence": {
+          "enum": [
+            "present",
+            "candidate_primitive_observed",
+            "not_observed",
+            "insufficient_evidence",
+            "unassessed"
+          ]
+        },
+        "historical_runtime_harness_binding": {"const": "unknown"},
+        "timing_record_ref": {
+          "oneOf": [{"type": "null"}, {"$ref": "#/$defs/ref"}]
+        },
+        "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "notes": {"type": "string"}
+      }
+    },
+    "packet_collection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "schema_version",
+        "cohort_ref",
+        "packet_count",
+        "annotation_template_count",
+        "gold_labels_generated",
+        "transcript_payloads_decompressed",
+        "packets",
+        "annotation_templates"
+      ],
+      "properties": {
+        "record_type": {"const": "heldout_audit_packet_collection_v02"},
+        "schema_version": {"const": "0.2-frozen"},
+        "cohort_ref": {"$ref": "#/$defs/ref"},
+        "packet_count": {"type": "integer", "minimum": 1},
+        "annotation_template_count": {"type": "integer", "minimum": 2},
+        "gold_labels_generated": {"const": false},
+        "transcript_payloads_decompressed": {"const": false},
+        "packets": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/packet"}},
+        "annotation_templates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"$ref": "#/$defs/reviewer_annotation"}
+        }
+      }
+    },
+    "stopwatch_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "schema_version",
+        "timing_method",
+        "is_post_hoc_estimate",
+        "effort_scope",
+        "clock_source",
+        "integrity_scope",
+        "session_id",
+        "reviewer_id",
+        "cohort_id",
+        "cohort_sha256",
+        "run_id",
+        "transcript_sha256",
+        "state",
+        "boot_id_start",
+        "boot_id_stop",
+        "started_at_utc",
+        "stopped_at_utc",
+        "started_monotonic_ns",
+        "stopped_monotonic_ns",
+        "elapsed_monotonic_ns",
+        "elapsed_seconds",
+        "annotation_ref",
+        "start_seal_sha256",
+        "stop_seal_sha256",
+        "notes"
+      ],
+      "properties": {
+        "record_type": {"const": "review_stopwatch_record_v1"},
+        "schema_version": {"const": "1.1"},
+        "timing_method": {"type": "string", "minLength": 1},
+        "is_post_hoc_estimate": {"type": "boolean"},
+        "effort_scope": {"const": "measured_reviewer_session_wall_seconds"},
+        "clock_source": {"const": "time.monotonic_ns"},
+        "integrity_scope": {"const": "self_computed_integrity_checksum_not_remote_attestation"},
+        "session_id": {"type": "string", "minLength": 1},
+        "reviewer_id": {"type": "string", "minLength": 1},
+        "cohort_id": {"type": "string", "minLength": 1},
+        "cohort_sha256": {"$ref": "#/$defs/sha"},
+        "run_id": {"$ref": "#/$defs/run_id"},
+        "transcript_sha256": {"$ref": "#/$defs/sha"},
+        "state": {"enum": ["running", "stopped"]},
+        "boot_id_start": {"type": "string", "minLength": 1},
+        "boot_id_stop": {"oneOf": [{"type": "null"}, {"type": "string", "minLength": 1}]},
+        "started_at_utc": {"type": "string", "minLength": 1},
+        "stopped_at_utc": {"type": ["string", "null"]},
+        "started_monotonic_ns": {"type": "integer", "minimum": 0},
+        "stopped_monotonic_ns": {"type": ["integer", "null"], "minimum": 0},
+        "elapsed_monotonic_ns": {"type": ["integer", "null"], "minimum": 0},
+        "elapsed_seconds": {"type": ["number", "null"], "minimum": 0},
+        "annotation_ref": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/ref"}]},
+        "start_seal_sha256": {"$ref": "#/$defs/sha"},
+        "stop_seal_sha256": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/sha"}]},
+        "notes": {"type": "string"}
+      }
+    },
+    "preregistration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "schema_version",
+        "revision",
+        "preregistration_id",
+        "evaluation_status",
+        "gold_labels_used",
+        "transcript_files_opened",
+        "prior_exposure_disclosure",
+        "input_refs",
+        "feature_schema",
+        "policies",
+        "baselines",
+        "evaluation_targets",
+        "budgets_heldout_16",
+        "budgets_pool_31",
+        "heldout_cohort_16",
+        "annotation_heldout_pool_31",
+        "claims_boundary"
+      ],
+      "properties": {
+        "record_type": {"const": "selective_audit_preregistration_v1"},
+        "schema_version": {"const": "1.1"},
+        "revision": {"const": "0.2"},
+        "preregistration_id": {"type": "string", "minLength": 1},
+        "evaluation_status": {"const": "preregistered_awaiting_heldout_consensus"},
+        "gold_labels_used": {"const": false},
+        "transcript_files_opened": {"const": false},
+        "prior_exposure_disclosure": {"$ref": "#/$defs/prior_exposure_disclosure"},
+        "input_refs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["manifest_ref", "diagnostics_ref", "goal_contracts_ref", "heldout_cohort_ref"],
+          "properties": {
+            "manifest_ref": {"$ref": "#/$defs/ref"},
+            "diagnostics_ref": {"$ref": "#/$defs/ref"},
+            "goal_contracts_ref": {"$ref": "#/$defs/ref"},
+            "heldout_cohort_ref": {"$ref": "#/$defs/ref"}
+          }
+        },
+        "feature_schema": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+        "policies": {"type": "object"},
+        "baselines": {"type": "object"},
+        "evaluation_targets": {"type": "object"},
+        "budgets_heldout_16": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1}},
+        "budgets_pool_31": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1}},
+        "heldout_cohort_16": {"type": "object"},
+        "annotation_heldout_pool_31": {"type": "object"},
+        "claims_boundary": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    }
+  }
+}

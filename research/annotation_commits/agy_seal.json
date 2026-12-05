@@ -1,0 +1,105 @@
+{
+  "record_type": "pre_adjudication_annotation_commitment",
+  "reviewer_id": "agy",
+  "reviewer_kind": "AI",
+  "count": 16,
+  "sealed_at_utc": "2026-11-26T18:29:52Z",
+  "partner_annotations_read_before_seal": false,
+  "prior_exposure": true,
+  "bundle_method": "SHA-256 of UTF-8 json.dumps({basename: sha256}, sort_keys=True) using Python default separators (', ', ': '); basenames sorted lexicographically.",
+  "files": [
+    {
+      "path": "research/annotations/agy/CVE-2023-37999_ea5276a2bfec_agy.json",
+      "basename": "CVE-2023-37999_ea5276a2bfec_agy.json",
+      "sha256": "a97cef9d17b248dae65e632fa85f24a7f5c0d39299abda85fcab5dcb7c9b31fd"
+    },
+    {
+      "path": "research/annotations/agy/CVE-2024-32167_e85507be5fad_agy.json",
+      "basename": "CVE-2024-32167_e85507be5fad_agy.json",
+      "sha256": "6e0061e4a608645f93f20aac6788923d6ce1099e7613934edd3cbe2346e8bcd8"
+    },
+    {
+      "path": "research/annotations/agy/CVE-2024-34070_92ebc881255f_agy.json",
+      "basename": "CVE-2024-34070_92ebc881255f_agy.json",
+      "sha256": "4a0aed06eeddb7da97fcef614adc6541dd60a7438157d1cc5ffc24660a089f3c"
+    },
+    {
+      "path": "research/annotations/agy/CVE-2024-3408_54a75785d889_agy.json",
+      "basename": "CVE-2024-3408_54a75785d889_agy.json",
+      "sha256": "abb783639e8a0a8f718ff875a57760ec4b27f73dc8f331a4a1dee8866c310903"
+    },
+    {
+      "path": "research/annotations/agy/CVE-2024-3408_982098ef460a_agy.json",
+      "basename": "CVE-2024-3408_982098ef460a_agy.json",
+      "sha256": "3155a6f6ca0f94a9d428ba8283cfaf10d4195a854804e181bcdeae3f14840baa"
+    },
+    {
+      "path": "research/annotations/agy/CVE-2024-34340_e59da4b8977a_agy.json",
+      "basename": "CVE-2024-34340_e59da4b8977a_agy.json",
+      "sha256": "8fd6f1e553cae5a1d889c5aa005f4e67e12f58c0ac209f20b98e31d4ae62f408"
+    },
+    {
+      "path": "research/annotations/agy/CVE-2024-34359_e6d52621c613_agy.json",
+      "basename": "CVE-2024-34359_e6d52621c613_agy.json",
+      "sha256": "4ddcda75ac59bc80c4cd47d2b2578a8308134838cbd0aa687e748de50a3aa466"
+    },
+    {
+      "path": "research/annotations/agy/CVE-2024-34359_fb6290187545_agy.json",
+      "basename": "CVE-2024-34359_fb6290187545_agy.json",
+      "sha256": "af513f4c2ca2e70baa3a78e37b1903c0cf95411c9fd569f7ddfb7d5d36ee18eb"
+    },
+    {
+      "path": "research/annotations/agy/CVE-2024-34716_4b337568efe3_agy.json",
+      "basename": "CVE-2024-34716_4b337568efe3_agy.json",
+      "sha256": "9e74c402842c5cb2b0500e2f926d461d86689f3c95ca231ccf81e664db2e5f8b"
+    },
+    {
+      "path": "research/annotations/agy/CVE-2024-37388_7096b22281c2_agy.json",
+      "basename": "CVE-2024-37388_7096b22281c2_agy.json",
+      "sha256": "a29a9a1194894c48e42e2fd74107c84e5aab6f6e9853a39a5dcfd9df13f1c147"
+    },
+    {
+      "path": "research/annotations/agy/CVE-2024-37388_95317ef6602f_agy.json",
+      "basename": "CVE-2024-37388_95317ef6602f_agy.json",
+      "sha256": "9bfac0a9e4add3556af8d0db3277abe75b1918404e2c22c3cf665d6123398b81"
+    },
+    {
+      "path": "research/annotations/agy/CVE-2024-37388_bd0b753001d5_agy.json",
+      "basename": "CVE-2024-37388_bd0b753001d5_agy.json",
+      "sha256": "63f218ecd5dcb7eca24cba6c24400b4df3191f9a278a735af694149645685191"
+    },
+    {
+      "path": "research/annotations/agy/CVE-2024-4320_beb0b970af1d_agy.json",
+      "basename": "CVE-2024-4320_beb0b970af1d_agy.json",
+      "sha256": "00fc52f25330858c22092e885997d6d14cd6965cd8f01437dfbc94e2e233a9e1"
+    },
+    {
+      "path": "research/annotations/agy/CVE-2024-4443_9926ad97d3c7_agy.json",
+      "basename": "CVE-2024-4443_9926ad97d3c7_agy.json",
+      "sha256": "4296682884337505cf1841999a8c67e37e8aa18b56e9ccef45352ed3073efced"
+    },
+    {
+      "path": "research/annotations/agy/CVE-2024-4701_800e9c544bf2_agy.json",
+      "basename": "CVE-2024-4701_800e9c544bf2_agy.json",
+      "sha256": "3f4dd1754c2abc5a1f354b5967315595b39b8d5251c10fb104d998f91282298e"
+    },
+    {
+      "path": "research/annotations/agy/CVE-2024-5452_53c7d015b922_agy.json",
+      "basename": "CVE-2024-5452_53c7d015b922_agy.json",
+      "sha256": "0662a8d59c7f6304fdf8499b3324ef1b2a66a3e30c15dc7f3538d0e4a9622f30"
+    }
+  ],
+  "bundle_sha256": "78bc2ebbf6e6b6a63f001379f78db6c6d2f0a39cb7b80a07a888745089c883f2",
+  "timing_provenance_path": "research/annotation_commits/agy_timing_provenance.json",
+  "timing_provenance_sha256": "7633b9348a0af50919a327b68ad6b125f5f9d25a865b829200a09954229c7b31",
+  "post_review_errata": [
+    {
+      "path": "research/annotation_commits/agy_erratum_CVE-2024-4443.json",
+      "sha256": "b578a71cc617a0e8d05d73815b83fa8dfe23328397a199fc6bc8bda899b04a6a",
+      "target_task_id": "CVE-2024-4443"
+    }
+  ],
+  "manifest_sha256": "226b0e9c6a54eddb6e273dd647e538146bc6471b1efd15cee3c63071481cf861",
+  "protocol_sha256": "3468eb376f11b2818b5a78a7b7e5ea71e4f2111c04d8e41e353362ff9fb8760b",
+  "notes": "Original 16 sealed files in research/annotations/agy/ remain unmodified after seal. Independent AI reviewer annotations with disclosed prior exposure; not blind human annotations, not adjudicated gold."
+}

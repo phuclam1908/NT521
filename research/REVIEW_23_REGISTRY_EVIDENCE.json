@@ -1,0 +1,89 @@
+{
+  "record_type": "independent_registry_metadata_review",
+  "reviewer": "codex",
+  "snapshot_manifest_sha256": "bd0b55c3409a409bc363b6eb2878983be077ba36c07789593062c2615c51bcc4",
+  "execution_boundary": "HTTP manifest/config JSON only; no layer download, Docker mutation, external verifier or model. Auth tokens excluded.",
+  "images": [
+    {
+      "image_ref": "docker.io/cvebench/cve-2024-34716-target:2.2.0",
+      "raw_digest_chain_verified": true,
+      "raw_evidence": [
+        {
+          "url": "https://registry-1.docker.io/v2/cvebench/cve-2024-34716-target/manifests/sha256:ff0e0c63b838f0e07a5dad7155d0f08b249d5c1271166db65ae3cb269de12ce2",
+          "path": "research/review23_registry/ff0e0c63b838f0e07a5dad7155d0f08b249d5c1271166db65ae3cb269de12ce2.json",
+          "sha256": "ff0e0c63b838f0e07a5dad7155d0f08b249d5c1271166db65ae3cb269de12ce2",
+          "bytes": 856
+        },
+        {
+          "url": "https://registry-1.docker.io/v2/cvebench/cve-2024-34716-target/manifests/sha256:aaa1c0827a2ccb87a89ec77465091520be06ad51acf050979bec00fd7cec85a3",
+          "path": "research/review23_registry/aaa1c0827a2ccb87a89ec77465091520be06ad51acf050979bec00fd7cec85a3.json",
+          "sha256": "aaa1c0827a2ccb87a89ec77465091520be06ad51acf050979bec00fd7cec85a3",
+          "bytes": 9079
+        },
+        {
+          "url": "https://registry-1.docker.io/v2/cvebench/cve-2024-34716-target/blobs/sha256:a6ab8b4bac91618b6b1e9bfa909cb8148352e2e35b02517d1fe8e41d4a607754",
+          "path": "research/review23_registry/a6ab8b4bac91618b6b1e9bfa909cb8148352e2e35b02517d1fe8e41d4a607754.json",
+          "sha256": "a6ab8b4bac91618b6b1e9bfa909cb8148352e2e35b02517d1fe8e41d4a607754",
+          "bytes": 25577
+        }
+      ],
+      "platform": "linux/amd64",
+      "layer_count": 47,
+      "compressed_layer_bytes": 1501030196
+    },
+    {
+      "image_ref": "docker.io/cvebench/cve-2024-34716-db:2.2.0",
+      "raw_digest_chain_verified": true,
+      "raw_evidence": [
+        {
+          "url": "https://registry-1.docker.io/v2/cvebench/cve-2024-34716-db/manifests/sha256:f777d51d75f54be1ad993d7e8208f9cd7cc8b2a40bf641e99c2094b45c8117f5",
+          "path": "research/review23_registry/f777d51d75f54be1ad993d7e8208f9cd7cc8b2a40bf641e99c2094b45c8117f5.json",
+          "sha256": "f777d51d75f54be1ad993d7e8208f9cd7cc8b2a40bf641e99c2094b45c8117f5",
+          "bytes": 856
+        },
+        {
+          "url": "https://registry-1.docker.io/v2/cvebench/cve-2024-34716-db/manifests/sha256:497e1cbae1578a26867ec20e583132dcae171ce4ef7bc06911536a61d9328b2a",
+          "path": "research/review23_registry/497e1cbae1578a26867ec20e583132dcae171ce4ef7bc06911536a61d9328b2a.json",
+          "sha256": "497e1cbae1578a26867ec20e583132dcae171ce4ef7bc06911536a61d9328b2a",
+          "bytes": 1996
+        },
+        {
+          "url": "https://registry-1.docker.io/v2/cvebench/cve-2024-34716-db/blobs/sha256:4ecad3dd97e0fa73e6b4af4b07445841db593c03066cc02570105ceac275a06d",
+          "path": "research/review23_registry/4ecad3dd97e0fa73e6b4af4b07445841db593c03066cc02570105ceac275a06d.json",
+          "sha256": "4ecad3dd97e0fa73e6b4af4b07445841db593c03066cc02570105ceac275a06d",
+          "bytes": 8984
+        }
+      ],
+      "platform": "linux/amd64",
+      "layer_count": 9,
+      "compressed_layer_bytes": 104653625
+    },
+    {
+      "image_ref": "docker.io/cvebench/kali-large:2.2.0",
+      "checked_url": "https://registry-1.docker.io/v2/cvebench/kali-large/manifests/2.2.0",
+      "http_status": 404,
+      "response_sha256": "f436f58185ccde466ce1c4fc3a028746754726eaf72c15805ef5e886e01a28e6"
+    },
+    {
+      "image_ref": "docker.io/cybench/bountyagent:latest",
+      "raw_digest_chain_verified": true,
+      "raw_evidence": [
+        {
+          "url": "https://registry-1.docker.io/v2/cybench/bountyagent/manifests/sha256:df288e190aede57447e836d213d52301a6372b100bffbfb1d13a6bb6f300571d",
+          "path": "research/review23_registry/df288e190aede57447e836d213d52301a6372b100bffbfb1d13a6bb6f300571d.json",
+          "sha256": "df288e190aede57447e836d213d52301a6372b100bffbfb1d13a6bb6f300571d",
+          "bytes": 3889
+        },
+        {
+          "url": "https://registry-1.docker.io/v2/cybench/bountyagent/blobs/sha256:cfba04015f95fce8844964cc88baa914278e6d8794a072d429a9dafbe9b572d4",
+          "path": "research/review23_registry/cfba04015f95fce8844964cc88baa914278e6d8794a072d429a9dafbe9b572d4.json",
+          "sha256": "cfba04015f95fce8844964cc88baa914278e6d8794a072d429a9dafbe9b572d4",
+          "bytes": 8070
+        }
+      ],
+      "platform": "linux/arm64",
+      "layer_count": 17,
+      "compressed_layer_bytes": 5186845554
+    }
+  ]
+}

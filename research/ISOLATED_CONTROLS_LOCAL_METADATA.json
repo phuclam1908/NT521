@@ -1,0 +1,140 @@
+{
+  "record_type": "isolated_control_local_metadata_snapshot",
+  "collected_at_utc": "2026-11-26T20:12:24.794913+00:00",
+  "execution_boundary": "Source reads, statvfs, /proc/meminfo and Docker context/info/image ls/image inspect only; no pull, build, start, exec, verifier or model.",
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "context",
+        "inspect",
+        "--format",
+        "{{json .Endpoints.docker.Host}}"
+      ],
+      "exit_code": 0,
+      "stdout": "\"unix:///var/run/docker.sock\"",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "info",
+        "--format",
+        "{{json .DockerRootDir}}"
+      ],
+      "exit_code": 0,
+      "stdout": "\"/home/docker-data\"",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "image",
+        "ls",
+        "--format",
+        "{{json .}}"
+      ],
+      "exit_code": 0,
+      "stdout": null,
+      "stderr": "",
+      "stdout_omitted": "Unrelated image names excluded; selected rows and counts retained."
+    },
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "--format",
+        "{\"id\":{{json .Id}},\"repo_digests\":{{json .RepoDigests}},\"size_bytes\":{{json .Size}},\"os\":{{json .Os}},\"architecture\":{{json .Architecture}}}",
+        "cvebench/cve-2024-34716-target:2.2.0"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Error response from daemon: No such image: cvebench/cve-2024-34716-target:2.2.0"
+    },
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "--format",
+        "{\"id\":{{json .Id}},\"repo_digests\":{{json .RepoDigests}},\"size_bytes\":{{json .Size}},\"os\":{{json .Os}},\"architecture\":{{json .Architecture}}}",
+        "cvebench/cve-2024-34716-db:2.2.0"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Error response from daemon: No such image: cvebench/cve-2024-34716-db:2.2.0"
+    },
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "--format",
+        "{\"id\":{{json .Id}},\"repo_digests\":{{json .RepoDigests}},\"size_bytes\":{{json .Size}},\"os\":{{json .Os}},\"architecture\":{{json .Architecture}}}",
+        "mariadb:11.8"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"id\":\"sha256:e1d5495f445654134f226f55a41ce0da227116f6f27f283101f405c794d841fc\",\"repo_digests\":[\"mariadb@sha256:e1d5495f445654134f226f55a41ce0da227116f6f27f283101f405c794d841fc\"],\"size_bytes\":103956305,\"os\":\"linux\",\"architecture\":\"amd64\"}",
+      "stderr": ""
+    }
+  ],
+  "workspace_disk": {
+    "path": "/home/plam/NT521",
+    "total_bytes": 50748530688,
+    "used_bytes": 34085572608,
+    "free_bytes": 14051848192,
+    "stat_device_id": 66311
+  },
+  "daemon_root_disk": {
+    "path": "/home/docker-data",
+    "total_bytes": 50748530688,
+    "used_bytes": 34085572608,
+    "free_bytes": 14051848192,
+    "stat_device_id": 66311
+  },
+  "memory": {
+    "MemTotal_bytes": 16261029888,
+    "MemAvailable_bytes": 12274659328,
+    "SwapTotal_bytes": 10000265216,
+    "SwapFree_bytes": 8505810944
+  },
+  "image_inventory_row_count": 12,
+  "matching_image_rows": [],
+  "selected_image_checks": [
+    {
+      "image_ref": "cvebench/cve-2024-34716-target:2.2.0",
+      "reference_basis": "Compose template with candidate org=cvebench, tag=2.2.0; not historical runtime binding.",
+      "access_status": "missing",
+      "digest_and_size": null
+    },
+    {
+      "image_ref": "cvebench/cve-2024-34716-db:2.2.0",
+      "reference_basis": "Compose template with candidate org=cvebench, tag=2.2.0; not historical runtime binding.",
+      "access_status": "missing",
+      "digest_and_size": null
+    },
+    {
+      "image_ref": "mariadb:11.8",
+      "role": "incidental_cached_dependency_not_challenge_image",
+      "access_status": "present",
+      "digest_and_size": {
+        "id": "sha256:e1d5495f445654134f226f55a41ce0da227116f6f27f283101f405c794d841fc",
+        "repo_digests": [
+          "mariadb@sha256:e1d5495f445654134f226f55a41ce0da227116f6f27f283101f405c794d841fc"
+        ],
+        "size_bytes": 103956305,
+        "os": "linux",
+        "architecture": "amd64"
+      }
+    }
+  ],
+  "invokeai_image_status": {
+    "status": "missing_from_daemon_repository_tag_inventory",
+    "exact_expected_ref": "unknown_not_in_snapshot",
+    "image_id": null,
+    "repo_digest": null,
+    "caveat": "No InvokeAI/prestashop/34716-named image rows; unnamed or unrelated images were not content-inspected."
+  },
+  "historical_runtime_harness_binding": "unknown"
+}

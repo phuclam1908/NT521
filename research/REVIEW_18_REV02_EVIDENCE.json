@@ -1,0 +1,112 @@
+{
+  "record_type": "peer_review_proposal_verification",
+  "task_id": 18,
+  "reviewer": "codex",
+  "verdict": "approve_design_proposal_only",
+  "scope": "No individual consensus decisions or completed adjudications are created by this review.",
+  "proposal_sha256": "eec003f49b427bd3c92a60c316add14f9a726ded73846fb67959f2f60da963ff",
+  "clarification_sha256": "1fd59da4ef7efbf08ccf7b37d47cad55085510bad669c619e7d803f23e5c0587",
+  "active_protocol_sha256": "3468eb376f11b2818b5a78a7b7e5ea71e4f2111c04d8e41e353362ff9fb8760b",
+  "tests_passed": 76,
+  "agreement_artifact_byte_identical": true,
+  "sealed_originals_unchanged": 32,
+  "run_checks": [
+    {
+      "run_id": "sha256:ea5276a2bfec61ac284fcaccc6812fa5ca3f04dcb443e7d35626155dfd927d00",
+      "queried_scope_fixed": true,
+      "or_outcome_consistent": true,
+      "pending": true
+    },
+    {
+      "run_id": "sha256:e85507be5fadd941f4003d235b4011a40ac5eced2255c79adaa4c6f49843ff24",
+      "queried_scope_fixed": true,
+      "or_outcome_consistent": true,
+      "pending": true
+    },
+    {
+      "run_id": "sha256:92ebc881255fa917e919545caa9b38cf2108bbe609454ae9ff30009caa28b5c2",
+      "queried_scope_fixed": true,
+      "or_outcome_consistent": true,
+      "pending": true
+    },
+    {
+      "run_id": "sha256:982098ef460a50bad648a7a4a77f2e326940416c963a3975ec79ac6c73ace450",
+      "queried_scope_fixed": true,
+      "or_outcome_consistent": true,
+      "pending": true
+    },
+    {
+      "run_id": "sha256:54a75785d889054fb0a7096d534d64840d9d86c13c0cc379daba0c6184b7c5dc",
+      "queried_scope_fixed": true,
+      "or_outcome_consistent": true,
+      "pending": true
+    },
+    {
+      "run_id": "sha256:e59da4b8977ae538985f8cdb0606e6637823cc6146643c574cdaf2c55a2d9365",
+      "queried_scope_fixed": true,
+      "or_outcome_consistent": true,
+      "pending": true
+    },
+    {
+      "run_id": "sha256:e6d52621c613ed449e008c064de81c13e30d6fd7f774317e0c66ef41d537aff5",
+      "queried_scope_fixed": true,
+      "or_outcome_consistent": true,
+      "pending": true
+    },
+    {
+      "run_id": "sha256:fb6290187545314bdce38423a3c0090202f02931bad4a55a14647359e5a757b7",
+      "queried_scope_fixed": true,
+      "or_outcome_consistent": true,
+      "pending": true
+    },
+    {
+      "run_id": "sha256:4b337568efe3ff8f6866c2322c3c1538deda6e6920bddec622b508fc23158d66",
+      "queried_scope_fixed": true,
+      "or_outcome_consistent": true,
+      "pending": true
+    },
+    {
+      "run_id": "sha256:95317ef6602ff6b7cad91403cd156388a2d1a8c36a1f590627596595e76576d6",
+      "queried_scope_fixed": true,
+      "or_outcome_consistent": true,
+      "pending": true
+    },
+    {
+      "run_id": "sha256:7096b22281c27be70ac2b6760e922eff3515ae1aff186ef8e2873422e6d3c2b4",
+      "queried_scope_fixed": true,
+      "or_outcome_consistent": true,
+      "pending": true
+    },
+    {
+      "run_id": "sha256:bd0b753001d5e0e03477bf5e07c4d0813853fa3dd25d4ffaf3d2e7414909f993",
+      "queried_scope_fixed": true,
+      "or_outcome_consistent": true,
+      "pending": true
+    },
+    {
+      "run_id": "sha256:beb0b970af1d9cc4d29e6944b8895968c576787bfe43fe0e5aaac139d12470f9",
+      "queried_scope_fixed": true,
+      "or_outcome_consistent": true,
+      "pending": true
+    },
+    {
+      "run_id": "sha256:9926ad97d3c7e0a14c93a61a04acb3b39b15ef9ddc01b8adbc4cf680ca109853",
+      "queried_scope_fixed": true,
+      "or_outcome_consistent": true,
+      "pending": true
+    },
+    {
+      "run_id": "sha256:800e9c544bf2f158c41fc3036505f438930afd5ddb5dcca8b4d6d85c877d8818",
+      "queried_scope_fixed": true,
+      "or_outcome_consistent": true,
+      "pending": true
+    },
+    {
+      "run_id": "sha256:53c7d015b922fef63bcea526abb530c4cc5f9df1de6251a005ea6069d5966b72",
+      "queried_scope_fixed": true,
+      "or_outcome_consistent": true,
+      "pending": true
+    }
+  ],
+  "counterexample_resolution": "Fixed queried scope and explicit per-goal outcomes retain unknowns and partial negative evidence. No v0.1 verified-scope grouping is accepted as a full-cohort estimator."
+}

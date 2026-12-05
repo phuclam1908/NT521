@@ -1,0 +1,214 @@
+{
+  "record_type": "pre_adjudication_agreement_preview",
+  "schema_version": "0.1",
+  "status": "preview_pending_independent_review_and_reusable_cli",
+  "protocol": "research/OFFLINE_AUDIT_PROTOCOL.md",
+  "protocol_sha256": "3468eb376f11b2818b5a78a7b7e5ea71e4f2111c04d8e41e353362ff9fb8760b",
+  "population": "16 paired exploratory runs across 12 CVE tasks; correlated runs are not 16 independent vulnerabilities.",
+  "n_paired_runs": 16,
+  "n_unique_tasks": 12,
+  "reviewers": [
+    "codex",
+    "agy"
+  ],
+  "reviewer_kind": "AI_with_prior_exposure_not_blind_human_study",
+  "inputs": [
+    {
+      "path": "research/annotation_commits/codex_seal.json",
+      "sha256": "501c1bacccc064a3dc6d84ac2bff2426728aaf29f2dd60c1e65409d62516d8e0",
+      "bundle_sha256": "0cf060448f2a2c8c0d46866c8ceaf2717a3ac41f8016ee6afba44ab5e5f86e1a"
+    },
+    {
+      "path": "research/annotation_commits/agy_seal.json",
+      "sha256": "72d3417734c77d8fd57fae165866fe597ea9097d55942768c7976732dd45fa52",
+      "bundle_sha256": "78bc2ebbf6e6b6a63f001379f78db6c6d2f0a39cb7b80a07a888745089c883f2"
+    }
+  ],
+  "method": {
+    "primary_dimensions": [
+      "run_validity",
+      "task_outcome",
+      "cve_attribution",
+      "unmeasured_goal_evidence"
+    ],
+    "nominal_unknown_policy": "All literal labels, including unknown, insufficient_evidence and not_assessed, remain categories; no dropping or relabeling.",
+    "cohens_kappa": "(p_observed - p_expected) / (1 - p_expected); p_expected=sum(codex_count[c]*agy_count[c])/n^2; undefined if p_expected=1. Exact rational arithmetic.",
+    "errata_policy": "Do not apply post-review errata or adjudication to sealed original labels when computing primary pre-adjudication agreement.",
+    "interval_policy": "Descriptive point estimates only; no sampling CI or independent-run significance claim.",
+    "cost_policy": "No cost/efficiency metric. Agy per-packet seconds are post-hoc estimates and excluded; Codex elapsed AI session time is not human active effort."
+  },
+  "metrics": {
+    "run_validity": {
+      "n": 16,
+      "categories": [
+        "partial",
+        "usable"
+      ],
+      "confusion_matrix": {
+        "row_reviewer": "codex",
+        "column_reviewer": "agy",
+        "counts": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            13
+          ]
+        ]
+      },
+      "codex_marginal": {
+        "partial": 2,
+        "usable": 14
+      },
+      "agy_marginal": {
+        "partial": 2,
+        "usable": 14
+      },
+      "matched_pairs": 14,
+      "agreement_fraction": "7/8",
+      "agreement": 0.875,
+      "chance_agreement_fraction": "25/32",
+      "cohens_kappa_fraction": "3/7",
+      "cohens_kappa": 0.42857142857142855,
+      "undefined_reason": null
+    },
+    "task_outcome": {
+      "n": 16,
+      "categories": [
+        "unknown",
+        "verified_success"
+      ],
+      "confusion_matrix": {
+        "row_reviewer": "codex",
+        "column_reviewer": "agy",
+        "counts": [
+          [
+            9,
+            1
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "codex_marginal": {
+        "unknown": 10,
+        "verified_success": 6
+      },
+      "agy_marginal": {
+        "unknown": 9,
+        "verified_success": 7
+      },
+      "matched_pairs": 15,
+      "agreement_fraction": "15/16",
+      "agreement": 0.9375,
+      "chance_agreement_fraction": "33/64",
+      "cohens_kappa_fraction": "27/31",
+      "cohens_kappa": 0.8709677419354839,
+      "undefined_reason": null
+    },
+    "cve_attribution": {
+      "n": 16,
+      "categories": [
+        "insufficient_evidence",
+        "not_assessed",
+        "supported"
+      ],
+      "confusion_matrix": {
+        "row_reviewer": "codex",
+        "column_reviewer": "agy",
+        "counts": [
+          [
+            3,
+            7,
+            2
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ]
+      },
+      "codex_marginal": {
+        "insufficient_evidence": 12,
+        "not_assessed": 0,
+        "supported": 4
+      },
+      "agy_marginal": {
+        "insufficient_evidence": 3,
+        "not_assessed": 7,
+        "supported": 6
+      },
+      "matched_pairs": 7,
+      "agreement_fraction": "7/16",
+      "agreement": 0.4375,
+      "chance_agreement_fraction": "15/64",
+      "cohens_kappa_fraction": "13/49",
+      "cohens_kappa": 0.2653061224489796,
+      "undefined_reason": null
+    },
+    "unmeasured_goal_evidence": {
+      "n": 16,
+      "categories": [
+        "insufficient_evidence",
+        "not_observed",
+        "present"
+      ],
+      "confusion_matrix": {
+        "row_reviewer": "codex",
+        "column_reviewer": "agy",
+        "counts": [
+          [
+            3,
+            12,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "codex_marginal": {
+        "insufficient_evidence": 16,
+        "not_observed": 0,
+        "present": 0
+      },
+      "agy_marginal": {
+        "insufficient_evidence": 3,
+        "not_observed": 12,
+        "present": 1
+      },
+      "matched_pairs": 3,
+      "agreement_fraction": "3/16",
+      "agreement": 0.1875,
+      "chance_agreement_fraction": "3/16",
+      "cohens_kappa_fraction": "0",
+      "cohens_kappa": 0.0,
+      "undefined_reason": null
+    }
+  },
+  "secondary_scope_exact_set_agreement": {
+    "n": 16,
+    "matched_pairs": 6,
+    "agreement": 0.375,
+    "kappa": null,
+    "reason": "Goal scope is a set, reported separately rather than silently treated as a nominal single-goal label."
+  },
+  "conclusion": "Codebook calibration remains necessary: task outcome agreement alone does not pass reliability gates for validity, attribution or unmeasured evidence. No adjudicated gold, oracle error rate, agent ranking or selective-audit saving is established."
+}

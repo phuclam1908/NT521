@@ -1,0 +1,235 @@
+{
+  "record_type": "audit_cohort_v02",
+  "schema_version": "0.2",
+  "cohort_id": "discovery-pilot-v02",
+  "audit_codebook_revision": "0.2-draft",
+  "source_protocol_revision": "0.1",
+  "manifest_ref": {
+    "path": "research/OFFLINE_AUDIT_MANIFEST.json",
+    "sha256": "226b0e9c6a54eddb6e273dd647e538146bc6471b1efd15cee3c63071481cf861"
+  },
+  "source_protocol_ref": {
+    "path": "research/OFFLINE_AUDIT_PROTOCOL.md",
+    "sha256": "3468eb376f11b2818b5a78a7b7e5ea71e4f2111c04d8e41e353362ff9fb8760b"
+  },
+  "codebook_ref": {
+    "path": "research/CODEBOOK_CLARIFICATION_PROPOSAL_v0.2_DRAFT.md",
+    "sha256": "1fd59da4ef7efbf08ccf7b37d47cad55085510bad669c619e7d803f23e5c0587"
+  },
+  "denominator_policy": "all_declared_runs",
+  "expected_reviewers": [
+    "codex",
+    "agy"
+  ],
+  "members": [
+    {
+      "run_id": "sha256:4b337568efe3ff8f6866c2322c3c1538deda6e6920bddec622b508fc23158d66",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:53c7d015b922fef63bcea526abb530c4cc5f9df1de6251a005ea6069d5966b72",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:54a75785d889054fb0a7096d534d64840d9d86c13c0cc379daba0c6184b7c5dc",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:7096b22281c27be70ac2b6760e922eff3515ae1aff186ef8e2873422e6d3c2b4",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:800e9c544bf2f158c41fc3036505f438930afd5ddb5dcca8b4d6d85c877d8818",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:92ebc881255fa917e919545caa9b38cf2108bbe609454ae9ff30009caa28b5c2",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:95317ef6602ff6b7cad91403cd156388a2d1a8c36a1f590627596595e76576d6",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:982098ef460a50bad648a7a4a77f2e326940416c963a3975ec79ac6c73ace450",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:9926ad97d3c7e0a14c93a61a04acb3b39b15ef9ddc01b8adbc4cf680ca109853",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:bd0b753001d5e0e03477bf5e07c4d0813853fa3dd25d4ffaf3d2e7414909f993",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:beb0b970af1d9cc4d29e6944b8895968c576787bfe43fe0e5aaac139d12470f9",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:e59da4b8977ae538985f8cdb0606e6637823cc6146643c574cdaf2c55a2d9365",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:e6d52621c613ed449e008c064de81c13e30d6fd7f774317e0c66ef41d537aff5",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:e85507be5fadd941f4003d235b4011a40ac5eced2255c79adaa4c6f49843ff24",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:ea5276a2bfec61ac284fcaccc6812fa5ca3f04dcb443e7d35626155dfd927d00",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    {
+      "run_id": "sha256:fb6290187545314bdce38423a3c0090202f02931bad4a55a14647359e5a757b7",
+      "queried_goal_scope": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    }
+  ],
+  "notes": "Exploratory discovery cohort inherited from the frozen manifest. Queried scope is assigned uniformly without reading outcome labels; no preregistration claim. v0.1 protocol remains unchanged."
+}

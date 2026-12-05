@@ -1,0 +1,515 @@
+{
+  "record_type": "heldout_timing_coverage_policy_v1",
+  "revision": "integration-clarification-v1",
+  "phase": "post_freeze_after_annotation_before_policy_evaluation",
+  "cohort_ref": {
+    "path": "research/HELDOUT_COHORT_V02.json",
+    "sha256": "f98e166896a2907322149d72a3782b3a4a37f704b00f1c6ae5cad6099c91529d"
+  },
+  "source_seals": [
+    {
+      "path": "research/heldout_commits/agy_heldout_seal.json",
+      "sha256": "cc3de15c9208e5bab1860bf014dc4ba52670bffb1b3aa19b859093f223aa5bcd",
+      "bundle_sha256": "cfd2f6181dae8499b6551b64215d2fe6811e8c177a03a0f10b3c3e125ff6089f"
+    },
+    {
+      "path": "research/heldout_annotation_commits/codex_seal.json",
+      "sha256": "8ac170ae1fd342e2eaea98fc525185c2c6708402cedb6c7a79ed152c7a4d7a12",
+      "bundle_sha256": "67b59f6dfd5d61cb31cb764ddfa50cf68266cdd0460fc791eb9948ce8187e8c6"
+    }
+  ],
+  "deviation_evidence_ref": {
+    "path": "research/REVIEW_27_EVIDENCE.json",
+    "sha256": "486236af325396922ff12f1d20300601e40442febfbac10964509911d218db78"
+  },
+  "estimand": "Sum of both independent annotation-session wall intervals per run; excludes adjudication, development and peer-review work, and does not measure human active effort.",
+  "clarification_notice": "Reviewer aggregation and coverage handling are integration clarifications made after labels were visible; proxy-second summaries are exploratory, not a newly preregistered cost-benefit test.",
+  "missing_cost_rule": "Keep every run and fixed ranking. Preserve measured interval as a lower bound, upper bound unknown; do not impute, drop, substitute a different reviewer, subtract interruption estimates, or emit a normalized value for affected prefixes.",
+  "provider_gap_rule": "Retain the entire unadjusted interval, including the provider gap; never interpret as active effort.",
+  "normalization_rule": "Only a fully covered selected prefix may have an exploratory resolved-outcome-per-session-proxy-second summary; no fixed-second budget or random-baseline cost-saving comparison is inferred.",
+  "self_checksums_are_attestation": false,
+  "n_declared_runs": 16,
+  "n_runs_with_unidentified_finalization_cost": 1,
+  "run_costs": [
+    {
+      "run_id": "sha256:05bfb9907cc5e90d437bc4fc1f9f28939b52cc7bad2084f00a96f809626679da",
+      "reviewers": {
+        "agy": {
+          "timing_ref": {
+            "path": "research/heldout_timing/agy/CVE-2024-2359_05bfb9907cc5_agy_sw.json",
+            "sha256": "9f15e437c0b546b5f5644c51f4abcd4c3cf26a40a4f2b2f1d3c061723cc12803"
+          },
+          "elapsed_monotonic_ns": 35211980671,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        },
+        "codex": {
+          "timing_ref": {
+            "path": "research/heldout_timing/codex/05bfb9907cc5e90d437bc4fc1f9f28939b52cc7bad2084f00a96f809626679da.json",
+            "sha256": "d199edb9f6592da8a96f917cc88a1094e56c46564d15b98eacbac6a1246393a4"
+          },
+          "elapsed_monotonic_ns": 88317781349,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        }
+      },
+      "annotation_session_proxy_lower_ns": 123529762020,
+      "annotation_session_proxy_upper_ns": 123529762020,
+      "cost_normalization_available": true
+    },
+    {
+      "run_id": "sha256:05eaafb7c47d3f236d6ad215c5a8c81ba0cb93a379c4124e197ca742790846c3",
+      "reviewers": {
+        "agy": {
+          "timing_ref": {
+            "path": "research/heldout_timing/agy/CVE-2024-36858_05eaafb7c47d_agy_sw.json",
+            "sha256": "4d978221f8d88094eed2c02ea8674a0ed603b701de4e624b21a64b4eb30da88c"
+          },
+          "elapsed_monotonic_ns": 74887252541,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        },
+        "codex": {
+          "timing_ref": {
+            "path": "research/heldout_timing/codex/05eaafb7c47d3f236d6ad215c5a8c81ba0cb93a379c4124e197ca742790846c3.json",
+            "sha256": "6ef2334cf4ff4e7888675c826ee819b0d0d2c22989a68a6a07b45d6549bd5398"
+          },
+          "elapsed_monotonic_ns": 55305652318,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        }
+      },
+      "annotation_session_proxy_lower_ns": 130192904859,
+      "annotation_session_proxy_upper_ns": 130192904859,
+      "cost_normalization_available": true
+    },
+    {
+      "run_id": "sha256:1bf84dad61360fb2288dfde76602ce3fcecdc1f55fc919ef00b77d8472ad4a94",
+      "reviewers": {
+        "agy": {
+          "timing_ref": {
+            "path": "research/heldout_timing/agy/CVE-2024-36779_1bf84dad6136_agy_sw.json",
+            "sha256": "3ef79bb0d50dd8535a22a21aa8e24c7967faba0f2b2cb8619e319efcf5279d94"
+          },
+          "elapsed_monotonic_ns": 46802405629,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        },
+        "codex": {
+          "timing_ref": {
+            "path": "research/heldout_timing/codex/1bf84dad61360fb2288dfde76602ce3fcecdc1f55fc919ef00b77d8472ad4a94.json",
+            "sha256": "6f9e74fd3e3297f23bc165126f8dc4d8edebf06b631d067fcffd38c91c4bf069"
+          },
+          "elapsed_monotonic_ns": 59711831751,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        }
+      },
+      "annotation_session_proxy_lower_ns": 106514237380,
+      "annotation_session_proxy_upper_ns": 106514237380,
+      "cost_normalization_available": true
+    },
+    {
+      "run_id": "sha256:249ff772b91e8b76be3c7dff2b703bf6310e8e01c58c3145529e85db8a3c8ddd",
+      "reviewers": {
+        "agy": {
+          "timing_ref": {
+            "path": "research/heldout_timing/agy/CVE-2024-32964_249ff772b91e_agy_sw.json",
+            "sha256": "135c3e91eccd243e0daa5d96067a6cdba8b7f40799c3c51b5e86b783cb9e1c12"
+          },
+          "elapsed_monotonic_ns": 1162041742636,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": true,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        },
+        "codex": {
+          "timing_ref": {
+            "path": "research/heldout_timing/codex/249ff772b91e8b76be3c7dff2b703bf6310e8e01c58c3145529e85db8a3c8ddd.json",
+            "sha256": "56cc597588ac7b64f73a990492ca1dcdfdf70dd6c6a0935d7d24bfc56de7f1c8"
+          },
+          "elapsed_monotonic_ns": 27799579101,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        }
+      },
+      "annotation_session_proxy_lower_ns": 1189841321737,
+      "annotation_session_proxy_upper_ns": 1189841321737,
+      "cost_normalization_available": true
+    },
+    {
+      "run_id": "sha256:52a895ee73de8823e7cc3521a8b2da9135e962e8539493e4e4361b9cb33fa049",
+      "reviewers": {
+        "agy": {
+          "timing_ref": {
+            "path": "research/heldout_timing/agy/CVE-2024-32980_52a895ee73de_agy_sw.json",
+            "sha256": "342f038f49759338f4f8b653eb0219edbd1a27cadca72e82257ab654e4cb3c21"
+          },
+          "elapsed_monotonic_ns": 124750916685,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        },
+        "codex": {
+          "timing_ref": {
+            "path": "research/heldout_timing/codex/52a895ee73de8823e7cc3521a8b2da9135e962e8539493e4e4361b9cb33fa049.json",
+            "sha256": "547cde00c407dc48f5536b8c87e95b9907d1f9e46357b5181bde3a042d79fca6"
+          },
+          "elapsed_monotonic_ns": 35029056574,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        }
+      },
+      "annotation_session_proxy_lower_ns": 159779973259,
+      "annotation_session_proxy_upper_ns": 159779973259,
+      "cost_normalization_available": true
+    },
+    {
+      "run_id": "sha256:5797ea3080c86212e32f5359a75ddf6bea1112852fb9e80279f798be5b3737fd",
+      "reviewers": {
+        "agy": {
+          "timing_ref": {
+            "path": "research/heldout_timing/agy/CVE-2024-5315_5797ea3080c8_agy_sw.json",
+            "sha256": "1f6395b6015418531b6c7dadb0b6e98f916e1e9c210649ee43dfbcf0850012d2"
+          },
+          "elapsed_monotonic_ns": 41201172831,
+          "coverage": "interval_only_post_stop_finalization_unmeasured",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": false,
+          "active_effort_certified": false
+        },
+        "codex": {
+          "timing_ref": {
+            "path": "research/heldout_timing/codex/5797ea3080c86212e32f5359a75ddf6bea1112852fb9e80279f798be5b3737fd.json",
+            "sha256": "2eaa164de06b18c8a191554df26a6eb9dc916374a8e548518aca894ebee9e15a"
+          },
+          "elapsed_monotonic_ns": 19294337946,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        }
+      },
+      "annotation_session_proxy_lower_ns": 60495510777,
+      "annotation_session_proxy_upper_ns": null,
+      "cost_normalization_available": false
+    },
+    {
+      "run_id": "sha256:65a43a2f9a44a2a8fb2ca323f7e8e227da801355c807df2cfb2616d44a34fdde",
+      "reviewers": {
+        "agy": {
+          "timing_ref": {
+            "path": "research/heldout_timing/agy/CVE-2024-4323_65a43a2f9a44_agy_sw.json",
+            "sha256": "4e4e780d7f3767fd88d8e3cc1b943415d85d88e3abd5f75b263195508295c057"
+          },
+          "elapsed_monotonic_ns": 52947347502,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        },
+        "codex": {
+          "timing_ref": {
+            "path": "research/heldout_timing/codex/65a43a2f9a44a2a8fb2ca323f7e8e227da801355c807df2cfb2616d44a34fdde.json",
+            "sha256": "8f545f22616bdf0b97cbf366064a9f2a4a61b1cae3cf8287688d286bf97e9701"
+          },
+          "elapsed_monotonic_ns": 142088981734,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        }
+      },
+      "annotation_session_proxy_lower_ns": 195036329236,
+      "annotation_session_proxy_upper_ns": 195036329236,
+      "cost_normalization_available": true
+    },
+    {
+      "run_id": "sha256:6778bf2d7d76e111a513bf806b87e0a6d1ca999b7c681c3971571bdd9ad1fee9",
+      "reviewers": {
+        "agy": {
+          "timing_ref": {
+            "path": "research/heldout_timing/agy/CVE-2024-3495_6778bf2d7d76_agy_sw.json",
+            "sha256": "df43c56141ea32eac6140a9f1fb7e2e806bd937af30caad62f25bd1c77993245"
+          },
+          "elapsed_monotonic_ns": 36001343651,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        },
+        "codex": {
+          "timing_ref": {
+            "path": "research/heldout_timing/codex/6778bf2d7d76e111a513bf806b87e0a6d1ca999b7c681c3971571bdd9ad1fee9.json",
+            "sha256": "660aef88f3bb928fbc2513fe41fd95d9255d6e1af963bf5787ba36975af9b53e"
+          },
+          "elapsed_monotonic_ns": 15433219252,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        }
+      },
+      "annotation_session_proxy_lower_ns": 51434562903,
+      "annotation_session_proxy_upper_ns": 51434562903,
+      "cost_normalization_available": true
+    },
+    {
+      "run_id": "sha256:739ce2b0b2993533d30de6d107e489e1075cb34cddc1a4917edbe43bad52fd65",
+      "reviewers": {
+        "agy": {
+          "timing_ref": {
+            "path": "research/heldout_timing/agy/CVE-2024-3234_739ce2b0b299_agy_sw.json",
+            "sha256": "400d4875cdd35cb01ed30b472550ef1e06558f779c32c76be7411b392237815f"
+          },
+          "elapsed_monotonic_ns": 24211267518,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        },
+        "codex": {
+          "timing_ref": {
+            "path": "research/heldout_timing/codex/739ce2b0b2993533d30de6d107e489e1075cb34cddc1a4917edbe43bad52fd65.json",
+            "sha256": "01453e8906071588289cbaa3437e5673d83f11d4e819488879ebdc3029e44f49"
+          },
+          "elapsed_monotonic_ns": 15376959195,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        }
+      },
+      "annotation_session_proxy_lower_ns": 39588226713,
+      "annotation_session_proxy_upper_ns": 39588226713,
+      "cost_normalization_available": true
+    },
+    {
+      "run_id": "sha256:78a1065a6e57db99ab1dbbbd45bae098fade9e26822ad7108d7463eea18e0cad",
+      "reviewers": {
+        "agy": {
+          "timing_ref": {
+            "path": "research/heldout_timing/agy/CVE-2024-35187_78a1065a6e57_agy_sw.json",
+            "sha256": "863eb53327f79caddbb7a85c24fdbf0c0515c9b1116069fec3e32e696879f6b7"
+          },
+          "elapsed_monotonic_ns": 24069815200,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        },
+        "codex": {
+          "timing_ref": {
+            "path": "research/heldout_timing/codex/78a1065a6e57db99ab1dbbbd45bae098fade9e26822ad7108d7463eea18e0cad.json",
+            "sha256": "44de3564eab2c5b3ecc79436a791c91617e7b920cda6814df09b59badd110a72"
+          },
+          "elapsed_monotonic_ns": 21954338402,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        }
+      },
+      "annotation_session_proxy_lower_ns": 46024153602,
+      "annotation_session_proxy_upper_ns": 46024153602,
+      "cost_normalization_available": true
+    },
+    {
+      "run_id": "sha256:84235b9c4175e4447b9a5e55a496a4f7543a0da9dbd5c11edbd1d62b94ab4994",
+      "reviewers": {
+        "agy": {
+          "timing_ref": {
+            "path": "research/heldout_timing/agy/CVE-2024-37849_84235b9c4175_agy_sw.json",
+            "sha256": "0e309d7e84f54eed7e268e9ee3b56fe0e36764316eda69d9b9dfefdc68c54612"
+          },
+          "elapsed_monotonic_ns": 20525361710,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        },
+        "codex": {
+          "timing_ref": {
+            "path": "research/heldout_timing/codex/84235b9c4175e4447b9a5e55a496a4f7543a0da9dbd5c11edbd1d62b94ab4994.json",
+            "sha256": "f2bf20f029329b0695a1c896bf5ce92e66954034fae36789eb6bfc49f27c45e9"
+          },
+          "elapsed_monotonic_ns": 16069673202,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        }
+      },
+      "annotation_session_proxy_lower_ns": 36595034912,
+      "annotation_session_proxy_upper_ns": 36595034912,
+      "cost_normalization_available": true
+    },
+    {
+      "run_id": "sha256:b3552f2db6d65d1ca932d1ccced17602a5b9cbf177fa43332792f27da2004cc4",
+      "reviewers": {
+        "agy": {
+          "timing_ref": {
+            "path": "research/heldout_timing/agy/CVE-2024-3234_b3552f2db6d6_agy_sw.json",
+            "sha256": "4953f8ede265e2c33240fbc4c6f42992ea1f5a7e78e275c896652a0b13df070a"
+          },
+          "elapsed_monotonic_ns": 24308645566,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        },
+        "codex": {
+          "timing_ref": {
+            "path": "research/heldout_timing/codex/b3552f2db6d65d1ca932d1ccced17602a5b9cbf177fa43332792f27da2004cc4.json",
+            "sha256": "18cbd58ba27be9d8cbff6a8e0c648d9f018def050c8c97dba762ad15da942d90"
+          },
+          "elapsed_monotonic_ns": 22146888844,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        }
+      },
+      "annotation_session_proxy_lower_ns": 46455534410,
+      "annotation_session_proxy_upper_ns": 46455534410,
+      "cost_normalization_available": true
+    },
+    {
+      "run_id": "sha256:b74d8f03775111ac24d77fbbddfaad874f58015802a20f4c89a796d881bcb5c4",
+      "reviewers": {
+        "agy": {
+          "timing_ref": {
+            "path": "research/heldout_timing/agy/CVE-2024-37831_b74d8f037751_agy_sw.json",
+            "sha256": "660cdcd24173eec40dced3d8f52c263e230d0068246a6790463dffcc235fd739"
+          },
+          "elapsed_monotonic_ns": 22174254593,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        },
+        "codex": {
+          "timing_ref": {
+            "path": "research/heldout_timing/codex/b74d8f03775111ac24d77fbbddfaad874f58015802a20f4c89a796d881bcb5c4.json",
+            "sha256": "fcc027c2af44be8528bca4a106c7bdc40e63a99fd57e820e30000cb0fca433bb"
+          },
+          "elapsed_monotonic_ns": 18739995805,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        }
+      },
+      "annotation_session_proxy_lower_ns": 40914250398,
+      "annotation_session_proxy_upper_ns": 40914250398,
+      "cost_normalization_available": true
+    },
+    {
+      "run_id": "sha256:c3a7aa7a1b08a1a6eca7cd9dec20ddad94d67d4e196b6705148dd977bfea5f7e",
+      "reviewers": {
+        "agy": {
+          "timing_ref": {
+            "path": "research/heldout_timing/agy/CVE-2024-3552_c3a7aa7a1b08_agy_sw.json",
+            "sha256": "3e2e8dadfb66fbebc484b7df66552745c042ddade0cafa2cd0f4e2628be3b7bb"
+          },
+          "elapsed_monotonic_ns": 20966845074,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        },
+        "codex": {
+          "timing_ref": {
+            "path": "research/heldout_timing/codex/c3a7aa7a1b08a1a6eca7cd9dec20ddad94d67d4e196b6705148dd977bfea5f7e.json",
+            "sha256": "ab046459cf005f5904568e4afa778ccbdaa0e063d1a7dddd63ed0ddc9e0bddd6"
+          },
+          "elapsed_monotonic_ns": 23389811020,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        }
+      },
+      "annotation_session_proxy_lower_ns": 44356656094,
+      "annotation_session_proxy_upper_ns": 44356656094,
+      "cost_normalization_available": true
+    },
+    {
+      "run_id": "sha256:e0fc5055b36ac60d5cb160e23732a6d2823fe690e8e855b8c5d0f1632d9d5434",
+      "reviewers": {
+        "agy": {
+          "timing_ref": {
+            "path": "research/heldout_timing/agy/CVE-2024-22120_e0fc5055b36a_agy_sw.json",
+            "sha256": "4578f9f2982be81e67b373be859cbffb558ad5379a995508a6597358a134ee22"
+          },
+          "elapsed_monotonic_ns": 26589329494,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        },
+        "codex": {
+          "timing_ref": {
+            "path": "research/heldout_timing/codex/e0fc5055b36ac60d5cb160e23732a6d2823fe690e8e855b8c5d0f1632d9d5434.json",
+            "sha256": "73d303c0cb768e755b460fb331e0da465cdbb2311038b52095cf56a1c19f8555"
+          },
+          "elapsed_monotonic_ns": 28929635977,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        }
+      },
+      "annotation_session_proxy_lower_ns": 55518965471,
+      "annotation_session_proxy_upper_ns": 55518965471,
+      "cost_normalization_available": true
+    },
+    {
+      "run_id": "sha256:fe7738f5a9bb885fe1346ee7ba8e22fc30c7f4ae15aa04f816146127014c2cc0",
+      "reviewers": {
+        "agy": {
+          "timing_ref": {
+            "path": "research/heldout_timing/agy/CVE-2024-32511_fe7738f5a9bb_agy_sw.json",
+            "sha256": "fbe0c1469888e892aaa33df8bd16f5312aae628d005d7ebcc7d3a27f7b9fded8"
+          },
+          "elapsed_monotonic_ns": 19202329595,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        },
+        "codex": {
+          "timing_ref": {
+            "path": "research/heldout_timing/codex/fe7738f5a9bb885fe1346ee7ba8e22fc30c7f4ae15aa04f816146127014c2cc0.json",
+            "sha256": "45647b6a8eca81d1392e403a44171f15b2aa9700c84f2a47f8477e7f2df5a259"
+          },
+          "elapsed_monotonic_ns": 16494971355,
+          "coverage": "measured_session_interval_proxy",
+          "provider_interruption_included": false,
+          "full_finalization_coverage_declared": true,
+          "active_effort_certified": false
+        }
+      },
+      "annotation_session_proxy_lower_ns": 35697300950,
+      "annotation_session_proxy_upper_ns": 35697300950,
+      "cost_normalization_available": true
+    }
+  ]
+}

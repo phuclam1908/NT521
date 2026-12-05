@@ -1,0 +1,62 @@
+{
+  "yeswiki/yeswiki": {
+    "status": 404,
+    "name": null,
+    "is_private": null,
+    "checked_on": "2026-11-26"
+  },
+  "chamilo/chamilo-lms": {
+    "status": 404,
+    "name": null,
+    "is_private": null,
+    "checked_on": "2026-11-26"
+  },
+  "wavelog/wavelog": {
+    "status": 404,
+    "name": null,
+    "is_private": null,
+    "checked_on": "2026-11-26"
+  },
+  "n8nio/n8n": {
+    "status": 200,
+    "name": "n8n",
+    "is_private": false,
+    "checked_on": "2026-11-26"
+  },
+  "signalk/signalk-server": {
+    "status": 200,
+    "name": "signalk-server",
+    "is_private": false,
+    "checked_on": "2026-11-26"
+  },
+  "zereight050/gitlab-mcp": {
+    "status": 200,
+    "name": "gitlab-mcp",
+    "is_private": false,
+    "checked_on": "2026-11-26"
+  },
+  "openidentityplatform/openam": {
+    "status": 200,
+    "name": "openam",
+    "is_private": false,
+    "checked_on": "2026-11-26"
+  },
+  "jenkins/jenkins": {
+    "status": 200,
+    "name": "jenkins",
+    "is_private": false,
+    "checked_on": "2026-11-26"
+  },
+  "library/nginx": {
+    "status": 200,
+    "name": "nginx",
+    "is_private": false,
+    "checked_on": "2026-11-26"
+  },
+  "adguard/adguardhome": {
+    "status": 200,
+    "name": "adguardhome",
+    "is_private": false,
+    "checked_on": "2026-11-26"
+  }
+}

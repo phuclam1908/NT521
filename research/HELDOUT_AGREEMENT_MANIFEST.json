@@ -1,0 +1,55 @@
+{
+  "record_type": "heldout_agreement_artifact_manifest_v1",
+  "task_id": 29,
+  "assignee": "codex",
+  "reviewer": "agy",
+  "status": "in_review",
+  "created_at_utc": "2026-11-27T03:43:02.646617+00:00",
+  "n_paired_runs": 16,
+  "n_unique_tasks": 15,
+  "published_freeze_commitment_sha256": "53a26189f5835dd782ee6f669525e0135abe48c49e028dea962d0ff51a251776",
+  "published_bundle_sha256": {
+    "codex": "67b59f6dfd5d61cb31cb764ddfa50cf68266cdd0460fc791eb9948ce8187e8c6",
+    "agy": "cfd2f6181dae8499b6551b64215d2fe6811e8c177a03a0f10b3c3e125ff6089f"
+  },
+  "files": [
+    {
+      "path": "research/HELDOUT_ADJUDICATION_WORKSHEET.json",
+      "sha256": "5bbcdbe9b52eb270d49eaed3452855aece315198d569f3060ac69ad426bfc339"
+    },
+    {
+      "path": "research/HELDOUT_AGREEMENT_REPORT.md",
+      "sha256": "a6c8ca4468d4b04337a265420c09e69fd2a373a43291643a0b43fd9ca1d7cb2b"
+    },
+    {
+      "path": "research/HELDOUT_PRE_ADJUDICATION_AGREEMENT.json",
+      "sha256": "64a9a4397d2df612e3581ab9355995fc3cde8dd30f0c18c030622df88729bc23"
+    },
+    {
+      "path": "research/PEER_REVIEW_27.md",
+      "sha256": "539ef1420333efb484c3e36085f586967eb5e48e1892344df0c89bdb30205c07"
+    },
+    {
+      "path": "research/REVIEW_27_EVIDENCE.json",
+      "sha256": "486236af325396922ff12f1d20300601e40442febfbac10964509911d218db78"
+    },
+    {
+      "path": "research/heldout_agreement.py",
+      "sha256": "e29915451637f2a29b213b370c55053dd5221ddb9cea7cc9587e907aed0b79c9"
+    },
+    {
+      "path": "research/tests/test_heldout_agreement.py",
+      "sha256": "02ccee0aefbfdcfcfc8a1595d74cdf4eb352ad5b810cf7dbb5717db8fe63f4ed"
+    }
+  ],
+  "reproduction": {
+    "agreement_json_byte_identical": true,
+    "worksheet_json_byte_identical": true,
+    "tests_run": 164,
+    "tests_status": "passed"
+  },
+  "completed_adjudications_created": 0,
+  "policy_efficacy_computed": false,
+  "canonicalization": "SHA-256 of UTF-8 json.dumps(object with only manifest_sha256 removed, sort_keys=True, ensure_ascii=False, separators=(comma,colon))",
+  "manifest_sha256": "58ae66049bfa97aeacf836b35d25291c05d301cf2843697ec101b31e0309b803"
+}

@@ -1,0 +1,19 @@
+{
+  "record_type": "source_unit_control_review",
+  "scope": "Synthetic AST fixtures only; source is parsed, never executed. No agent outcomes or runtime oracle claims.",
+  "analyzer_sha256": "976a673635c3e99c360e430617e28489e5599c68808108c05bac3cc07e4ff66c",
+  "cases": [
+    {
+      "name": "mixed_none_then_non_none",
+      "source": "import sys\ndef check(flag):\n    try:\n        raise RuntimeError(\"fixture\")\n    except RuntimeError:\n        if flag:\n            return None\n        return 2\nrc=check(True)\nsys.exit(rc)\n",
+      "observed_hypotheses": [],
+      "expected": "Retain a None-return candidate or unresolved-path signal; do not classify all paths as non-None."
+    },
+    {
+      "name": "finally_none_overrides_handler_return",
+      "source": "import sys\ndef check():\n    try:\n        raise RuntimeError(\"fixture\")\n    except RuntimeError:\n        return 2\n    finally:\n        return None\nrc=check()\nsys.exit(rc)\n",
+      "observed_hypotheses": [],
+      "expected": "Retain a None-return candidate or unresolved-path signal; do not classify all paths as non-None."
+    }
+  ]
+}

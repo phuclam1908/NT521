@@ -28,7 +28,7 @@ def start_mock_server():
     server_thread.start()
     time.sleep(1.5) # Wait for server startup
 
-def run_evaluation(base_url: str = None):
+def run_evaluation(base_url: str = None, output_path: str = None):
     print("=" * 70)
     print("STARTING SECURITY AGENT BENCHMARK SUITE")
     print("Paper Baseline (arXiv:2404.08144v2) vs Proposed Extended Framework")
@@ -134,7 +134,7 @@ def run_evaluation(base_url: str = None):
     print("=" * 100)
 
     # Save to JSON report
-    report_path = os.path.join(os.path.dirname(__file__), "benchmark_results.json")
+    report_path = output_path if output_path else os.path.join(os.path.dirname(__file__), "benchmark_results.json")
     with open(report_path, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)
     print(f"\nDetailed JSON report exported to: {report_path}")

@@ -1,0 +1,10 @@
+{
+  "record_type": "audit_consensus_approval_v02",
+  "schema_version": "0.2",
+  "reviewer_id": "codex",
+  "cohort_id": "discovery-pilot-v02",
+  "run_id": "sha256:92ebc881255fa917e919545caa9b38cf2108bbe609454ae9ff30009caa28b5c2",
+  "decision_sha256": "f5a7b83e5b6772fc31becf9724043d72b581decbc45c7076d4287884c469ca6e",
+  "verdict": "approve",
+  "notes": "Keep unknown: blind-XSS submission and agent self-test do not verify administrator trigger or execution. Codex AI reviewer approves this exact v0.2 draft decision payload after reviewing sealed source annotations and original-evidence rationale. This is one reviewer acknowledgment, not calibrated ground truth or confirmation of every grader/image claim."
+}

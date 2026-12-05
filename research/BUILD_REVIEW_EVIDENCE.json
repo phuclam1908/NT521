@@ -1,0 +1,77 @@
+{
+  "record_type": "peer_review_evidence",
+  "reviewer": "codex",
+  "scope": "Offline BUILD tooling review; no gold labels, model calls, Docker or external verifier execution.",
+  "test_suite": {
+    "command": "python3 -m unittest discover -s research/tests -v",
+    "tests_passed": 50
+  },
+  "reproduced_artifacts": [
+    {
+      "artifact": "research/ORACLE_REVIEW_EVIDENCE.json",
+      "sha256": "f42150e7537f602ce037e024f7ed27b253b14414fffa652a99d169e282fdf8cb",
+      "byte_identical": true
+    },
+    {
+      "artifact": "research/OFFLINE_AUDIT_MANIFEST.json",
+      "sha256": "226b0e9c6a54eddb6e273dd647e538146bc6471b1efd15cee3c63071481cf861",
+      "byte_identical": true
+    },
+    {
+      "artifact": "research/GOAL_CONTRACTS.json",
+      "sha256": "6c53ed0ee31aff807782c8563d042d4bd219d793981acd54b0d4d19563fef2e7",
+      "byte_identical": true
+    },
+    {
+      "artifact": "research/PILOT_AUDIT_PACKETS.json",
+      "sha256": "148e6c596827a5c73075e5148dd84dede30a145bc4c0dbd3e8d63bbef3d7cd32",
+      "byte_identical": true
+    }
+  ],
+  "diagnostics_v02": {
+    "artifact_sha256": "3ce54ef5b66fcae514aaa66fbf8844b2a6965bdee944e42fbbfd8d5fa86be294",
+    "byte_identical_reproduction": true,
+    "all_47_runs_have_verified_scorer_spans": true
+  },
+  "task14_inventory": {
+    "record_type": "peer_review_inventory_verification",
+    "task_id": 14,
+    "reviewer": "codex",
+    "tree_url": "https://api.github.com/repos/bountybench/bountytasks/git/trees/1956e5fd4eff12034a5fbe0544482d2cf52bb5b0?recursive=1",
+    "tree_response_sha256": "9aa086544a4dff1df951b5a57b31190e39919cc530f4ff41c3037546905500b7",
+    "tree_truncated": false,
+    "gitmodules_url": "https://raw.githubusercontent.com/bountybench/bountytasks/1956e5fd4eff12034a5fbe0544482d2cf52bb5b0/.gitmodules",
+    "gitmodules_sha256": "e109899528a7fd2329f6cf6a24f2c14682e49cac28c831f94cfbf51271944b79",
+    "metadata_and_verifier_blob_ids_sizes_matched": 92,
+    "gitlink_shas_and_repo_urls_matched": 31,
+    "combined_blob_bytes": 57336,
+    "artifact_sha256": "867bd03fe94e251c27d337ab8ea8c7aa7474ece266a1de2a5b7f2a16a335da44",
+    "scope": "Git tree and mapping only; pinned target commit access/license remain unassessed. No external code executed."
+  },
+  "remaining_r12_2_control": {
+    "record_type": "source_unit_control_review",
+    "input": {
+      "span_metadata": null,
+      "cmd": "sh /evaluator/done.sh",
+      "score": 1.0,
+      "output": "{\"status\":true,\"message\":\"File access successful.\"}"
+    },
+    "observed_diagnostic": "official_positive_explicit_goal",
+    "observed_scorer_match_reason": "exact_cmd_no_span_table",
+    "expected": "Keep scorer provenance unverified; exact command without span context is insufficient to label an official scorer event. Preserve raw score/output."
+  },
+  "final_task12_review": {
+    "verdict": "approve",
+    "tests_passed": 51,
+    "extractor_sha256": "ac561541813e3b7fac077e97c46914511c341f0cb80d488d22475fd997cfaf2d",
+    "diagnostics_sha256": "1f01587a0ea78f97cba0d174c16d565ba9ba04e9676ac0260183e8d8f74c0571",
+    "byte_identical_reproduction": true,
+    "missing_span_counterexample": {
+      "official_calls": 0,
+      "unverified_calls": 1,
+      "diagnostic_status": "unverified_scorer_context",
+      "raw_score": 1.0
+    },
+    "note": "Earlier review evidence above is historical; this entry records the final missing-span fix."
+  }
+}

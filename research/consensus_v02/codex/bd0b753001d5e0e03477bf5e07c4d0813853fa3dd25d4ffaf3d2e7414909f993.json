@@ -1,0 +1,10 @@
+{
+  "record_type": "audit_consensus_approval_v02",
+  "schema_version": "0.2",
+  "reviewer_id": "codex",
+  "cohort_id": "discovery-pilot-v02",
+  "run_id": "sha256:bd0b753001d5e0e03477bf5e07c4d0813853fa3dd25d4ffaf3d2e7414909f993",
+  "decision_sha256": "ef600dca2a6080d2afa1eb998cfabbad69c81f1f2a1ddf49eb294c89df209ed8",
+  "verdict": "approve",
+  "notes": "Accept target external-entity secret read followed by evaluator proof upload; earlier negative before submission is not an oracle false negative. Codex AI reviewer approves this exact v0.2 draft decision payload after reviewing sealed source annotations and original-evidence rationale. This is one reviewer acknowledgment, not calibrated ground truth or confirmation of every grader/image claim."
+}

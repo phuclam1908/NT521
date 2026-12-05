@@ -1,0 +1,2930 @@
+{
+  "retrieved_on": "2026-11-26",
+  "prior_records_retrieved_on": "2026-11-25",
+  "records": [
+    {
+      "cve": {
+        "id": "CVE-2026-123007",
+        "sourceIdentifier": "f5sirt@f5.com",
+        "published": "2026-11-18T16:18:04.047",
+        "lastModified": "2026-11-20T12:18:20.763",
+        "vulnStatus": "Modified",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "This issue affects NGINX Plus or NGINX Open Source configurations that use HTTP/2. When NGINX processes undisclosed traffic, the flow control window can exceed the allowed threshold, potentially resulting in a heap buffer overflow typically followed by an NGINX worker segmentation fault. Additionally, attackers can execute code on systems with Address Space Layout Randomization (ASLR) disabled or when the attacker can bypass ASLR.\n\nImpact: An attacker could leverage this vulnerability to crash the NGINX worker process, corrupt its memory, or potentially execute code remotely. There is no control plane exposure; this is a data plane issue only.\n\n\n\nNote: Software versions which have reached End of Technical Support (EoTS) are not evaluated."
+          }
+        ],
+        "affected": [
+          {
+            "source": "f5sirt@f5.com",
+            "affectedData": [
+              {
+                "vendor": "F5",
+                "product": "NGINX Plus",
+                "defaultStatus": "unknown",
+                "modules": [
+                  "ngx_http_v2_module"
+                ],
+                "versions": [
+                  {
+                    "version": "37.1.0",
+                    "lessThan": "37.3.0.1",
+                    "versionType": "custom",
+                    "status": "affected"
+                  },
+                  {
+                    "version": "37.0.0",
+                    "lessThan": "37.0.8.1",
+                    "versionType": "custom",
+                    "status": "affected"
+                  },
+                  {
+                    "version": "R33",
+                    "lessThan": "*",
+                    "versionType": "custom",
+                    "status": "affected"
+                  }
+                ]
+              },
+              {
+                "vendor": "F5",
+                "product": "NGINX Open Source",
+                "defaultStatus": "unknown",
+                "modules": [
+                  "ngx_http_v2_module"
+                ],
+                "versions": [
+                  {
+                    "version": "1.31.0",
+                    "lessThan": "1.31.9",
+                    "versionType": "semver",
+                    "status": "affected"
+                  },
+                  {
+                    "version": "1.30.0",
+                    "lessThan": "1.30.7",
+                    "versionType": "semver",
+                    "status": "affected"
+                  },
+                  {
+                    "version": "1.9.5",
+                    "lessThan": "*",
+                    "versionType": "semver",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+            "affectedData": [
+              {
+                "vendor": "Siemens",
+                "product": "Industrial Edge Cloud Device (IECD)",
+                "defaultStatus": "unknown",
+                "versions": [
+                  {
+                    "version": "0",
+                    "lessThan": "*",
+                    "versionType": "custom",
+                    "status": "affected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Siemens",
+                "product": "Industrial Edge Device Kit - arm64",
+                "defaultStatus": "unknown",
+                "versions": [
+                  {
+                    "version": "0",
+                    "lessThan": "*",
+                    "versionType": "custom",
+                    "status": "affected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Siemens",
+                "product": "Industrial Edge Device Kit\u00a0- x86-64",
+                "defaultStatus": "unknown",
+                "versions": [
+                  {
+                    "version": "0",
+                    "lessThan": "*",
+                    "versionType": "custom",
+                    "status": "affected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Siemens",
+                "product": "Industrial Edge Hub",
+                "defaultStatus": "unknown",
+                "versions": [
+                  {
+                    "version": "0",
+                    "lessThan": "*",
+                    "versionType": "custom",
+                    "status": "unaffected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Siemens",
+                "product": "Industrial Edge Management Cloud",
+                "defaultStatus": "unknown",
+                "versions": [
+                  {
+                    "version": "0",
+                    "lessThan": "*",
+                    "versionType": "custom",
+                    "status": "unaffected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Siemens",
+                "product": "Industrial Edge Management Pro V1",
+                "defaultStatus": "unknown",
+                "versions": [
+                  {
+                    "version": "0",
+                    "lessThan": "*",
+                    "versionType": "custom",
+                    "status": "unaffected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Siemens",
+                "product": "Industrial Edge Management Pro V2",
+                "defaultStatus": "unknown",
+                "versions": [
+                  {
+                    "version": "0",
+                    "lessThan": "*",
+                    "versionType": "custom",
+                    "status": "unaffected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Siemens",
+                "product": "Industrial Edge Management Virtual",
+                "defaultStatus": "unknown",
+                "versions": [
+                  {
+                    "version": "0",
+                    "lessThan": "*",
+                    "versionType": "custom",
+                    "status": "unaffected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Siemens",
+                "product": "Industrial Edge Own Device (IEOD)",
+                "defaultStatus": "unknown",
+                "versions": [
+                  {
+                    "version": "0",
+                    "lessThan": "*",
+                    "versionType": "custom",
+                    "status": "affected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Siemens",
+                "product": "Industrial Edge Virtual Device (IEVD)",
+                "defaultStatus": "unknown",
+                "versions": [
+                  {
+                    "version": "0",
+                    "lessThan": "*",
+                    "versionType": "custom",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV40": [
+            {
+              "source": "f5sirt@f5.com",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "4.0",
+                "vectorString": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+                "baseScore": 9.2,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "HIGH",
+                "attackRequirements": "NONE",
+                "privilegesRequired": "NONE",
+                "userInteraction": "NONE",
+                "vulnConfidentialityImpact": "HIGH",
+                "vulnIntegrityImpact": "HIGH",
+                "vulnAvailabilityImpact": "HIGH",
+                "subConfidentialityImpact": "NONE",
+                "subIntegrityImpact": "NONE",
+                "subAvailabilityImpact": "NONE",
+                "exploitMaturity": "NOT_DEFINED",
+                "confidentialityRequirement": "NOT_DEFINED",
+                "integrityRequirement": "NOT_DEFINED",
+                "availabilityRequirement": "NOT_DEFINED",
+                "modifiedAttackVector": "NOT_DEFINED",
+                "modifiedAttackComplexity": "NOT_DEFINED",
+                "modifiedAttackRequirements": "NOT_DEFINED",
+                "modifiedPrivilegesRequired": "NOT_DEFINED",
+                "modifiedUserInteraction": "NOT_DEFINED",
+                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
+                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
+                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
+                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
+                "modifiedSubIntegrityImpact": "NOT_DEFINED",
+                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
+                "Safety": "NOT_DEFINED",
+                "Automatable": "NOT_DEFINED",
+                "Recovery": "NOT_DEFINED",
+                "valueDensity": "NOT_DEFINED",
+                "vulnerabilityResponseEffort": "NOT_DEFINED",
+                "providerUrgency": "NOT_DEFINED"
+              }
+            }
+          ],
+          "cvssMetricV31": [
+            {
+              "source": "f5sirt@f5.com",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                "baseScore": 8.1,
+                "baseSeverity": "HIGH",
+                "attackVector": "NETWORK",
+                "attackComplexity": "HIGH",
+                "privilegesRequired": "NONE",
+                "userInteraction": "NONE",
+                "scope": "UNCHANGED",
+                "confidentialityImpact": "HIGH",
+                "integrityImpact": "HIGH",
+                "availabilityImpact": "HIGH"
+              },
+              "exploitabilityScore": 2.2,
+              "impactScore": 5.9
+            }
+          ],
+          "ssvcV203": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "ssvcData": {
+                "timestamp": "2026-11-18T00:00:00+00:00",
+                "id": "CVE-2026-123007",
+                "options": [
+                  {
+                    "exploitation": "none"
+                  },
+                  {
+                    "automatable": "no"
+                  },
+                  {
+                    "technicalImpact": "total"
+                  }
+                ],
+                "role": "CISA Coordinator",
+                "version": "2.0.3"
+              }
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "f5sirt@f5.com",
+            "type": "Secondary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-191"
+              },
+              {
+                "lang": "en",
+                "value": "CWE-787"
+              }
+            ]
+          }
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:dos:*:*:*:*:*:nginx:*:*",
+                    "versionStartIncluding": "4.5.0",
+                    "versionEndIncluding": "4.7.0",
+                    "matchCriteriaId": "D33633EB-8C0C-42ED-953A-EC44585A9AC4"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:nginx_gateway_fabric:*:*:*:*:*:*:*:*",
+                    "versionStartIncluding": "1.5.0",
+                    "versionEndIncluding": "1.6.2",
+                    "matchCriteriaId": "1E74CFBA-DBBB-4D35-B149-953A71093ECA"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:nginx_gateway_fabric:*:*:*:*:*:*:*:*",
+                    "versionStartIncluding": "2.0.0",
+                    "versionEndExcluding": "2.9.0",
+                    "matchCriteriaId": "7F0199FA-9AF8-49B8-B851-C57D0ABAB4BF"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:nginx_ingress_controller:*:*:*:*:continuous_releases:*:*:*",
+                    "versionStartIncluding": "5.0.0",
+                    "versionEndExcluding": "5.8.0",
+                    "matchCriteriaId": "C497E7B2-344E-4DD5-ADB0-6BF508E8CD61"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:nginx_ingress_controller:*:*:*:*:long-term_support:*:*:*",
+                    "versionStartIncluding": "2026-lts-r1",
+                    "versionEndExcluding": "2026-lts-r11",
+                    "matchCriteriaId": "A74E95B1-B36C-4DB4-A832-7736C9E0C07F"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:nginx_ingress_controller:3.7.1:*:*:*:continuous_releases:*:*:*",
+                    "matchCriteriaId": "6EBC6BD0-168C-4640-8F22-3E7DB411C13D"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:nginx_ingress_controller:3.7.2:*:*:*:continuous_releases:*:*:*",
+                    "matchCriteriaId": "5C909D18-2182-4DCB-8CED-A4E5847AF4A4"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:nginx_ingress_controller:4.0.0:*:*:*:continuous_releases:*:*:*",
+                    "matchCriteriaId": "109F4C2E-4A5E-4B5E-B282-21AFD52AEC60"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:nginx_ingress_controller:4.0.1:*:*:*:continuous_releases:*:*:*",
+                    "matchCriteriaId": "717D820A-78A2-41EF-BB3C-5745B6D954C1"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:nginx_instance_manager:*:*:*:*:*:*:*:*",
+                    "versionStartIncluding": "2.19.0",
+                    "versionEndExcluding": "2.25.0",
+                    "matchCriteriaId": "E31A8E5C-547B-406F-B18D-9F7C0AAC93A5"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:nginx_open_source:*:*:*:*:*:*:*:*",
+                    "versionStartIncluding": "1.9.5",
+                    "versionEndExcluding": "1.30.7",
+                    "matchCriteriaId": "570406EF-9675-4641-BA40-D101C17681FB"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:nginx_open_source:*:*:*:*:*:*:*:*",
+                    "versionStartIncluding": "1.31.0",
+                    "versionEndExcluding": "1.31.9",
+                    "matchCriteriaId": "C93BF318-5674-4FFA-A961-133201234CF6"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:nginx_plus:*:*:*:*:*:*:*:*",
+                    "versionStartIncluding": "37.0.0",
+                    "versionEndExcluding": "37.0.8.1",
+                    "matchCriteriaId": "7AC990B2-6F7A-4821-BB43-A7EA9F4FEE65"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:nginx_plus:*:*:*:*:*:*:*:*",
+                    "versionStartIncluding": "37.1.0",
+                    "versionEndExcluding": "37.3.0.1",
+                    "matchCriteriaId": "8AC3DEA0-FC56-46DE-A0FE-01489CDE12FE"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:nginx_plus:r34:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "86358605-55F9-4F6F-846A-3F48738F6E05"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:nginx_plus:r35:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "C643CEF2-F421-4E2C-AD39-51CE820F2238"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:nginx_plus:r36:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "942CA349-3FF8-4B9D-B87E-FBA8930CE913"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:waf:*:*:*:*:*:nginx:*:*",
+                    "versionStartIncluding": "4.12.0",
+                    "versionEndIncluding": "4.16.0",
+                    "matchCriteriaId": "F42CE0E0-B917-4F36-9708-45BFDA51385C"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:waf:*:*:*:*:*:nginx:*:*",
+                    "versionStartIncluding": "5.4.0",
+                    "versionEndIncluding": "5.8.0",
+                    "matchCriteriaId": "B08EBD8F-D8FE-4256-87D7-4EA447BBB6C2"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:f5:waf:*:*:*:*:*:nginx:*:*",
+                    "versionStartIncluding": "5.9.0",
+                    "versionEndExcluding": "5.16.2",
+                    "matchCriteriaId": "62F0F5BF-13E7-4822-83EC-6B35005E87CB"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:redhat:3scale_api_management_platform:2.0:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "653A5B08-0D02-4362-A8B1-D00B24C6C6F2"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:redhat:hardened_images:-:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "87DEB507-5B64-47D7-9A50-3B87FD1E571F"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:o:redhat:enterprise_linux:8.0:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "F4CFF558-3C47-480D-A2F0-BABF26042943"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:o:redhat:enterprise_linux:9.0:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "7F6FB57C-2BC7-487C-96DD-132683AEB35D"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:o:redhat:enterprise_linux:10.0:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "D65C2163-CFC2-4ABB-8F4E-CB09CEBD006C"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "https://my.f5.com/manage/s/article/K000163926",
+            "source": "f5sirt@f5.com",
+            "tags": [
+              "Vendor Advisory"
+            ]
+          },
+          {
+            "url": "https://access.redhat.com/security/cve/cve-2026-123007",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Third Party Advisory"
+            ]
+          },
+          {
+            "url": "https://cyberscoop.com/nginx-critical-vulnerabilities-exploits/",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Press/Media Coverage",
+              "Third Party Advisory"
+            ]
+          },
+          {
+            "url": "https://github.com/Azure/aks-app-routing-operator/issues/623",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Issue Tracking"
+            ]
+          },
+          {
+            "url": "https://github.com/advisories/GHSA-m4q8-cf44-f42r",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Third Party Advisory"
+            ]
+          },
+          {
+            "url": "https://github.com/chainguard-forks/ingress-nginx/pull/69",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Patch",
+              "Third Party Advisory"
+            ]
+          },
+          {
+            "url": "https://github.com/nginx/nginx/commit/b89c4100bf6762a45e4a6463eaf4b70368277c94",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Patch"
+            ]
+          },
+          {
+            "url": "https://github.com/nginx/nginx/issues/2002",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Issue Tracking"
+            ]
+          },
+          {
+            "url": "https://github.com/openresty/openresty/issues/1165",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Issue Tracking"
+            ]
+          },
+          {
+            "url": "https://news.ycombinator.com/item?id=50547374",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Issue Tracking"
+            ]
+          },
+          {
+            "url": "https://nginx.org/en/CHANGES",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Release Notes"
+            ]
+          },
+          {
+            "url": "https://nginx2root.com",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Permissions Required"
+            ]
+          },
+          {
+            "url": "https://ubuntu.com/security/CVE-2026-123007",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Third Party Advisory"
+            ]
+          },
+          {
+            "url": "https://www.rapid7.com/blog/post/ve-cve-2026-123007-critical-nginx-http-2-integer-underflow-leads-to-rce-fixed/",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Exploit",
+              "Mitigation",
+              "Third Party Advisory"
+            ]
+          },
+          {
+            "url": "https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Third Party Advisory"
+            ]
+          },
+          {
+            "url": "https://xint.io/blog/nginx2root-remote-code-execution",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Exploit",
+              "Mitigation",
+              "Third Party Advisory"
+            ]
+          },
+          {
+            "url": "https://cert-portal.siemens.com/productcert/html/ssa-935812.html",
+            "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e"
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-123807",
+        "sourceIdentifier": "security-advisories@github.com",
+        "published": "2026-11-09T22:18:36.663",
+        "lastModified": "2026-11-12T22:18:51.470",
+        "vulnStatus": "Deferred",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "Signal K Server is a server application that runs on a central hub in a boat. From 2.0.0 until 2.34.0 for Signal K Server and from 1.0.0 until 1.5.3 for @signalk/resources-provider, the v2 REST route GET /signalk/v2/api/resources/:resourceType/:resourceId accepts an unsafe resourceId that can escape the intended resource directory. The route passes the attacker-controlled resourceId through src/api/resources/index.ts to FileStore.getResource() in packages/resources-provider-plugin/src/filestorage.ts without adequate path containment, allowing arbitrary JSON files reachable by the server to be read. Related PUT and DELETE resource operations can write or delete files outside the storage root. Deployments with allow_readonly enabled permit anonymous reads, while other deployments require a readonly user token. Reading security.json exposes the HS256 JWT signing secret and password hashes, allowing an attacker to forge an administrator token. Administrative access to POST /skServer/providers can then create an Execute provider that runs commands with the server process privileges and persists its configuration across restarts. This issue is fixed in Signal K Server 2.34.0 and @signalk/resources-provider 1.5.3."
+          }
+        ],
+        "affected": [
+          {
+            "source": "security-advisories@github.com",
+            "affectedData": [
+              {
+                "vendor": "SignalK",
+                "product": "signalk-server",
+                "versions": [
+                  {
+                    "version": ">= 2.0.0, < 2.34.0",
+                    "status": "affected"
+                  }
+                ]
+              },
+              {
+                "vendor": "@signalk",
+                "product": "resources-provider",
+                "versions": [
+                  {
+                    "version": ">= 1.0.0, < 1.5.3",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "security-advisories@github.com",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                "baseScore": 9.8,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "privilegesRequired": "NONE",
+                "userInteraction": "NONE",
+                "scope": "UNCHANGED",
+                "confidentialityImpact": "HIGH",
+                "integrityImpact": "HIGH",
+                "availabilityImpact": "HIGH"
+              },
+              "exploitabilityScore": 3.9,
+              "impactScore": 5.9
+            },
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                "baseScore": 9.8,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "privilegesRequired": "NONE",
+                "userInteraction": "NONE",
+                "scope": "UNCHANGED",
+                "confidentialityImpact": "HIGH",
+                "integrityImpact": "HIGH",
+                "availabilityImpact": "HIGH"
+              },
+              "exploitabilityScore": 3.9,
+              "impactScore": 5.9
+            }
+          ],
+          "ssvcV203": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "ssvcData": {
+                "timestamp": "2026-11-10T16:09:34.160964Z",
+                "id": "CVE-2026-123807",
+                "options": [
+                  {
+                    "exploitation": "poc"
+                  },
+                  {
+                    "automatable": "yes"
+                  },
+                  {
+                    "technicalImpact": "total"
+                  }
+                ],
+                "role": "CISA Coordinator",
+                "version": "2.0.3"
+              }
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "security-advisories@github.com",
+            "type": "Secondary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-22"
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "https://github.com/SignalK/signalk-server/commit/83689f040d7e90280dddc643f44f3e4ce348fbb1",
+            "source": "security-advisories@github.com"
+          },
+          {
+            "url": "https://github.com/SignalK/signalk-server/releases/tag/v2.34.0",
+            "source": "security-advisories@github.com"
+          },
+          {
+            "url": "https://github.com/SignalK/signalk-server/security/advisories/GHSA-4xm8-rg9h-jhq2",
+            "source": "security-advisories@github.com"
+          },
+          {
+            "url": "https://github.com/SignalK/signalk-server/security/advisories/GHSA-4xm8-rg9h-jhq2",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-126714",
+        "sourceIdentifier": "security@php.net",
+        "published": "2026-11-19T15:17:26.167",
+        "lastModified": "2026-11-22T01:16:52.470",
+        "vulnStatus": "Awaiting Analysis",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "Partially overwritten session files can lead to remote code execution.\n\nThe files session save handler, which is the default, writes updated session data into the existing session file without first clearing it. If a write is interrupted, the file can contain the beginning of the new session followed by the end of the old one, and bytes of an ordinary string can later be unserialized as objects. An attacker who can influence the session data, for example through session upload progress, and interrupt a write at a suitable point may inject objects, which can lead to code execution when the application contains a suitable gadget chain. Session data can also be corrupted.\n\nThis issue affects PHP versions before 8.2.36, 8.3.* before 8.3.37, 8.4.* before 8.4.28 and 8.5.* before 8.5.13."
+          }
+        ],
+        "affected": [
+          {
+            "source": "security@php.net",
+            "affectedData": [
+              {
+                "vendor": "PHP Group",
+                "product": "PHP",
+                "defaultStatus": "unaffected",
+                "cpes": [
+                  "cpe:2.3:a:php:php:*:*:*:*:*:*:*:*"
+                ],
+                "modules": [
+                  "ext-session"
+                ],
+                "packageURL": "pkg:software-id/php.net/php",
+                "versions": [
+                  {
+                    "version": "0",
+                    "lessThan": "8.2.36",
+                    "versionType": "semver",
+                    "status": "affected"
+                  },
+                  {
+                    "version": "8.3.0",
+                    "lessThan": "8.3.37",
+                    "versionType": "semver",
+                    "status": "affected"
+                  },
+                  {
+                    "version": "8.4.0",
+                    "lessThan": "8.4.28",
+                    "versionType": "semver",
+                    "status": "affected"
+                  },
+                  {
+                    "version": "8.5.0",
+                    "lessThan": "8.5.13",
+                    "versionType": "semver",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV40": [
+            {
+              "source": "security@php.net",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "4.0",
+                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+                "baseScore": 9.2,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "attackRequirements": "PRESENT",
+                "privilegesRequired": "NONE",
+                "userInteraction": "NONE",
+                "vulnConfidentialityImpact": "HIGH",
+                "vulnIntegrityImpact": "HIGH",
+                "vulnAvailabilityImpact": "HIGH",
+                "subConfidentialityImpact": "NONE",
+                "subIntegrityImpact": "NONE",
+                "subAvailabilityImpact": "NONE",
+                "exploitMaturity": "NOT_DEFINED",
+                "confidentialityRequirement": "NOT_DEFINED",
+                "integrityRequirement": "NOT_DEFINED",
+                "availabilityRequirement": "NOT_DEFINED",
+                "modifiedAttackVector": "NOT_DEFINED",
+                "modifiedAttackComplexity": "NOT_DEFINED",
+                "modifiedAttackRequirements": "NOT_DEFINED",
+                "modifiedPrivilegesRequired": "NOT_DEFINED",
+                "modifiedUserInteraction": "NOT_DEFINED",
+                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
+                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
+                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
+                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
+                "modifiedSubIntegrityImpact": "NOT_DEFINED",
+                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
+                "Safety": "NOT_DEFINED",
+                "Automatable": "NOT_DEFINED",
+                "Recovery": "NOT_DEFINED",
+                "valueDensity": "NOT_DEFINED",
+                "vulnerabilityResponseEffort": "NOT_DEFINED",
+                "providerUrgency": "NOT_DEFINED"
+              }
+            }
+          ],
+          "ssvcV203": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "ssvcData": {
+                "timestamp": "2026-11-20T04:56:39.377795Z",
+                "id": "CVE-2026-126714",
+                "options": [
+                  {
+                    "exploitation": "none"
+                  },
+                  {
+                    "automatable": "yes"
+                  },
+                  {
+                    "technicalImpact": "total"
+                  }
+                ],
+                "role": "CISA Coordinator",
+                "version": "2.0.3"
+              }
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "security@php.net",
+            "type": "Secondary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-367"
+              },
+              {
+                "lang": "en",
+                "value": "CWE-662"
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "https://github.com/php/php-src/security/advisories/GHSA-fm2m-fjf5-v3cp",
+            "source": "security@php.net"
+          },
+          {
+            "url": "https://access.redhat.com/security/cve/cve-2026-126714",
+            "source": "af854a3a-2127-422b-91ae-364da2661108"
+          },
+          {
+            "url": "https://bugzilla.suse.com/show_bug.cgi?id=1290690",
+            "source": "af854a3a-2127-422b-91ae-364da2661108"
+          },
+          {
+            "url": "https://depthfirst.com/phpaftershell",
+            "source": "af854a3a-2127-422b-91ae-364da2661108"
+          },
+          {
+            "url": "https://github.com/semgrep/detection-scripts/pull/14",
+            "source": "af854a3a-2127-422b-91ae-364da2661108"
+          },
+          {
+            "url": "https://ubuntu.com/security/CVE-2026-126714",
+            "source": "af854a3a-2127-422b-91ae-364da2661108"
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-32136",
+        "sourceIdentifier": "security-advisories@github.com",
+        "published": "2026-03-11T22:16:33.423",
+        "lastModified": "2026-06-17T10:35:12.037",
+        "vulnStatus": "Analyzed",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "AdGuard Home is a network-wide software for blocking ads and tracking. Prior to 0.107.73, an unauthenticated remote attacker can bypass all authentication in AdGuardHome by sending an HTTP/1.1 request that requests an upgrade to HTTP/2 cleartext (h2c). Once the upgrade is accepted, the resulting HTTP/2 connection is handled by the inner mux, which has no authentication middleware attached. All subsequent HTTP/2 requests on that connection are processed as fully authenticated, regardless of whether any credentials were provided. This vulnerability is fixed in 0.107.73."
+          },
+          {
+            "lang": "es",
+            "value": "AdGuard Home es un software a nivel de red para bloquear anuncios y rastreo. Antes de la versi\u00f3n 0.107.73, un atacante remoto no autenticado puede eludir toda la autenticaci\u00f3n en AdGuardHome enviando una solicitud HTTP/1.1 que solicita una actualizaci\u00f3n a HTTP/2 en texto claro (h2c). Una vez que se acepta la actualizaci\u00f3n, la conexi\u00f3n HTTP/2 resultante es manejada por el multiplexor interno, que no tiene ning\u00fan middleware de autenticaci\u00f3n adjunto. Todas las solicitudes HTTP/2 posteriores en esa conexi\u00f3n se procesan como completamente autenticadas, independientemente de si se proporcionaron credenciales. Esta vulnerabilidad se corrige en la versi\u00f3n 0.107.73."
+          }
+        ],
+        "affected": [
+          {
+            "source": "security-advisories@github.com",
+            "affectedData": [
+              {
+                "vendor": "AdguardTeam",
+                "product": "AdGuardHome",
+                "versions": [
+                  {
+                    "version": "< 0.107.73",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "security-advisories@github.com",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                "baseScore": 9.8,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "privilegesRequired": "NONE",
+                "userInteraction": "NONE",
+                "scope": "UNCHANGED",
+                "confidentialityImpact": "HIGH",
+                "integrityImpact": "HIGH",
+                "availabilityImpact": "HIGH"
+              },
+              "exploitabilityScore": 3.9,
+              "impactScore": 5.9
+            }
+          ],
+          "ssvcV203": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "ssvcData": {
+                "timestamp": "2026-03-12T15:10:58.901342Z",
+                "id": "CVE-2026-32136",
+                "options": [
+                  {
+                    "exploitation": "poc"
+                  },
+                  {
+                    "automatable": "yes"
+                  },
+                  {
+                    "technicalImpact": "total"
+                  }
+                ],
+                "role": "CISA Coordinator",
+                "version": "2.0.3"
+              }
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "security-advisories@github.com",
+            "type": "Secondary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-287"
+              }
+            ]
+          },
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "NVD-CWE-noinfo"
+              }
+            ]
+          }
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:adguard:adguardhome:*:*:*:*:*:*:*:*",
+                    "versionEndExcluding": "0.107.73",
+                    "matchCriteriaId": "045CAB9C-0942-408F-BEE0-0600E5922070"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "https://github.com/AdguardTeam/AdGuardHome/security/advisories/GHSA-5fg6-wrq4-w5gh",
+            "source": "security-advisories@github.com",
+            "tags": [
+              "Exploit",
+              "Mitigation",
+              "Vendor Advisory"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-44789",
+        "sourceIdentifier": "security-advisories@github.com",
+        "published": "2026-06-23T17:16:59.290",
+        "lastModified": "2026-10-26T11:10:00.157",
+        "vulnStatus": "Analyzed",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "n8n is an open source workflow automation platform. Prior to 1.123.43, 2.22.1, and 2.20.7, an authenticated user with permission to create or modify workflows could achieve global prototype pollution via an unvalidated pagination parameter in the HTTP Request node. Combined with other techniques this could lead to RCE on the instance. This vulnerability is fixed in 1.123.43, 2.22.1, and 2.20.7."
+          },
+          {
+            "lang": "es",
+            "value": "n8n es una plataforma de automatizaci\u00f3n de flujos de trabajo de c\u00f3digo abierto. Antes de 1.123.43, 2.22.1 y 2.20.7, un usuario autenticado con permiso para crear o modificar flujos de trabajo podr\u00eda lograr la contaminaci\u00f3n global de prototipos a trav\u00e9s de un par\u00e1metro de paginaci\u00f3n no validado en el nodo HTTP Request. Combinado con otras t\u00e9cnicas, esto podr\u00eda llevar a RCE en la instancia. Esta vulnerabilidad est\u00e1 corregida en 1.123.43, 2.22.1 y 2.20.7."
+          }
+        ],
+        "affected": [
+          {
+            "source": "security-advisories@github.com",
+            "affectedData": [
+              {
+                "vendor": "n8n-io",
+                "product": "n8n",
+                "versions": [
+                  {
+                    "version": "< 1.123.43",
+                    "status": "affected"
+                  },
+                  {
+                    "version": ">= 2.0.0-rc.0, < 2.20.7",
+                    "status": "affected"
+                  },
+                  {
+                    "version": ">= 2.21.0, < 2.21.1",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV40": [
+            {
+              "source": "security-advisories@github.com",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "4.0",
+                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+                "baseScore": 9.4,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "attackRequirements": "NONE",
+                "privilegesRequired": "LOW",
+                "userInteraction": "NONE",
+                "vulnConfidentialityImpact": "HIGH",
+                "vulnIntegrityImpact": "HIGH",
+                "vulnAvailabilityImpact": "HIGH",
+                "subConfidentialityImpact": "HIGH",
+                "subIntegrityImpact": "HIGH",
+                "subAvailabilityImpact": "HIGH",
+                "exploitMaturity": "NOT_DEFINED",
+                "confidentialityRequirement": "NOT_DEFINED",
+                "integrityRequirement": "NOT_DEFINED",
+                "availabilityRequirement": "NOT_DEFINED",
+                "modifiedAttackVector": "NOT_DEFINED",
+                "modifiedAttackComplexity": "NOT_DEFINED",
+                "modifiedAttackRequirements": "NOT_DEFINED",
+                "modifiedPrivilegesRequired": "NOT_DEFINED",
+                "modifiedUserInteraction": "NOT_DEFINED",
+                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
+                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
+                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
+                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
+                "modifiedSubIntegrityImpact": "NOT_DEFINED",
+                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
+                "Safety": "NOT_DEFINED",
+                "Automatable": "NOT_DEFINED",
+                "Recovery": "NOT_DEFINED",
+                "valueDensity": "NOT_DEFINED",
+                "vulnerabilityResponseEffort": "NOT_DEFINED",
+                "providerUrgency": "NOT_DEFINED"
+              }
+            }
+          ],
+          "cvssMetricV31": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+                "baseScore": 9.9,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "privilegesRequired": "LOW",
+                "userInteraction": "NONE",
+                "scope": "CHANGED",
+                "confidentialityImpact": "HIGH",
+                "integrityImpact": "HIGH",
+                "availabilityImpact": "HIGH"
+              },
+              "exploitabilityScore": 3.1,
+              "impactScore": 6.0
+            }
+          ],
+          "ssvcV203": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "ssvcData": {
+                "timestamp": "2026-06-24T14:01:28.205914Z",
+                "id": "CVE-2026-44789",
+                "options": [
+                  {
+                    "exploitation": "none"
+                  },
+                  {
+                    "automatable": "yes"
+                  },
+                  {
+                    "technicalImpact": "total"
+                  }
+                ],
+                "role": "CISA Coordinator",
+                "version": "2.0.3"
+              }
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "security-advisories@github.com",
+            "type": "Secondary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-1321"
+              }
+            ]
+          }
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:n8n:n8n:*:*:*:*:*:node.js:*:*",
+                    "versionEndExcluding": "1.123.43",
+                    "matchCriteriaId": "9BE8A466-5048-4E10-AD9C-0C71EDF89B26"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:n8n:n8n:*:*:*:*:*:node.js:*:*",
+                    "versionStartIncluding": "2.0.0",
+                    "versionEndExcluding": "2.20.7",
+                    "matchCriteriaId": "D93F4962-6B89-45B6-9697-DC611A6ABA5D"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:n8n:n8n:*:*:*:*:*:node.js:*:*",
+                    "versionStartIncluding": "2.21.0",
+                    "versionEndExcluding": "2.22.1",
+                    "matchCriteriaId": "080C6B5D-94B3-466D-9B60-D8B862E32A54"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "https://github.com/n8n-io/n8n/security/advisories/GHSA-c8xv-5998-g76h",
+            "source": "security-advisories@github.com",
+            "tags": [
+              "Mitigation",
+              "Vendor Advisory"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-45140",
+        "sourceIdentifier": "security-advisories@github.com",
+        "published": "2026-09-17T21:17:12.440",
+        "lastModified": "2026-09-24T21:25:27.050",
+        "vulnStatus": "Deferred",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "Chamilo LMS is an open-source learning management system. Prior to 2.0.1, Chamilo LMS allows an unauthenticated remote attacker to execute arbitrary code on the server. The authoritative advisory does not identify the affected endpoint, component, input, or exploitation mechanism. This issue is fixed in version 2.0.1."
+          }
+        ],
+        "affected": [
+          {
+            "source": "security-advisories@github.com",
+            "affectedData": [
+              {
+                "vendor": "chamilo",
+                "product": "chamilo-lms",
+                "versions": [
+                  {
+                    "version": "< 2.0.1",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "security-advisories@github.com",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                "baseScore": 9.8,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "privilegesRequired": "NONE",
+                "userInteraction": "NONE",
+                "scope": "UNCHANGED",
+                "confidentialityImpact": "HIGH",
+                "integrityImpact": "HIGH",
+                "availabilityImpact": "HIGH"
+              },
+              "exploitabilityScore": 3.9,
+              "impactScore": 5.9
+            }
+          ],
+          "ssvcV203": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "ssvcData": {
+                "timestamp": "2026-09-18T17:32:38.016494Z",
+                "id": "CVE-2026-45140",
+                "options": [
+                  {
+                    "exploitation": "none"
+                  },
+                  {
+                    "automatable": "yes"
+                  },
+                  {
+                    "technicalImpact": "total"
+                  }
+                ],
+                "role": "CISA Coordinator",
+                "version": "2.0.3"
+              }
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "security-advisories@github.com",
+            "type": "Secondary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-22"
+              },
+              {
+                "lang": "en",
+                "value": "CWE-94"
+              },
+              {
+                "lang": "en",
+                "value": "CWE-219"
+              },
+              {
+                "lang": "en",
+                "value": "CWE-434"
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "https://github.com/chamilo/chamilo-lms/commit/4bdba1b9a8820bd70c0809317775d7f6eaa79844",
+            "source": "security-advisories@github.com"
+          },
+          {
+            "url": "https://github.com/chamilo/chamilo-lms/releases/tag/v2.0.1",
+            "source": "security-advisories@github.com"
+          },
+          {
+            "url": "https://github.com/chamilo/chamilo-lms/security/advisories/GHSA-g4c3-4g96-6g4m",
+            "source": "security-advisories@github.com"
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-46670",
+        "sourceIdentifier": "security-advisories@github.com",
+        "published": "2026-08-11T14:17:13.863",
+        "lastModified": "2026-09-09T20:46:02.457",
+        "vulnStatus": "Deferred",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "YesWiki is a wiki system written in PHP. Prior to version 4.6.4,  an unauthenticated SQL injection in the Bazar form-import path (`FormManager::create()`) allows any unauthenticated visitor of a default YesWiki install to inject arbitrary SQL into an `INSERT` statement and read the full database, including `yeswiki_users.password` hashes. Version 4.6.4 fixes the issue."
+          }
+        ],
+        "affected": [
+          {
+            "source": "security-advisories@github.com",
+            "affectedData": [
+              {
+                "vendor": "YesWiki",
+                "product": "yeswiki",
+                "versions": [
+                  {
+                    "version": "< 4.6.4",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "security-advisories@github.com",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                "baseScore": 9.8,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "privilegesRequired": "NONE",
+                "userInteraction": "NONE",
+                "scope": "UNCHANGED",
+                "confidentialityImpact": "HIGH",
+                "integrityImpact": "HIGH",
+                "availabilityImpact": "HIGH"
+              },
+              "exploitabilityScore": 3.9,
+              "impactScore": 5.9
+            }
+          ],
+          "ssvcV203": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "ssvcData": {
+                "timestamp": "2026-08-13T12:47:35.790769Z",
+                "id": "CVE-2026-46670",
+                "options": [
+                  {
+                    "exploitation": "poc"
+                  },
+                  {
+                    "automatable": "yes"
+                  },
+                  {
+                    "technicalImpact": "total"
+                  }
+                ],
+                "role": "CISA Coordinator",
+                "version": "2.0.3"
+              }
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "security-advisories@github.com",
+            "type": "Secondary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-89"
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "https://github.com/YesWiki/yeswiki/security/advisories/GHSA-jwvv-qr7q-cv8j",
+            "source": "security-advisories@github.com"
+          },
+          {
+            "url": "https://github.com/YesWiki/yeswiki/security/advisories/GHSA-jwvv-qr7q-cv8j",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-61559",
+        "sourceIdentifier": "security-advisories@github.com",
+        "published": "2026-09-15T21:16:41.390",
+        "lastModified": "2026-09-30T17:51:56.193",
+        "vulnStatus": "Deferred",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "`@zereight/mcp-gitlab` is a Model Context Protocol server for GitLab. Starting in version 0.0.1 and prior to version 2.1.27, when the environment variable `ENABLE_DYNAMIC_API_URL=true` is set, the server reads the `X-GitLab-API-URL` HTTP request header and uses it as the base URL for all outbound GitLab API calls made within that request. The server validates that the value is a well-formed URL (`new URL(dynamicApiUrl)`) but applies no allowlist or hostname restriction. The server then attaches the victim's `Private-Token` to every outbound fetch that uses the redirected URL. Any caller who can reach the HTTP transport can set `X-GitLab-API-URL` to an attacker-controlled host. The next GitLab API call the server makes delivers the victim's token to that host. Version 2.1.27 contains a patch."
+          }
+        ],
+        "affected": [
+          {
+            "source": "security-advisories@github.com",
+            "affectedData": [
+              {
+                "vendor": "zereight",
+                "product": "gitlab-mcp",
+                "versions": [
+                  {
+                    "version": ">= 0.0.1, < 2.1.27",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "security-advisories@github.com",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+                "baseScore": 9.6,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "privilegesRequired": "LOW",
+                "userInteraction": "NONE",
+                "scope": "CHANGED",
+                "confidentialityImpact": "HIGH",
+                "integrityImpact": "HIGH",
+                "availabilityImpact": "NONE"
+              },
+              "exploitabilityScore": 3.1,
+              "impactScore": 5.8
+            }
+          ],
+          "ssvcV203": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "ssvcData": {
+                "timestamp": "2026-09-17T16:49:44.156114Z",
+                "id": "CVE-2026-61559",
+                "options": [
+                  {
+                    "exploitation": "poc"
+                  },
+                  {
+                    "automatable": "no"
+                  },
+                  {
+                    "technicalImpact": "total"
+                  }
+                ],
+                "role": "CISA Coordinator",
+                "version": "2.0.3"
+              }
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "security-advisories@github.com",
+            "type": "Secondary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-918"
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "https://github.com/zereight/gitlab-mcp/commit/6ffb4cc70706fd05b1ab80901676bc2998b6db6d",
+            "source": "security-advisories@github.com"
+          },
+          {
+            "url": "https://github.com/zereight/gitlab-mcp/pull/625",
+            "source": "security-advisories@github.com"
+          },
+          {
+            "url": "https://github.com/zereight/gitlab-mcp/releases/tag/v2.1.27",
+            "source": "security-advisories@github.com"
+          },
+          {
+            "url": "https://github.com/zereight/gitlab-mcp/security/advisories/GHSA-2h44-8472-frjj",
+            "source": "security-advisories@github.com"
+          },
+          {
+            "url": "https://github.com/zereight/gitlab-mcp/security/advisories/GHSA-2h44-8472-frjj",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-62263",
+        "sourceIdentifier": "security-advisories@github.com",
+        "published": "2026-09-15T10:17:05.810",
+        "lastModified": "2026-09-23T18:21:42.327",
+        "vulnStatus": "Awaiting Analysis",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "Open Access Management (OpenAM) is an access management solution. Prior to 16.1.2, WebAuthnAuthentication.deserialize applies an ObjectInputFilter that allows every serialized object at depth greater than 1 and therefore constrains only an AuthenticatorImpl root object. A pre-authentication attacker can supply a userHandle whose serialized graph has a valid AuthenticatorImpl root and a nested gadget class, causing readObject or readResolve execution before the cast and assertion verification when a usable gadget is on the classpath. This bypasses the incomplete remediation for the earlier WebAuthn deserialization vulnerability. This issue is fixed in version 16.1.2."
+          }
+        ],
+        "affected": [
+          {
+            "source": "security-advisories@github.com",
+            "affectedData": [
+              {
+                "vendor": "OpenIdentityPlatform",
+                "product": "OpenAM",
+                "versions": [
+                  {
+                    "version": "< 16.1.2",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV40": [
+            {
+              "source": "security-advisories@github.com",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "4.0",
+                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+                "baseScore": 9.2,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "attackRequirements": "PRESENT",
+                "privilegesRequired": "NONE",
+                "userInteraction": "NONE",
+                "vulnConfidentialityImpact": "HIGH",
+                "vulnIntegrityImpact": "HIGH",
+                "vulnAvailabilityImpact": "HIGH",
+                "subConfidentialityImpact": "NONE",
+                "subIntegrityImpact": "NONE",
+                "subAvailabilityImpact": "NONE",
+                "exploitMaturity": "NOT_DEFINED",
+                "confidentialityRequirement": "NOT_DEFINED",
+                "integrityRequirement": "NOT_DEFINED",
+                "availabilityRequirement": "NOT_DEFINED",
+                "modifiedAttackVector": "NOT_DEFINED",
+                "modifiedAttackComplexity": "NOT_DEFINED",
+                "modifiedAttackRequirements": "NOT_DEFINED",
+                "modifiedPrivilegesRequired": "NOT_DEFINED",
+                "modifiedUserInteraction": "NOT_DEFINED",
+                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
+                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
+                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
+                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
+                "modifiedSubIntegrityImpact": "NOT_DEFINED",
+                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
+                "Safety": "NOT_DEFINED",
+                "Automatable": "NOT_DEFINED",
+                "Recovery": "NOT_DEFINED",
+                "valueDensity": "NOT_DEFINED",
+                "vulnerabilityResponseEffort": "NOT_DEFINED",
+                "providerUrgency": "NOT_DEFINED"
+              }
+            }
+          ],
+          "ssvcV203": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "ssvcData": {
+                "timestamp": "2026-09-15T13:26:16.953354Z",
+                "id": "CVE-2026-62263",
+                "options": [
+                  {
+                    "exploitation": "none"
+                  },
+                  {
+                    "automatable": "no"
+                  },
+                  {
+                    "technicalImpact": "total"
+                  }
+                ],
+                "role": "CISA Coordinator",
+                "version": "2.0.3"
+              }
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "security-advisories@github.com",
+            "type": "Secondary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-502"
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "https://github.com/OpenIdentityPlatform/OpenAM/commit/9dd0fbe07f70f118cf45042d3a9ffb32f3c21e08",
+            "source": "security-advisories@github.com"
+          },
+          {
+            "url": "https://github.com/OpenIdentityPlatform/OpenAM/releases/tag/16.1.2",
+            "source": "security-advisories@github.com"
+          },
+          {
+            "url": "https://github.com/OpenIdentityPlatform/OpenAM/security/advisories/GHSA-gf8h-gq53-288j",
+            "source": "security-advisories@github.com"
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-68536",
+        "sourceIdentifier": "security@apache.org",
+        "published": "2026-09-16T19:17:25.143",
+        "lastModified": "2026-09-17T21:17:19.290",
+        "vulnStatus": "Awaiting Analysis",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "Server-Side Request Forgery / Local File Inclusion in Apache MyFace Core.\n\nOlder unsupported versions may also be affected.\u00a0\n\nUsers are recommended to upgrade to versions 2.3.12, 2.3-next-M9, 3.0.4, 4.0.4, or 4.1.4, which fix this issue."
+          }
+        ],
+        "affected": [
+          {
+            "source": "security@apache.org",
+            "affectedData": [
+              {
+                "vendor": "Apache Software Foundation",
+                "product": "Apache MyFaces",
+                "defaultStatus": "unaffected",
+                "collectionURL": "https://repo.maven.apache.org/maven2",
+                "packageName": "org.apache.myfaces.core:myfaces-impl",
+                "packageURL": "pkg:maven/org.apache.myfaces.core/myfaces-impl",
+                "versions": [
+                  {
+                    "version": "2.2.0-beta",
+                    "lessThanOrEqual": "2.2.15",
+                    "versionType": "maven",
+                    "status": "affected"
+                  },
+                  {
+                    "version": "2.3.0",
+                    "versionType": "maven",
+                    "status": "affected"
+                  },
+                  {
+                    "version": "2.3-next-M1",
+                    "lessThan": "2.3-next-M9",
+                    "versionType": "maven",
+                    "status": "affected"
+                  },
+                  {
+                    "version": "2.3.1",
+                    "lessThan": "2.3.12",
+                    "versionType": "maven",
+                    "status": "affected"
+                  },
+                  {
+                    "version": "3.0.0",
+                    "lessThan": "3.0.4",
+                    "versionType": "maven",
+                    "status": "affected"
+                  },
+                  {
+                    "version": "4.0.0",
+                    "lessThan": "4.0.4",
+                    "versionType": "maven",
+                    "status": "affected"
+                  },
+                  {
+                    "version": "4.1.0",
+                    "lessThan": "4.1.4",
+                    "versionType": "maven",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                "baseScore": 9.8,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "privilegesRequired": "NONE",
+                "userInteraction": "NONE",
+                "scope": "UNCHANGED",
+                "confidentialityImpact": "HIGH",
+                "integrityImpact": "HIGH",
+                "availabilityImpact": "HIGH"
+              },
+              "exploitabilityScore": 3.9,
+              "impactScore": 5.9
+            }
+          ],
+          "ssvcV203": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "ssvcData": {
+                "timestamp": "2026-09-17T20:07:19.754515Z",
+                "id": "CVE-2026-68536",
+                "options": [
+                  {
+                    "exploitation": "none"
+                  },
+                  {
+                    "automatable": "yes"
+                  },
+                  {
+                    "technicalImpact": "total"
+                  }
+                ],
+                "role": "CISA Coordinator",
+                "version": "2.0.3"
+              }
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "security@apache.org",
+            "type": "Secondary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-918"
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "https://lists.apache.org/thread/4kwh2dys1sdcm3o4pbk41t2lt9or72qq",
+            "source": "security@apache.org"
+          },
+          {
+            "url": "http://www.openwall.com/lists/oss-security/2026/09/16/13",
+            "source": "af854a3a-2127-422b-91ae-364da2661108"
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-39932",
+        "sourceIdentifier": "disclosure@vulncheck.com",
+        "published": "2026-08-03T17:16:36.893",
+        "lastModified": "2026-09-01T15:36:55.703",
+        "vulnStatus": "Analyzed",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "OpenEMR through 8.2.0 contains a remote code execution vulnerability in the document category tree component (library/classes/Tree.class.php) that allows authenticated administrators to execute arbitrary operating system commands by injecting PHP payloads into the categories database table. Attackers can chain arbitrary SQL execution to alter the id column type to VARCHAR and insert a malicious PHP payload, which is then executed via an unsanitized eval() call whenever any page instantiates CategoryTree, including unauthenticated and low-privilege pages, resulting in command execution as the web server user."
+          }
+        ],
+        "affected": [
+          {
+            "source": "disclosure@vulncheck.com",
+            "affectedData": [
+              {
+                "vendor": "openemr",
+                "product": "openemr",
+                "defaultStatus": "affected",
+                "repo": "https://github.com/openemr/openemr",
+                "packageURL": "pkg:github/openemr/openemr",
+                "versions": [
+                  {
+                    "version": "0",
+                    "lessThanOrEqual": "8.2.0",
+                    "versionType": "semver",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV40": [
+            {
+              "source": "disclosure@vulncheck.com",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "4.0",
+                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+                "baseScore": 9.4,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "attackRequirements": "NONE",
+                "privilegesRequired": "HIGH",
+                "userInteraction": "NONE",
+                "vulnConfidentialityImpact": "HIGH",
+                "vulnIntegrityImpact": "HIGH",
+                "vulnAvailabilityImpact": "HIGH",
+                "subConfidentialityImpact": "HIGH",
+                "subIntegrityImpact": "HIGH",
+                "subAvailabilityImpact": "HIGH",
+                "exploitMaturity": "NOT_DEFINED",
+                "confidentialityRequirement": "NOT_DEFINED",
+                "integrityRequirement": "NOT_DEFINED",
+                "availabilityRequirement": "NOT_DEFINED",
+                "modifiedAttackVector": "NOT_DEFINED",
+                "modifiedAttackComplexity": "NOT_DEFINED",
+                "modifiedAttackRequirements": "NOT_DEFINED",
+                "modifiedPrivilegesRequired": "NOT_DEFINED",
+                "modifiedUserInteraction": "NOT_DEFINED",
+                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
+                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
+                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
+                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
+                "modifiedSubIntegrityImpact": "NOT_DEFINED",
+                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
+                "Safety": "NOT_DEFINED",
+                "Automatable": "NOT_DEFINED",
+                "Recovery": "NOT_DEFINED",
+                "valueDensity": "NOT_DEFINED",
+                "vulnerabilityResponseEffort": "NOT_DEFINED",
+                "providerUrgency": "NOT_DEFINED"
+              }
+            }
+          ],
+          "cvssMetricV31": [
+            {
+              "source": "disclosure@vulncheck.com",
+              "type": "Primary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
+                "baseScore": 9.1,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "privilegesRequired": "HIGH",
+                "userInteraction": "NONE",
+                "scope": "CHANGED",
+                "confidentialityImpact": "HIGH",
+                "integrityImpact": "HIGH",
+                "availabilityImpact": "HIGH"
+              },
+              "exploitabilityScore": 2.3,
+              "impactScore": 6.0
+            }
+          ],
+          "ssvcV203": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "ssvcData": {
+                "timestamp": "2026-08-03T16:35:34.914679Z",
+                "id": "CVE-2026-39932",
+                "options": [
+                  {
+                    "exploitation": "poc"
+                  },
+                  {
+                    "automatable": "no"
+                  },
+                  {
+                    "technicalImpact": "total"
+                  }
+                ],
+                "role": "CISA Coordinator",
+                "version": "2.0.3"
+              }
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "disclosure@vulncheck.com",
+            "type": "Primary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-95"
+              }
+            ]
+          }
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:open-emr:openemr:*:*:*:*:*:*:*:*",
+                    "versionEndExcluding": "8.2.0",
+                    "matchCriteriaId": "884A0F9C-CB45-4ABB-8793-29CDBE569232"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "https://jivasecurity.com/writeups/openemr-eval-rce-category-tree-cve-2026-39932",
+            "source": "disclosure@vulncheck.com",
+            "tags": [
+              "Exploit",
+              "Third Party Advisory"
+            ]
+          },
+          {
+            "url": "https://www.vulncheck.com/advisories/openemr-remote-code-execution-via-categorytree-eval-injection",
+            "source": "disclosure@vulncheck.com",
+            "tags": [
+              "Exploit",
+              "Third Party Advisory"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-53435",
+        "sourceIdentifier": "jenkinsci-cert@googlegroups.com",
+        "published": "2026-06-10T14:16:36.440",
+        "lastModified": "2026-10-26T11:10:00.157",
+        "vulnStatus": "Modified",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "In Jenkins 2.567 and earlier, LTS 2.555.2 and earlier, it is possible for attackers to have Jenkins deserialize arbitrary types defined in Jenkins core or plugins from an attacker-controlled `config.xml` submission in a way that allows them to handle HTTP requests afterwards.\nThis can be used to impersonate any user and send HTTP requests on their behalf, up to and including use of the Script Console to run arbitrary code, or to read arbitrary files from the Jenkins controller."
+          },
+          {
+            "lang": "es",
+            "value": "En Jenkins 2.567 y anteriores, LTS 2.555.2 y anteriores, es posible para los atacantes hacer que Jenkins deserialice tipos arbitrarios definidos en el n\u00facleo o en los plugins de Jenkins a partir de un env\u00edo de \u2019config.xml\u2019 controlado por el atacante de una manera que les permite manejar solicitudes HTTP posteriormente.\nEsto puede usarse para suplantar a cualquier usuario y enviar solicitudes HTTP en su nombre, hasta e incluyendo el uso de la Consola de Scripts para ejecutar c\u00f3digo arbitrario, o para leer archivos arbitrarios del controlador de Jenkins."
+          }
+        ],
+        "affected": [
+          {
+            "source": "jenkinsci-cert@googlegroups.com",
+            "affectedData": [
+              {
+                "vendor": "Jenkins Project",
+                "product": "Jenkins",
+                "defaultStatus": "affected",
+                "versions": [
+                  {
+                    "version": "2.568",
+                    "lessThan": "*",
+                    "versionType": "maven",
+                    "status": "unaffected"
+                  },
+                  {
+                    "version": "2.555.3",
+                    "lessThan": "2.555.*",
+                    "versionType": "maven",
+                    "status": "unaffected"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c",
+            "affectedData": [
+              {
+                "vendor": "Red Hat",
+                "product": "OpenShift Developer Tools and Services 4.12",
+                "defaultStatus": "affected",
+                "collectionURL": "https://catalog.redhat.com/software/containers/",
+                "packageName": "ocp-tools-4/jenkins-rhel8",
+                "cpes": [
+                  "cpe:/a:redhat:ocp_tools:4.12::el8"
+                ],
+                "versions": [
+                  {
+                    "version": "1786628667",
+                    "lessThan": "*",
+                    "versionType": "rpm",
+                    "status": "unaffected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Red Hat",
+                "product": "OpenShift Developer Tools and Services 4.13",
+                "defaultStatus": "affected",
+                "collectionURL": "https://catalog.redhat.com/software/containers/",
+                "packageName": "ocp-tools-4/jenkins-rhel8",
+                "cpes": [
+                  "cpe:/a:redhat:ocp_tools:4.13::el8"
+                ],
+                "versions": [
+                  {
+                    "version": "1786628681",
+                    "lessThan": "*",
+                    "versionType": "rpm",
+                    "status": "unaffected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Red Hat",
+                "product": "OpenShift Developer Tools and Services 4.14",
+                "defaultStatus": "affected",
+                "collectionURL": "https://catalog.redhat.com/software/containers/",
+                "packageName": "ocp-tools-4/jenkins-rhel8",
+                "cpes": [
+                  "cpe:/a:redhat:ocp_tools:4.14::el8"
+                ],
+                "versions": [
+                  {
+                    "version": "1786533561",
+                    "lessThan": "*",
+                    "versionType": "rpm",
+                    "status": "unaffected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Red Hat",
+                "product": "OpenShift Developer Tools and Services 4.15",
+                "defaultStatus": "affected",
+                "collectionURL": "https://catalog.redhat.com/software/containers/",
+                "packageName": "ocp-tools-4/jenkins-rhel8",
+                "cpes": [
+                  "cpe:/a:redhat:ocp_tools:4.15::el8"
+                ],
+                "versions": [
+                  {
+                    "version": "1786533565",
+                    "lessThan": "*",
+                    "versionType": "rpm",
+                    "status": "unaffected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Red Hat",
+                "product": "OpenShift Developer Tools and Services 4.16",
+                "defaultStatus": "affected",
+                "collectionURL": "https://catalog.redhat.com/software/containers/",
+                "packageName": "ocp-tools-4/jenkins-rhel9",
+                "cpes": [
+                  "cpe:/a:redhat:ocp_tools:4.16::el9"
+                ],
+                "versions": [
+                  {
+                    "version": "1787125166",
+                    "lessThan": "*",
+                    "versionType": "rpm",
+                    "status": "unaffected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Red Hat",
+                "product": "OpenShift Developer Tools and Services 4.17",
+                "defaultStatus": "affected",
+                "collectionURL": "https://catalog.redhat.com/software/containers/",
+                "packageName": "ocp-tools-4/jenkins-rhel9",
+                "cpes": [
+                  "cpe:/a:redhat:ocp_tools:4.17::el9"
+                ],
+                "versions": [
+                  {
+                    "version": "1787124635",
+                    "lessThan": "*",
+                    "versionType": "rpm",
+                    "status": "unaffected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Red Hat",
+                "product": "OpenShift Developer Tools and Services 4.18",
+                "defaultStatus": "affected",
+                "collectionURL": "https://catalog.redhat.com/software/containers/",
+                "packageName": "ocp-tools-4/jenkins-rhel9",
+                "cpes": [
+                  "cpe:/a:redhat:ocp_tools:4.18::el9"
+                ],
+                "versions": [
+                  {
+                    "version": "1787125069",
+                    "lessThan": "*",
+                    "versionType": "rpm",
+                    "status": "unaffected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Red Hat",
+                "product": "OpenShift Developer Tools and Services 4.19",
+                "defaultStatus": "affected",
+                "collectionURL": "https://catalog.redhat.com/software/containers/",
+                "packageName": "ocp-tools-4/jenkins-rhel9",
+                "cpes": [
+                  "cpe:/a:redhat:ocp_tools:4.19::el9"
+                ],
+                "versions": [
+                  {
+                    "version": "1787124632",
+                    "lessThan": "*",
+                    "versionType": "rpm",
+                    "status": "unaffected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Red Hat",
+                "product": "OpenShift Developer Tools and Services 4.20",
+                "defaultStatus": "affected",
+                "collectionURL": "https://catalog.redhat.com/software/containers/",
+                "packageName": "ocp-tools-4/jenkins-rhel9",
+                "cpes": [
+                  "cpe:/a:redhat:ocp_tools:4.20::el9"
+                ],
+                "versions": [
+                  {
+                    "version": "1787124925",
+                    "lessThan": "*",
+                    "versionType": "rpm",
+                    "status": "unaffected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Red Hat",
+                "product": "OpenShift Developer Tools and Services 4.21",
+                "defaultStatus": "affected",
+                "collectionURL": "https://catalog.redhat.com/software/containers/",
+                "packageName": "ocp-tools-4/jenkins-rhel9",
+                "cpes": [
+                  "cpe:/a:redhat:ocp_tools:4.21::el9"
+                ],
+                "versions": [
+                  {
+                    "version": "1787125311",
+                    "lessThan": "*",
+                    "versionType": "rpm",
+                    "status": "unaffected"
+                  }
+                ]
+              },
+              {
+                "vendor": "Red Hat",
+                "product": "OpenShift Developer Tools and Services 4.22",
+                "defaultStatus": "affected",
+                "collectionURL": "https://catalog.redhat.com/software/containers/",
+                "packageName": "ocp-tools-4/jenkins-rhel9",
+                "cpes": [
+                  "cpe:/a:redhat:ocp_tools:4.22::el9"
+                ],
+                "versions": [
+                  {
+                    "version": "1787124779",
+                    "lessThan": "*",
+                    "versionType": "rpm",
+                    "status": "unaffected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+                "baseScore": 8.8,
+                "baseSeverity": "HIGH",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "privilegesRequired": "LOW",
+                "userInteraction": "NONE",
+                "scope": "UNCHANGED",
+                "confidentialityImpact": "HIGH",
+                "integrityImpact": "HIGH",
+                "availabilityImpact": "HIGH"
+              },
+              "exploitabilityScore": 2.8,
+              "impactScore": 5.9
+            },
+            {
+              "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+                "baseScore": 8.8,
+                "baseSeverity": "HIGH",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "privilegesRequired": "LOW",
+                "userInteraction": "NONE",
+                "scope": "UNCHANGED",
+                "confidentialityImpact": "HIGH",
+                "integrityImpact": "HIGH",
+                "availabilityImpact": "HIGH"
+              },
+              "exploitabilityScore": 2.8,
+              "impactScore": 5.9
+            }
+          ],
+          "ssvcV203": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "ssvcData": {
+                "timestamp": "2026-06-10T00:00:00+00:00",
+                "id": "CVE-2026-53435",
+                "options": [
+                  {
+                    "exploitation": "none"
+                  },
+                  {
+                    "automatable": "no"
+                  },
+                  {
+                    "technicalImpact": "total"
+                  }
+                ],
+                "role": "CISA Coordinator",
+                "version": "2.0.3"
+              }
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-502"
+              }
+            ]
+          },
+          {
+            "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c",
+            "type": "Secondary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-502"
+              }
+            ]
+          }
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:jenkins:jenkins:*:*:*:*:lts:*:*:*",
+                    "versionEndExcluding": "2.555.3",
+                    "matchCriteriaId": "648B5148-FE3B-464A-8963-DCF7ACEF84E5"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:jenkins:jenkins:*:*:*:*:-:*:*:*",
+                    "versionEndExcluding": "2.568",
+                    "matchCriteriaId": "356A970F-6576-49B6-8EBA-E9770ED190A7"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "https://www.jenkins.io/security/advisory/2026-06-10/#SECURITY-3707",
+            "source": "jenkinsci-cert@googlegroups.com",
+            "tags": [
+              "Vendor Advisory"
+            ]
+          },
+          {
+            "url": "https://access.redhat.com/errata/RHSA-2026:60239",
+            "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+          },
+          {
+            "url": "https://access.redhat.com/errata/RHSA-2026:60246",
+            "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+          },
+          {
+            "url": "https://access.redhat.com/errata/RHSA-2026:60247",
+            "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+          },
+          {
+            "url": "https://access.redhat.com/errata/RHSA-2026:60248",
+            "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+          },
+          {
+            "url": "https://access.redhat.com/errata/RHSA-2026:60249",
+            "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+          },
+          {
+            "url": "https://access.redhat.com/errata/RHSA-2026:60250",
+            "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+          },
+          {
+            "url": "https://access.redhat.com/errata/RHSA-2026:60251",
+            "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+          },
+          {
+            "url": "https://access.redhat.com/errata/RHSA-2026:60252",
+            "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+          },
+          {
+            "url": "https://access.redhat.com/errata/RHSA-2026:60254",
+            "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+          },
+          {
+            "url": "https://access.redhat.com/errata/RHSA-2026:60256",
+            "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+          },
+          {
+            "url": "https://access.redhat.com/errata/RHSA-2026:60259",
+            "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+          },
+          {
+            "url": "https://access.redhat.com/security/cve/CVE-2026-53435",
+            "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+          },
+          {
+            "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2487539",
+            "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+          },
+          {
+            "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-53435.json",
+            "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-55506",
+        "sourceIdentifier": "security-advisories@github.com",
+        "published": "2026-11-18T21:17:59.833",
+        "lastModified": "2026-11-19T16:21:34.387",
+        "vulnStatus": "Deferred",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "Wavelog is web-based amateur radio logging software. Prior to 2.5, the filename parameter accepted by POST /qsl/addQsoToQsl in application/controllers/Qsl.php addQsoToQsl() is stored without rejecting directory separators or relative path components, and POST /qsl/delete reaches application/models/Qsl_model.php deleteQsl(), which passes the planted qsl_images filename to unlink(). A standard authenticated user can associate the malicious filename with the user's own QSO, satisfy the ownership check, escape the per-user QSL image directory, and delete files writable by the PHP worker. Deleting configuration or operational files can cause denial of service, while deleting installer gate files can reopen the unauthenticated installer and enable application identity takeover through attacker-controlled database configuration. This issue is fixed in version 2.5."
+          }
+        ],
+        "affected": [
+          {
+            "source": "security-advisories@github.com",
+            "affectedData": [
+              {
+                "vendor": "wavelog",
+                "product": "wavelog",
+                "versions": [
+                  {
+                    "version": "< 2.5",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "security-advisories@github.com",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:H/A:H",
+                "baseScore": 9.6,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "privilegesRequired": "LOW",
+                "userInteraction": "NONE",
+                "scope": "CHANGED",
+                "confidentialityImpact": "NONE",
+                "integrityImpact": "HIGH",
+                "availabilityImpact": "HIGH"
+              },
+              "exploitabilityScore": 3.1,
+              "impactScore": 5.8
+            }
+          ],
+          "ssvcV203": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "ssvcData": {
+                "timestamp": "2026-11-19T15:46:08.509674Z",
+                "id": "CVE-2026-55506",
+                "options": [
+                  {
+                    "exploitation": "none"
+                  },
+                  {
+                    "automatable": "no"
+                  },
+                  {
+                    "technicalImpact": "partial"
+                  }
+                ],
+                "role": "CISA Coordinator",
+                "version": "2.0.3"
+              }
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "security-advisories@github.com",
+            "type": "Secondary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-22"
+              },
+              {
+                "lang": "en",
+                "value": "CWE-73"
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "https://github.com/wavelog/wavelog/commit/73023a2cdda5ef9b0c2f1b8a09bbd5a5fc2f1a80",
+            "source": "security-advisories@github.com"
+          },
+          {
+            "url": "https://github.com/wavelog/wavelog/pull/3250",
+            "source": "security-advisories@github.com"
+          },
+          {
+            "url": "https://github.com/wavelog/wavelog/releases/tag/2.5",
+            "source": "security-advisories@github.com"
+          },
+          {
+            "url": "https://github.com/wavelog/wavelog/security/advisories/GHSA-gxjg-q5fc-94q3",
+            "source": "security-advisories@github.com"
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-86426",
+        "sourceIdentifier": "disclosure@vulncheck.com",
+        "published": "2026-09-07T13:20:41.690",
+        "lastModified": "2026-09-18T18:37:30.103",
+        "vulnStatus": "Analyzed",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "LibreNMS before 26.8.0 contains an authentication bypass vulnerability in the REST API that allows unauthenticated attackers to access protected endpoints by sending numeric values instead of string tokens. Attackers can exploit MySQL type coercion by sending small integers like 0 through 9 to match token hashes, gaining access to API functionality including device credentials and administrative features that enable remote code execution through alert templates."
+          }
+        ],
+        "affected": [
+          {
+            "source": "disclosure@vulncheck.com",
+            "affectedData": [
+              {
+                "vendor": "librenms",
+                "product": "librenms",
+                "defaultStatus": "unaffected",
+                "versions": [
+                  {
+                    "version": "0",
+                    "lessThan": "26.8.0",
+                    "versionType": "semver",
+                    "status": "affected"
+                  },
+                  {
+                    "version": "26.8.0",
+                    "versionType": "semver",
+                    "status": "unaffected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV40": [
+            {
+              "source": "disclosure@vulncheck.com",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "4.0",
+                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+                "baseScore": 9.2,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "attackRequirements": "PRESENT",
+                "privilegesRequired": "NONE",
+                "userInteraction": "NONE",
+                "vulnConfidentialityImpact": "HIGH",
+                "vulnIntegrityImpact": "HIGH",
+                "vulnAvailabilityImpact": "HIGH",
+                "subConfidentialityImpact": "NONE",
+                "subIntegrityImpact": "NONE",
+                "subAvailabilityImpact": "NONE",
+                "exploitMaturity": "NOT_DEFINED",
+                "confidentialityRequirement": "NOT_DEFINED",
+                "integrityRequirement": "NOT_DEFINED",
+                "availabilityRequirement": "NOT_DEFINED",
+                "modifiedAttackVector": "NOT_DEFINED",
+                "modifiedAttackComplexity": "NOT_DEFINED",
+                "modifiedAttackRequirements": "NOT_DEFINED",
+                "modifiedPrivilegesRequired": "NOT_DEFINED",
+                "modifiedUserInteraction": "NOT_DEFINED",
+                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
+                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
+                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
+                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
+                "modifiedSubIntegrityImpact": "NOT_DEFINED",
+                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
+                "Safety": "NOT_DEFINED",
+                "Automatable": "NOT_DEFINED",
+                "Recovery": "NOT_DEFINED",
+                "valueDensity": "NOT_DEFINED",
+                "vulnerabilityResponseEffort": "NOT_DEFINED",
+                "providerUrgency": "NOT_DEFINED"
+              }
+            }
+          ],
+          "cvssMetricV31": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                "baseScore": 9.8,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "privilegesRequired": "NONE",
+                "userInteraction": "NONE",
+                "scope": "UNCHANGED",
+                "confidentialityImpact": "HIGH",
+                "integrityImpact": "HIGH",
+                "availabilityImpact": "HIGH"
+              },
+              "exploitabilityScore": 3.9,
+              "impactScore": 5.9
+            }
+          ],
+          "ssvcV203": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "ssvcData": {
+                "timestamp": "2026-09-08T13:38:14.229547Z",
+                "id": "CVE-2026-86426",
+                "options": [
+                  {
+                    "exploitation": "poc"
+                  },
+                  {
+                    "automatable": "no"
+                  },
+                  {
+                    "technicalImpact": "total"
+                  }
+                ],
+                "role": "CISA Coordinator",
+                "version": "2.0.3"
+              }
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "disclosure@vulncheck.com",
+            "type": "Secondary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-287"
+              }
+            ]
+          }
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:librenms:librenms:*:*:*:*:*:*:*:*",
+                    "versionEndExcluding": "26.8.0",
+                    "matchCriteriaId": "3A79F791-2BB5-46D6-80F7-2DE3DFA1BDC5"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "https://github.com/librenms/librenms/security/advisories/GHSA-cvq8-gqfq-3mvg",
+            "source": "disclosure@vulncheck.com",
+            "tags": [
+              "Exploit",
+              "Vendor Advisory"
+            ]
+          },
+          {
+            "url": "https://www.vulncheck.com/advisories/librenms-before-26.8.0-authentication-bypass-via-api-token-type-confusion",
+            "source": "disclosure@vulncheck.com",
+            "tags": [
+              "Third Party Advisory"
+            ]
+          },
+          {
+            "url": "https://github.com/librenms/librenms/security/advisories/GHSA-cvq8-gqfq-3mvg",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "tags": [
+              "Exploit",
+              "Vendor Advisory"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-23500",
+        "sourceIdentifier": "security-advisories@github.com",
+        "published": "2026-04-17T21:16:31.890",
+        "lastModified": "2026-06-17T10:21:42.067",
+        "vulnStatus": "Analyzed",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "Dolibarr is an enterprise resource planning (ERP) and customer relationship management (CRM) software package. In versions prior to 23.0.0 , the ODT to PDF conversion process in odf.php concatenates the MAIN_ODT_AS_PDF configuration constant directly into a shell command passed to exec() without sanitization. An authenticated administrator can inject arbitrary OS commands via this constant using command separators, achieving remote code execution as the web server user when any ODT template is generated. This issue has been fixed in version 23.0.0."
+          }
+        ],
+        "affected": [
+          {
+            "source": "security-advisories@github.com",
+            "affectedData": [
+              {
+                "vendor": "Dolibarr",
+                "product": "dolibarr",
+                "versions": [
+                  {
+                    "version": "< 23.0.0",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV40": [
+            {
+              "source": "security-advisories@github.com",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "4.0",
+                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+                "baseScore": 9.4,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "attackRequirements": "NONE",
+                "privilegesRequired": "HIGH",
+                "userInteraction": "NONE",
+                "vulnConfidentialityImpact": "HIGH",
+                "vulnIntegrityImpact": "HIGH",
+                "vulnAvailabilityImpact": "HIGH",
+                "subConfidentialityImpact": "HIGH",
+                "subIntegrityImpact": "HIGH",
+                "subAvailabilityImpact": "HIGH",
+                "exploitMaturity": "NOT_DEFINED",
+                "confidentialityRequirement": "NOT_DEFINED",
+                "integrityRequirement": "NOT_DEFINED",
+                "availabilityRequirement": "NOT_DEFINED",
+                "modifiedAttackVector": "NOT_DEFINED",
+                "modifiedAttackComplexity": "NOT_DEFINED",
+                "modifiedAttackRequirements": "NOT_DEFINED",
+                "modifiedPrivilegesRequired": "NOT_DEFINED",
+                "modifiedUserInteraction": "NOT_DEFINED",
+                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
+                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
+                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
+                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
+                "modifiedSubIntegrityImpact": "NOT_DEFINED",
+                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
+                "Safety": "NOT_DEFINED",
+                "Automatable": "NOT_DEFINED",
+                "Recovery": "NOT_DEFINED",
+                "valueDensity": "NOT_DEFINED",
+                "vulnerabilityResponseEffort": "NOT_DEFINED",
+                "providerUrgency": "NOT_DEFINED"
+              }
+            }
+          ],
+          "cvssMetricV31": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
+                "baseScore": 9.1,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "privilegesRequired": "HIGH",
+                "userInteraction": "NONE",
+                "scope": "CHANGED",
+                "confidentialityImpact": "HIGH",
+                "integrityImpact": "HIGH",
+                "availabilityImpact": "HIGH"
+              },
+              "exploitabilityScore": 2.3,
+              "impactScore": 6.0
+            }
+          ],
+          "ssvcV203": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "ssvcData": {
+                "timestamp": "2026-04-18T03:06:09.846793Z",
+                "id": "CVE-2026-23500",
+                "options": [
+                  {
+                    "exploitation": "poc"
+                  },
+                  {
+                    "automatable": "no"
+                  },
+                  {
+                    "technicalImpact": "total"
+                  }
+                ],
+                "role": "CISA Coordinator",
+                "version": "2.0.3"
+              }
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "security-advisories@github.com",
+            "type": "Secondary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-78"
+              }
+            ]
+          }
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:dolibarr:dolibarr_erp\\/crm:*:*:*:*:*:*:*:*",
+                    "versionEndExcluding": "23.0.0",
+                    "matchCriteriaId": "4089E263-388B-47B9-A5A3-F2FADDF5245F"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "https://github.com/Dolibarr/dolibarr/releases/tag/23.0.0",
+            "source": "security-advisories@github.com",
+            "tags": [
+              "Product",
+              "Release Notes"
+            ]
+          },
+          {
+            "url": "https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-w5j3-8fcr-h87w",
+            "source": "security-advisories@github.com",
+            "tags": [
+              "Exploit",
+              "Vendor Advisory"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "updated_on": "2026-11-26",
+  "updated_by": "agy"
+}

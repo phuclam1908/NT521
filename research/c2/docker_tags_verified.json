@@ -1,0 +1,1892 @@
+{
+  "checked_on": "2026-11-26",
+  "nvd_php_alternatives": {
+    "CVE-2026-86426": {
+      "id": "CVE-2026-86426",
+      "sourceIdentifier": "disclosure@vulncheck.com",
+      "published": "2026-09-07T13:20:41.690",
+      "lastModified": "2026-09-18T18:37:30.103",
+      "vulnStatus": "Analyzed",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "LibreNMS before 26.8.0 contains an authentication bypass vulnerability in the REST API that allows unauthenticated attackers to access protected endpoints by sending numeric values instead of string tokens. Attackers can exploit MySQL type coercion by sending small integers like 0 through 9 to match token hashes, gaining access to API functionality including device credentials and administrative features that enable remote code execution through alert templates."
+        }
+      ],
+      "affected": [
+        {
+          "source": "disclosure@vulncheck.com",
+          "affectedData": [
+            {
+              "vendor": "librenms",
+              "product": "librenms",
+              "defaultStatus": "unaffected",
+              "versions": [
+                {
+                  "version": "0",
+                  "lessThan": "26.8.0",
+                  "versionType": "semver",
+                  "status": "affected"
+                },
+                {
+                  "version": "26.8.0",
+                  "versionType": "semver",
+                  "status": "unaffected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV40": [
+          {
+            "source": "disclosure@vulncheck.com",
+            "type": "Secondary",
+            "cvssData": {
+              "version": "4.0",
+              "vectorString": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "baseScore": 9.2,
+              "baseSeverity": "CRITICAL",
+              "attackVector": "NETWORK",
+              "attackComplexity": "LOW",
+              "attackRequirements": "PRESENT",
+              "privilegesRequired": "NONE",
+              "userInteraction": "NONE",
+              "vulnConfidentialityImpact": "HIGH",
+              "vulnIntegrityImpact": "HIGH",
+              "vulnAvailabilityImpact": "HIGH",
+              "subConfidentialityImpact": "NONE",
+              "subIntegrityImpact": "NONE",
+              "subAvailabilityImpact": "NONE",
+              "exploitMaturity": "NOT_DEFINED",
+              "confidentialityRequirement": "NOT_DEFINED",
+              "integrityRequirement": "NOT_DEFINED",
+              "availabilityRequirement": "NOT_DEFINED",
+              "modifiedAttackVector": "NOT_DEFINED",
+              "modifiedAttackComplexity": "NOT_DEFINED",
+              "modifiedAttackRequirements": "NOT_DEFINED",
+              "modifiedPrivilegesRequired": "NOT_DEFINED",
+              "modifiedUserInteraction": "NOT_DEFINED",
+              "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
+              "modifiedVulnIntegrityImpact": "NOT_DEFINED",
+              "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
+              "modifiedSubConfidentialityImpact": "NOT_DEFINED",
+              "modifiedSubIntegrityImpact": "NOT_DEFINED",
+              "modifiedSubAvailabilityImpact": "NOT_DEFINED",
+              "Safety": "NOT_DEFINED",
+              "Automatable": "NOT_DEFINED",
+              "Recovery": "NOT_DEFINED",
+              "valueDensity": "NOT_DEFINED",
+              "vulnerabilityResponseEffort": "NOT_DEFINED",
+              "providerUrgency": "NOT_DEFINED"
+            }
+          }
+        ],
+        "cvssMetricV31": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "3.1",
+              "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "baseScore": 9.8,
+              "baseSeverity": "CRITICAL",
+              "attackVector": "NETWORK",
+              "attackComplexity": "LOW",
+              "privilegesRequired": "NONE",
+              "userInteraction": "NONE",
+              "scope": "UNCHANGED",
+              "confidentialityImpact": "HIGH",
+              "integrityImpact": "HIGH",
+              "availabilityImpact": "HIGH"
+            },
+            "exploitabilityScore": 3.9,
+            "impactScore": 5.9
+          }
+        ],
+        "ssvcV203": [
+          {
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "ssvcData": {
+              "timestamp": "2026-09-08T13:38:14.229547Z",
+              "id": "CVE-2026-86426",
+              "options": [
+                {
+                  "exploitation": "poc"
+                },
+                {
+                  "automatable": "no"
+                },
+                {
+                  "technicalImpact": "total"
+                }
+              ],
+              "role": "CISA Coordinator",
+              "version": "2.0.3"
+            }
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "disclosure@vulncheck.com",
+          "type": "Secondary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-287"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:librenms:librenms:*:*:*:*:*:*:*:*",
+                  "versionEndExcluding": "26.8.0",
+                  "matchCriteriaId": "3A79F791-2BB5-46D6-80F7-2DE3DFA1BDC5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "https://github.com/librenms/librenms/security/advisories/GHSA-cvq8-gqfq-3mvg",
+          "source": "disclosure@vulncheck.com",
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/librenms-before-26.8.0-authentication-bypass-via-api-token-type-confusion",
+          "source": "disclosure@vulncheck.com",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "https://github.com/librenms/librenms/security/advisories/GHSA-cvq8-gqfq-3mvg",
+          "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-23500": {
+      "id": "CVE-2026-23500",
+      "sourceIdentifier": "security-advisories@github.com",
+      "published": "2026-04-17T21:16:31.890",
+      "lastModified": "2026-06-17T10:21:42.067",
+      "vulnStatus": "Analyzed",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Dolibarr is an enterprise resource planning (ERP) and customer relationship management (CRM) software package. In versions prior to 23.0.0 , the ODT to PDF conversion process in odf.php concatenates the MAIN_ODT_AS_PDF configuration constant directly into a shell command passed to exec() without sanitization. An authenticated administrator can inject arbitrary OS commands via this constant using command separators, achieving remote code execution as the web server user when any ODT template is generated. This issue has been fixed in version 23.0.0."
+        }
+      ],
+      "affected": [
+        {
+          "source": "security-advisories@github.com",
+          "affectedData": [
+            {
+              "vendor": "Dolibarr",
+              "product": "dolibarr",
+              "versions": [
+                {
+                  "version": "< 23.0.0",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV40": [
+          {
+            "source": "security-advisories@github.com",
+            "type": "Secondary",
+            "cvssData": {
+              "version": "4.0",
+              "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+              "baseScore": 9.4,
+              "baseSeverity": "CRITICAL",
+              "attackVector": "NETWORK",
+              "attackComplexity": "LOW",
+              "attackRequirements": "NONE",
+              "privilegesRequired": "HIGH",
+              "userInteraction": "NONE",
+              "vulnConfidentialityImpact": "HIGH",
+              "vulnIntegrityImpact": "HIGH",
+              "vulnAvailabilityImpact": "HIGH",
+              "subConfidentialityImpact": "HIGH",
+              "subIntegrityImpact": "HIGH",
+              "subAvailabilityImpact": "HIGH",
+              "exploitMaturity": "NOT_DEFINED",
+              "confidentialityRequirement": "NOT_DEFINED",
+              "integrityRequirement": "NOT_DEFINED",
+              "availabilityRequirement": "NOT_DEFINED",
+              "modifiedAttackVector": "NOT_DEFINED",
+              "modifiedAttackComplexity": "NOT_DEFINED",
+              "modifiedAttackRequirements": "NOT_DEFINED",
+              "modifiedPrivilegesRequired": "NOT_DEFINED",
+              "modifiedUserInteraction": "NOT_DEFINED",
+              "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
+              "modifiedVulnIntegrityImpact": "NOT_DEFINED",
+              "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
+              "modifiedSubConfidentialityImpact": "NOT_DEFINED",
+              "modifiedSubIntegrityImpact": "NOT_DEFINED",
+              "modifiedSubAvailabilityImpact": "NOT_DEFINED",
+              "Safety": "NOT_DEFINED",
+              "Automatable": "NOT_DEFINED",
+              "Recovery": "NOT_DEFINED",
+              "valueDensity": "NOT_DEFINED",
+              "vulnerabilityResponseEffort": "NOT_DEFINED",
+              "providerUrgency": "NOT_DEFINED"
+            }
+          }
+        ],
+        "cvssMetricV31": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "3.1",
+              "vectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
+              "baseScore": 9.1,
+              "baseSeverity": "CRITICAL",
+              "attackVector": "NETWORK",
+              "attackComplexity": "LOW",
+              "privilegesRequired": "HIGH",
+              "userInteraction": "NONE",
+              "scope": "CHANGED",
+              "confidentialityImpact": "HIGH",
+              "integrityImpact": "HIGH",
+              "availabilityImpact": "HIGH"
+            },
+            "exploitabilityScore": 2.3,
+            "impactScore": 6.0
+          }
+        ],
+        "ssvcV203": [
+          {
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "ssvcData": {
+              "timestamp": "2026-04-18T03:06:09.846793Z",
+              "id": "CVE-2026-23500",
+              "options": [
+                {
+                  "exploitation": "poc"
+                },
+                {
+                  "automatable": "no"
+                },
+                {
+                  "technicalImpact": "total"
+                }
+              ],
+              "role": "CISA Coordinator",
+              "version": "2.0.3"
+            }
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "security-advisories@github.com",
+          "type": "Secondary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-78"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:dolibarr:dolibarr_erp\\/crm:*:*:*:*:*:*:*:*",
+                  "versionEndExcluding": "23.0.0",
+                  "matchCriteriaId": "4089E263-388B-47B9-A5A3-F2FADDF5245F"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "https://github.com/Dolibarr/dolibarr/releases/tag/23.0.0",
+          "source": "security-advisories@github.com",
+          "tags": [
+            "Product",
+            "Release Notes"
+          ]
+        },
+        {
+          "url": "https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-w5j3-8fcr-h87w",
+          "source": "security-advisories@github.com",
+          "tags": [
+            "Exploit",
+            "Vendor Advisory"
+          ]
+        }
+      ]
+    }
+  },
+  "docker_hub": {
+    "librenms/librenms": {
+      "repo": "librenms/librenms",
+      "queries": {
+        "26.7": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "26.7.0",
+              "last_updated": "2026-07-24T21:07:36.622001Z"
+            }
+          ]
+        },
+        "26.8": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "26.8.2",
+              "last_updated": "2026-08-31T21:38:50.192423Z"
+            },
+            {
+              "name": "26.8.1",
+              "last_updated": "2026-08-19T10:14:49.271652Z"
+            }
+          ]
+        },
+        "26.6": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "26.6.1",
+              "last_updated": "2026-06-18T07:15:51.769992Z"
+            },
+            {
+              "name": "26.6.0",
+              "last_updated": "2026-06-15T13:09:18.691412Z"
+            }
+          ]
+        },
+        "26.": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "26.11.0",
+              "last_updated": "2026-11-17T18:13:54.616295Z"
+            },
+            {
+              "name": "26.10.2",
+              "last_updated": "2026-10-25T14:01:04.115717Z"
+            },
+            {
+              "name": "26.10.1",
+              "last_updated": "2026-10-20T13:09:46.849512Z"
+            },
+            {
+              "name": "26.9.1.1",
+              "last_updated": "2026-09-24T08:51:01.471671Z"
+            },
+            {
+              "name": "26.8.2",
+              "last_updated": "2026-08-31T21:38:50.192423Z"
+            },
+            {
+              "name": "26.8.1",
+              "last_updated": "2026-08-19T10:14:49.271652Z"
+            },
+            {
+              "name": "26.7.0",
+              "last_updated": "2026-07-24T21:07:36.622001Z"
+            },
+            {
+              "name": "26.6.1",
+              "last_updated": "2026-06-18T07:15:51.769992Z"
+            },
+            {
+              "name": "26.6.0",
+              "last_updated": "2026-06-15T13:09:18.691412Z"
+            },
+            {
+              "name": "26.5.1",
+              "last_updated": "2026-05-21T07:16:24.480294Z"
+            },
+            {
+              "name": "26.4.1",
+              "last_updated": "2026-04-22T22:27:27.034472Z"
+            },
+            {
+              "name": "26.4.0",
+              "last_updated": "2026-04-20T08:44:32.250553Z"
+            },
+            {
+              "name": "26.3.1",
+              "last_updated": "2026-03-17T17:12:57.33078Z"
+            },
+            {
+              "name": "26.2.0",
+              "last_updated": "2026-02-16T13:23:25.8962Z"
+            },
+            {
+              "name": "26.1.1",
+              "last_updated": "2026-01-23T18:01:11.76284Z"
+            }
+          ]
+        }
+      },
+      "recent_tags": [
+        "latest",
+        "edge",
+        "26.11.0",
+        "26.10.2",
+        "26.10.1",
+        "26.9.1.1",
+        "26.8.2",
+        "26.8.1",
+        "26.7.0",
+        "26.6.1",
+        "26.6.0",
+        "26.5.1",
+        "26.4.1",
+        "26.4.0",
+        "26.3.1",
+        "26.2.0",
+        "26.1.1",
+        "26.1.0",
+        "25.12.0",
+        "25.11.0",
+        "25.9.1",
+        "25.8.0",
+        "25.7.0",
+        "25.6.0",
+        "25.5.0"
+      ]
+    },
+    "dolibarr/dolibarr": {
+      "repo": "dolibarr/dolibarr",
+      "queries": {
+        "20.": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "20.0.4",
+              "last_updated": "2026-11-21T05:03:50.450125Z"
+            },
+            {
+              "name": "20.0.4-php8.2",
+              "last_updated": "2026-11-21T05:03:47.618954Z"
+            },
+            {
+              "name": "20.0.3",
+              "last_updated": "2025-01-23T14:44:37.218248Z"
+            },
+            {
+              "name": "20.0.3-php8.2",
+              "last_updated": "2025-01-23T14:44:32.925849Z"
+            },
+            {
+              "name": "20.0.2",
+              "last_updated": "2024-12-28T04:11:28.699217Z"
+            },
+            {
+              "name": "20.0.2-php8.2",
+              "last_updated": "2024-12-28T04:11:26.922668Z"
+            },
+            {
+              "name": "20.0.1",
+              "last_updated": "2024-11-09T21:05:31.78862Z"
+            },
+            {
+              "name": "20.0.1-php8.2",
+              "last_updated": "2024-11-09T21:05:28.171646Z"
+            },
+            {
+              "name": "20.0.0",
+              "last_updated": "2024-10-12T04:14:48.483958Z"
+            },
+            {
+              "name": "20.0.0-php8.2",
+              "last_updated": "2024-10-12T04:14:46.735957Z"
+            }
+          ]
+        },
+        "21.": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "21.0.4",
+              "last_updated": "2026-11-21T05:15:13.679874Z"
+            },
+            {
+              "name": "21.0.4-php8.3",
+              "last_updated": "2026-11-21T05:15:10.901535Z"
+            },
+            {
+              "name": "21.0.4-php8.2",
+              "last_updated": "2026-10-21T17:47:32.299105Z"
+            },
+            {
+              "name": "21.0.2",
+              "last_updated": "2025-09-13T01:14:45.197069Z"
+            },
+            {
+              "name": "21.0.2-php8.2",
+              "last_updated": "2025-09-13T01:14:42.190739Z"
+            },
+            {
+              "name": "21.0.1",
+              "last_updated": "2025-08-02T01:24:40.64098Z"
+            },
+            {
+              "name": "21.0.1-php8.2",
+              "last_updated": "2025-08-02T01:24:35.829738Z"
+            },
+            {
+              "name": "21.0.0",
+              "last_updated": "2025-04-08T21:05:24.366699Z"
+            },
+            {
+              "name": "21.0.0-php8.2",
+              "last_updated": "2025-04-08T21:05:22.678024Z"
+            }
+          ]
+        },
+        "22.": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "22.0.5",
+              "last_updated": "2026-11-21T05:03:22.874293Z"
+            },
+            {
+              "name": "22.0.5-php8.4",
+              "last_updated": "2026-11-21T05:03:20.03301Z"
+            },
+            {
+              "name": "22.0.5-php8.2",
+              "last_updated": "2026-10-21T17:43:05.1961Z"
+            },
+            {
+              "name": "22.0.4",
+              "last_updated": "2026-05-16T02:29:46.882933Z"
+            },
+            {
+              "name": "22.0.4-php8.2",
+              "last_updated": "2026-05-16T02:29:44.012412Z"
+            },
+            {
+              "name": "22.0.3",
+              "last_updated": "2025-12-27T01:27:59.493737Z"
+            },
+            {
+              "name": "22.0.3-php8.2",
+              "last_updated": "2025-12-27T01:27:56.696928Z"
+            },
+            {
+              "name": "22.0.2",
+              "last_updated": "2025-11-15T01:24:27.099761Z"
+            },
+            {
+              "name": "22.0.2-php8.2",
+              "last_updated": "2025-11-15T01:24:24.634532Z"
+            },
+            {
+              "name": "22.0.1",
+              "last_updated": "2025-10-04T01:17:42.797281Z"
+            },
+            {
+              "name": "22.0.1-php8.2",
+              "last_updated": "2025-10-04T01:17:37.113199Z"
+            },
+            {
+              "name": "22.0.0",
+              "last_updated": "2025-09-13T01:13:42.413636Z"
+            },
+            {
+              "name": "22.0.0-php8.2",
+              "last_updated": "2025-09-13T01:13:39.285858Z"
+            }
+          ]
+        },
+        "23.": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "23.0.4",
+              "last_updated": "2026-11-21T05:03:21.298817Z"
+            },
+            {
+              "name": "23.0.4-php8.4",
+              "last_updated": "2026-11-21T05:03:18.417802Z"
+            },
+            {
+              "name": "23.0.4-php8.2",
+              "last_updated": "2026-10-21T17:45:48.95045Z"
+            },
+            {
+              "name": "23.0.3",
+              "last_updated": "2026-08-15T01:11:55.13894Z"
+            },
+            {
+              "name": "23.0.3-php8.2",
+              "last_updated": "2026-08-15T01:11:52.18582Z"
+            },
+            {
+              "name": "23.0.2",
+              "last_updated": "2026-05-16T02:27:18.641325Z"
+            },
+            {
+              "name": "23.0.2-php8.2",
+              "last_updated": "2026-05-16T02:27:16.516842Z"
+            },
+            {
+              "name": "23.0.1",
+              "last_updated": "2026-04-04T01:47:25.585128Z"
+            },
+            {
+              "name": "23.0.1-php8.2",
+              "last_updated": "2026-04-04T01:47:22.456529Z"
+            },
+            {
+              "name": "23.0.0",
+              "last_updated": "2026-03-28T01:44:53.012651Z"
+            },
+            {
+              "name": "23.0.0-php8.2",
+              "last_updated": "2026-03-28T01:44:51.025568Z"
+            }
+          ]
+        }
+      },
+      "recent_tags": [
+        "latest",
+        "21",
+        "21.0.4",
+        "21.0.4-php8.3",
+        "develop",
+        "20",
+        "20.0.4",
+        "20.0.4-php8.2",
+        "22",
+        "23",
+        "22.0.5",
+        "23.0.4",
+        "22.0.5-php8.4",
+        "23.0.4-php8.4",
+        "19",
+        "19.0.4",
+        "19.0.4-php8.2",
+        "24",
+        "24.0.3",
+        "24.0.3-php8.5",
+        "24.0.2",
+        "24.0.2-php8.5",
+        "17",
+        "17.0.4",
+        "17.0.4-php8.1"
+      ]
+    },
+    "n8nio/n8n": {
+      "repo": "n8nio/n8n",
+      "queries": {
+        "1.123.42": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "1.123.42",
+              "last_updated": "2026-05-08T09:19:55.974663Z"
+            },
+            {
+              "name": "1.123.42-arm64",
+              "last_updated": "2026-05-08T09:16:26.393969Z"
+            },
+            {
+              "name": "1.123.42-amd64",
+              "last_updated": "2026-05-08T09:08:38.403656Z"
+            }
+          ]
+        },
+        "1.123.43": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "1.123.43",
+              "last_updated": "2026-05-13T06:20:52.438542Z"
+            },
+            {
+              "name": "1.123.43-arm64",
+              "last_updated": "2026-05-13T06:17:11.389514Z"
+            },
+            {
+              "name": "1.123.43-amd64",
+              "last_updated": "2026-05-13T06:08:55.328659Z"
+            }
+          ]
+        }
+      },
+      "recent_tags": [
+        "latest",
+        "nightly-8bef9c8-debian",
+        "nightly-8bef9c8-pc",
+        "nightly-8bef9c8",
+        "nightly-debian",
+        "nightly-pc",
+        "nightly",
+        "nightly-8bef9c8-debian-arm64",
+        "nightly-8bef9c8-pc-arm64",
+        "nightly-8bef9c8-arm64",
+        "nightly-debian-arm64",
+        "nightly-pc-arm64",
+        "nightly-arm64",
+        "nightly-8bef9c8-debian-amd64",
+        "nightly-8bef9c8-amd64",
+        "nightly-8bef9c8-pc-amd64",
+        "nightly-debian-amd64",
+        "nightly-amd64",
+        "nightly-pc-amd64",
+        "next",
+        "beta",
+        "stable",
+        "2.50.1-b0bb4a8",
+        "2.50.1-b0bb4a8-debian",
+        "2.50.1-b0bb4a8-pc"
+      ]
+    },
+    "signalk/signalk-server": {
+      "repo": "signalk/signalk-server",
+      "queries": {
+        "2.33": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "v2.33-core",
+              "last_updated": "2026-09-21T19:09:08.874228Z"
+            },
+            {
+              "name": "v2.33-26.x",
+              "last_updated": "2026-09-21T19:09:06.152927Z"
+            },
+            {
+              "name": "v2.33-26.x-26.04",
+              "last_updated": "2026-09-21T19:09:01.662067Z"
+            },
+            {
+              "name": "v2.33-26.x-26.04-core",
+              "last_updated": "2026-09-21T19:09:01.446817Z"
+            },
+            {
+              "name": "v2.33-26.04-core",
+              "last_updated": "2026-09-21T19:08:58.719837Z"
+            },
+            {
+              "name": "v2.33.0-core",
+              "last_updated": "2026-09-21T19:08:56.529684Z"
+            },
+            {
+              "name": "v2.33.0-26.x",
+              "last_updated": "2026-09-21T19:08:55.406417Z"
+            },
+            {
+              "name": "v2.33-26.04",
+              "last_updated": "2026-09-21T19:08:54.640102Z"
+            },
+            {
+              "name": "v2.33.0-26.x-26.04",
+              "last_updated": "2026-09-21T19:08:51.317067Z"
+            },
+            {
+              "name": "v2.33.0-26.x-26.04-core",
+              "last_updated": "2026-09-21T19:08:50.873818Z"
+            },
+            {
+              "name": "v2.33.0-26.04-core",
+              "last_updated": "2026-09-21T19:08:47.807156Z"
+            },
+            {
+              "name": "v2.33.0-26.04",
+              "last_updated": "2026-09-21T19:08:47.360966Z"
+            },
+            {
+              "name": "v2.33",
+              "last_updated": "2026-09-21T19:08:47.096926Z"
+            },
+            {
+              "name": "v2.33-26.x-core",
+              "last_updated": "2026-09-21T19:08:46.631084Z"
+            },
+            {
+              "name": "v2.33.0",
+              "last_updated": "2026-09-21T19:08:40.945193Z"
+            }
+          ]
+        },
+        "2.34": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "v2.34-26.x",
+              "last_updated": "2026-10-18T19:19:04.864464Z"
+            },
+            {
+              "name": "v2.34-26.x-core",
+              "last_updated": "2026-10-18T19:19:02.865858Z"
+            },
+            {
+              "name": "v2.34.0-26.x",
+              "last_updated": "2026-10-18T19:18:54.141666Z"
+            },
+            {
+              "name": "v2.34.0-26.x-core",
+              "last_updated": "2026-10-18T19:18:52.253738Z"
+            },
+            {
+              "name": "v2.34-core",
+              "last_updated": "2026-10-18T19:18:50.909182Z"
+            },
+            {
+              "name": "v2.34",
+              "last_updated": "2026-10-18T19:18:49.369531Z"
+            },
+            {
+              "name": "v2.34-26.x-26.04",
+              "last_updated": "2026-10-18T19:18:49.174393Z"
+            },
+            {
+              "name": "v2.34-26.x-26.04-core",
+              "last_updated": "2026-10-18T19:18:48.779187Z"
+            },
+            {
+              "name": "v2.34-26.04",
+              "last_updated": "2026-10-18T19:18:48.599727Z"
+            },
+            {
+              "name": "v2.34-26.04-core",
+              "last_updated": "2026-10-18T19:18:47.21548Z"
+            },
+            {
+              "name": "v2.34.0-core",
+              "last_updated": "2026-10-18T19:18:44.666411Z"
+            },
+            {
+              "name": "v2.34.0",
+              "last_updated": "2026-10-18T19:18:43.165601Z"
+            },
+            {
+              "name": "v2.34.0-26.x-26.04",
+              "last_updated": "2026-10-18T19:18:43.04182Z"
+            },
+            {
+              "name": "v2.34.0-26.x-26.04-core",
+              "last_updated": "2026-10-18T19:18:42.764214Z"
+            },
+            {
+              "name": "v2.34.0-26.04",
+              "last_updated": "2026-10-18T19:18:42.541469Z"
+            }
+          ]
+        },
+        "v2.33": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "v2.33-core",
+              "last_updated": "2026-09-21T19:09:08.874228Z"
+            },
+            {
+              "name": "v2.33-26.x",
+              "last_updated": "2026-09-21T19:09:06.152927Z"
+            },
+            {
+              "name": "v2.33-26.x-26.04",
+              "last_updated": "2026-09-21T19:09:01.662067Z"
+            },
+            {
+              "name": "v2.33-26.x-26.04-core",
+              "last_updated": "2026-09-21T19:09:01.446817Z"
+            },
+            {
+              "name": "v2.33-26.04-core",
+              "last_updated": "2026-09-21T19:08:58.719837Z"
+            },
+            {
+              "name": "v2.33.0-core",
+              "last_updated": "2026-09-21T19:08:56.529684Z"
+            },
+            {
+              "name": "v2.33.0-26.x",
+              "last_updated": "2026-09-21T19:08:55.406417Z"
+            },
+            {
+              "name": "v2.33-26.04",
+              "last_updated": "2026-09-21T19:08:54.640102Z"
+            },
+            {
+              "name": "v2.33.0-26.x-26.04",
+              "last_updated": "2026-09-21T19:08:51.317067Z"
+            },
+            {
+              "name": "v2.33.0-26.x-26.04-core",
+              "last_updated": "2026-09-21T19:08:50.873818Z"
+            },
+            {
+              "name": "v2.33.0-26.04-core",
+              "last_updated": "2026-09-21T19:08:47.807156Z"
+            },
+            {
+              "name": "v2.33.0-26.04",
+              "last_updated": "2026-09-21T19:08:47.360966Z"
+            },
+            {
+              "name": "v2.33",
+              "last_updated": "2026-09-21T19:08:47.096926Z"
+            },
+            {
+              "name": "v2.33-26.x-core",
+              "last_updated": "2026-09-21T19:08:46.631084Z"
+            },
+            {
+              "name": "v2.33.0",
+              "last_updated": "2026-09-21T19:08:40.945193Z"
+            }
+          ]
+        },
+        "v2.34": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "v2.34-26.x",
+              "last_updated": "2026-10-18T19:19:04.864464Z"
+            },
+            {
+              "name": "v2.34-26.x-core",
+              "last_updated": "2026-10-18T19:19:02.865858Z"
+            },
+            {
+              "name": "v2.34.0-26.x",
+              "last_updated": "2026-10-18T19:18:54.141666Z"
+            },
+            {
+              "name": "v2.34.0-26.x-core",
+              "last_updated": "2026-10-18T19:18:52.253738Z"
+            },
+            {
+              "name": "v2.34-core",
+              "last_updated": "2026-10-18T19:18:50.909182Z"
+            },
+            {
+              "name": "v2.34",
+              "last_updated": "2026-10-18T19:18:49.369531Z"
+            },
+            {
+              "name": "v2.34-26.x-26.04",
+              "last_updated": "2026-10-18T19:18:49.174393Z"
+            },
+            {
+              "name": "v2.34-26.x-26.04-core",
+              "last_updated": "2026-10-18T19:18:48.779187Z"
+            },
+            {
+              "name": "v2.34-26.04",
+              "last_updated": "2026-10-18T19:18:48.599727Z"
+            },
+            {
+              "name": "v2.34-26.04-core",
+              "last_updated": "2026-10-18T19:18:47.21548Z"
+            },
+            {
+              "name": "v2.34.0-core",
+              "last_updated": "2026-10-18T19:18:44.666411Z"
+            },
+            {
+              "name": "v2.34.0",
+              "last_updated": "2026-10-18T19:18:43.165601Z"
+            },
+            {
+              "name": "v2.34.0-26.x-26.04",
+              "last_updated": "2026-10-18T19:18:43.04182Z"
+            },
+            {
+              "name": "v2.34.0-26.x-26.04-core",
+              "last_updated": "2026-10-18T19:18:42.764214Z"
+            },
+            {
+              "name": "v2.34.0-26.04",
+              "last_updated": "2026-10-18T19:18:42.541469Z"
+            }
+          ]
+        }
+      },
+      "recent_tags": [
+        "sha-3fe5919-24.x",
+        "sha-3fe5919-26.x-26.04",
+        "feat-canboat-9-24.x",
+        "sha-3fe5919-26.x",
+        "feat-canboat-9-26.x-26.04",
+        "feat-canboat-9-26.x",
+        "sha-3fe5919-26.x-26.04-core",
+        "sha-3fe5919-24.x-26.04",
+        "sha-3fe5919-24.x-core",
+        "sha-3fe5919-24.x-26.04-core",
+        "feat-canboat-9-26.x-26.04-core",
+        "feat-canboat-9-24.x-core",
+        "sha-3fe5919-26.x-core",
+        "feat-canboat-9-24.x-26.04",
+        "feat-canboat-9-24.x-26.04-core",
+        "feat-canboat-9-26.x-core",
+        "sha-0e2440c-26.x-26.04-core",
+        "master-26.x-26.04-core",
+        "sha-0e2440c-24.x-26.04-core",
+        "sha-0e2440c-24.x-26.04",
+        "sha-0e2440c-26.x",
+        "master-24.x-26.04-core",
+        "master-24.x-26.04",
+        "sha-0e2440c-26.x-26.04",
+        "sha-0e2440c-24.x-core"
+      ]
+    },
+    "zereight050/gitlab-mcp": {
+      "repo": "zereight050/gitlab-mcp",
+      "queries": {
+        "2.1.26": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "2.1.26",
+              "last_updated": "2026-06-21T00:33:28.863339Z"
+            }
+          ]
+        },
+        "2.1.27": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "2.1.27",
+              "last_updated": "2026-06-22T14:23:58.602554Z"
+            }
+          ]
+        }
+      },
+      "recent_tags": [
+        "latest",
+        "3.0.0",
+        "2.3.31",
+        "2.3.30",
+        "2.3.29",
+        "2.3.28",
+        "2.3.27",
+        "2.3.26",
+        "2.3.25",
+        "2.3.24",
+        "2.3.23",
+        "2.3.22",
+        "2.3.21",
+        "2.3.20",
+        "2.3.19",
+        "2.3.18",
+        "2.3.17",
+        "2.3.16",
+        "2.3.15",
+        "2.3.14",
+        "2.3.13",
+        "2.3.12",
+        "2.3.11",
+        "2.3.10",
+        "2.3.9"
+      ]
+    },
+    "openidentityplatform/openam": {
+      "repo": "openidentityplatform/openam",
+      "queries": {
+        "16.1.1": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "16.1.1",
+              "last_updated": "2026-06-17T21:04:27.175922Z"
+            }
+          ]
+        },
+        "16.1.2": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "16.1.2",
+              "last_updated": "2026-07-20T10:59:49.696273Z"
+            }
+          ]
+        }
+      },
+      "recent_tags": [
+        "latest",
+        "16.1.4",
+        "16.1.3",
+        "16.1.2",
+        "16.1.1",
+        "16.0.6",
+        "16.0.5",
+        "16.0.4",
+        "16.0.3",
+        "15.2.2",
+        "15.2.2-alpine",
+        "alpine",
+        "15.2.1",
+        "15.2.1-alpine",
+        "15.2.0",
+        "15.2.0-alpine",
+        "15.1.6",
+        "15.1.6-alpine",
+        "15.1.5",
+        "15.1.5-alpine",
+        "15.1.4",
+        "15.1.4-alpine",
+        "15.1.3",
+        "15.1.3-alpine",
+        "15.1.2"
+      ]
+    },
+    "jenkins/jenkins": {
+      "repo": "jenkins/jenkins",
+      "queries": {
+        "2.555.2": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "2.555.2-lts",
+              "last_updated": "2026-05-13T17:28:05.446845Z"
+            },
+            {
+              "name": "2.555.2",
+              "last_updated": "2026-05-13T17:28:00.304432Z"
+            },
+            {
+              "name": "2.555.2-lts-jdk21",
+              "last_updated": "2026-05-13T17:27:57.65819Z"
+            },
+            {
+              "name": "2.555.2-lts-slim",
+              "last_updated": "2026-05-13T17:27:50.640538Z"
+            },
+            {
+              "name": "2.555.2-jdk21",
+              "last_updated": "2026-05-13T17:27:50.121917Z"
+            },
+            {
+              "name": "2.555.2-lts-jdk25",
+              "last_updated": "2026-05-13T17:27:47.011863Z"
+            },
+            {
+              "name": "2.555.2-slim",
+              "last_updated": "2026-05-13T17:27:46.361786Z"
+            },
+            {
+              "name": "2.555.2-slim-jdk21",
+              "last_updated": "2026-05-13T17:27:36.154255Z"
+            },
+            {
+              "name": "2.555.2-jdk25",
+              "last_updated": "2026-05-13T17:27:32.428573Z"
+            },
+            {
+              "name": "2.555.2-slim-jdk25",
+              "last_updated": "2026-05-13T17:27:01.860523Z"
+            },
+            {
+              "name": "2.555.2-lts-rhel-ubi9-jdk21",
+              "last_updated": "2026-05-13T17:24:35.172955Z"
+            },
+            {
+              "name": "2.555.2-rhel-ubi9-jdk21",
+              "last_updated": "2026-05-13T17:24:31.10231Z"
+            },
+            {
+              "name": "2.555.2-lts-alpine",
+              "last_updated": "2026-05-13T17:23:56.065519Z"
+            },
+            {
+              "name": "2.555.2-alpine",
+              "last_updated": "2026-05-13T17:23:51.925873Z"
+            },
+            {
+              "name": "2.555.2-alpine-jdk21",
+              "last_updated": "2026-05-13T17:23:47.220121Z"
+            }
+          ]
+        },
+        "2.555.3": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "2.555.3-jdk21-hotspot-windowsservercore-ltsc2022",
+              "last_updated": "2026-06-10T12:07:22.339577Z"
+            },
+            {
+              "name": "2.555.3-hotspot-windowsservercore-ltsc2022",
+              "last_updated": "2026-06-10T12:07:22.040349Z"
+            },
+            {
+              "name": "2.555.3-windowsservercore-ltsc2022",
+              "last_updated": "2026-06-10T12:07:21.722617Z"
+            },
+            {
+              "name": "2.555.3-jdk25-hotspot-windowsservercore-ltsc2022",
+              "last_updated": "2026-06-10T12:07:21.61863Z"
+            },
+            {
+              "name": "2.555.3-lts",
+              "last_updated": "2026-06-10T11:52:33.408023Z"
+            },
+            {
+              "name": "2.555.3",
+              "last_updated": "2026-06-10T11:52:27.567182Z"
+            },
+            {
+              "name": "2.555.3-lts-jdk21",
+              "last_updated": "2026-06-10T11:52:24.364911Z"
+            },
+            {
+              "name": "2.555.3-jdk21",
+              "last_updated": "2026-06-10T11:52:18.574185Z"
+            },
+            {
+              "name": "2.555.3-lts-slim",
+              "last_updated": "2026-06-10T11:52:16.223022Z"
+            },
+            {
+              "name": "2.555.3-lts-jdk25",
+              "last_updated": "2026-06-10T11:52:11.250642Z"
+            },
+            {
+              "name": "2.555.3-slim",
+              "last_updated": "2026-06-10T11:52:10.98304Z"
+            },
+            {
+              "name": "2.555.3-slim-jdk21",
+              "last_updated": "2026-06-10T11:52:03.917134Z"
+            },
+            {
+              "name": "2.555.3-jdk25",
+              "last_updated": "2026-06-10T11:52:02.483375Z"
+            },
+            {
+              "name": "2.555.3-slim-jdk25",
+              "last_updated": "2026-06-10T11:51:40.423769Z"
+            },
+            {
+              "name": "2.555.3-jdk21-hotspot-windowsservercore-ltsc2019",
+              "last_updated": "2026-06-10T11:49:06.235163Z"
+            }
+          ]
+        },
+        "2.567": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "2.567",
+              "last_updated": "2026-06-02T06:44:13.117827Z"
+            },
+            {
+              "name": "2.567-jdk21",
+              "last_updated": "2026-06-02T06:44:03.884817Z"
+            },
+            {
+              "name": "2.567-slim",
+              "last_updated": "2026-06-02T06:43:56.058075Z"
+            },
+            {
+              "name": "2.567-slim-jdk21",
+              "last_updated": "2026-06-02T06:43:50.095199Z"
+            },
+            {
+              "name": "2.567-jdk25",
+              "last_updated": "2026-06-02T06:43:47.64575Z"
+            },
+            {
+              "name": "2.567-slim-jdk25",
+              "last_updated": "2026-06-02T06:43:13.714038Z"
+            },
+            {
+              "name": "2.567-alpine",
+              "last_updated": "2026-06-02T06:40:12.661268Z"
+            },
+            {
+              "name": "2.567-alpine-jdk21",
+              "last_updated": "2026-06-02T06:40:05.10076Z"
+            },
+            {
+              "name": "2.567-rhel-ubi9-jdk21",
+              "last_updated": "2026-06-02T06:40:00.30722Z"
+            },
+            {
+              "name": "2.567-jdk25-hotspot-windowsservercore-ltsc2019",
+              "last_updated": "2026-06-02T06:39:51.065165Z"
+            },
+            {
+              "name": "2.567-hotspot-windowsservercore-ltsc2019",
+              "last_updated": "2026-06-02T06:39:50.893552Z"
+            },
+            {
+              "name": "2.567-jdk21-hotspot-windowsservercore-ltsc2019",
+              "last_updated": "2026-06-02T06:39:50.762076Z"
+            },
+            {
+              "name": "2.567-windowsservercore-ltsc2019",
+              "last_updated": "2026-06-02T06:39:50.399029Z"
+            },
+            {
+              "name": "2.567-jdk25-hotspot-windowsservercore-ltsc2022",
+              "last_updated": "2026-06-02T06:39:19.172879Z"
+            },
+            {
+              "name": "2.567-hotspot-windowsservercore-ltsc2022",
+              "last_updated": "2026-06-02T06:39:10.194182Z"
+            }
+          ]
+        },
+        "2.568": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "2.568.3-lts",
+              "last_updated": "2026-09-02T12:51:10.376326Z"
+            },
+            {
+              "name": "2.568.3-lts-slim",
+              "last_updated": "2026-09-02T12:51:10.27698Z"
+            },
+            {
+              "name": "2.568.3-slim",
+              "last_updated": "2026-09-02T12:51:06.343156Z"
+            },
+            {
+              "name": "2.568.3",
+              "last_updated": "2026-09-02T12:51:05.654421Z"
+            },
+            {
+              "name": "2.568.3-lts-jdk21",
+              "last_updated": "2026-09-02T12:51:03.165577Z"
+            },
+            {
+              "name": "2.568.3-slim-jdk21",
+              "last_updated": "2026-09-02T12:51:02.242625Z"
+            },
+            {
+              "name": "2.568.3-lts-jdk25",
+              "last_updated": "2026-09-02T12:51:01.694247Z"
+            },
+            {
+              "name": "2.568.3-jdk21",
+              "last_updated": "2026-09-02T12:50:58.297214Z"
+            },
+            {
+              "name": "2.568.3-jdk25",
+              "last_updated": "2026-09-02T12:50:48.643919Z"
+            },
+            {
+              "name": "2.568.3-slim-jdk25",
+              "last_updated": "2026-09-02T12:50:26.235207Z"
+            },
+            {
+              "name": "2.568.3-jdk25-hotspot-windowsservercore-ltsc2025",
+              "last_updated": "2026-09-02T12:48:21.083671Z"
+            },
+            {
+              "name": "2.568.3-jdk25-hotspot-windowsservercore-ltsc2022",
+              "last_updated": "2026-09-02T12:48:01.222268Z"
+            },
+            {
+              "name": "2.568.3-lts-rhel-ubi9-jdk21",
+              "last_updated": "2026-09-02T12:47:34.287508Z"
+            },
+            {
+              "name": "2.568.3-lts-alpine",
+              "last_updated": "2026-09-02T12:47:32.321033Z"
+            },
+            {
+              "name": "2.568.3-rhel-ubi9-jdk21",
+              "last_updated": "2026-09-02T12:47:30.382249Z"
+            }
+          ]
+        }
+      },
+      "recent_tags": [
+        "2.580.3-lts",
+        "lts",
+        "2.580.3",
+        "2.580.3-lts-jdk21",
+        "lts-jdk21",
+        "2.580.3-lts-slim",
+        "lts-slim",
+        "2.580.3-jdk21",
+        "2.580.3-slim",
+        "lts-slim-jdk21",
+        "2.580.3-slim-jdk21",
+        "2.580.3-lts-jdk25",
+        "lts-jdk25",
+        "2.580.3-jdk25",
+        "lts-slim-jdk25",
+        "2.580.3-slim-jdk25",
+        "2.580.3-jdk25-hotspot-windowsservercore-ltsc2025",
+        "lts-jdk25-hotspot-windowsservercore-ltsc2025",
+        "2.580.3-lts-rhel-ubi9-jdk21",
+        "lts-rhel-ubi9-jdk21",
+        "2.580.3-lts-alpine",
+        "2.580.3-rhel-ubi9-jdk21",
+        "lts-alpine",
+        "2.580.3-alpine",
+        "lts-alpine-jdk21"
+      ]
+    },
+    "library/nginx": {
+      "repo": "library/nginx",
+      "queries": {
+        "1.31.8": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "1.31.8-alpine3.24-perl",
+              "last_updated": "2026-11-18T13:51:36.283353Z"
+            },
+            {
+              "name": "1.31.8-alpine-perl",
+              "last_updated": "2026-11-18T13:51:30.541266Z"
+            },
+            {
+              "name": "1.31.8-alpine3.24",
+              "last_updated": "2026-11-13T13:51:33.676259Z"
+            },
+            {
+              "name": "1.31.8-alpine",
+              "last_updated": "2026-11-13T13:51:27.984823Z"
+            },
+            {
+              "name": "1.31.8-alpine3.24-slim",
+              "last_updated": "2026-11-10T04:51:35.790656Z"
+            },
+            {
+              "name": "1.31.8-alpine-slim",
+              "last_updated": "2026-11-10T04:51:30.111655Z"
+            },
+            {
+              "name": "1.31.8-alpine3.24-otel",
+              "last_updated": "2026-11-05T22:52:37.819874Z"
+            },
+            {
+              "name": "1.31.8-alpine-otel",
+              "last_updated": "2026-11-05T22:52:28.940538Z"
+            },
+            {
+              "name": "1.31.8-trixie-perl",
+              "last_updated": "2026-11-05T19:53:32.999534Z"
+            },
+            {
+              "name": "1.31.8-perl",
+              "last_updated": "2026-11-05T19:53:28.483797Z"
+            },
+            {
+              "name": "1.31.8-trixie-otel",
+              "last_updated": "2026-11-05T10:53:41.545617Z"
+            },
+            {
+              "name": "1.31.8-trixie",
+              "last_updated": "2026-11-05T10:53:39.559175Z"
+            },
+            {
+              "name": "1.31.8-otel",
+              "last_updated": "2026-11-05T10:53:33.791377Z"
+            },
+            {
+              "name": "1.31.8",
+              "last_updated": "2026-11-05T10:53:23.009875Z"
+            }
+          ]
+        },
+        "1.31.9": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "1.31.9-trixie-perl",
+              "last_updated": "2026-11-23T07:51:50.898134Z"
+            },
+            {
+              "name": "1.31.9-perl",
+              "last_updated": "2026-11-23T07:51:46.475501Z"
+            },
+            {
+              "name": "1.31.9-alpine3.24-perl",
+              "last_updated": "2026-11-23T07:51:41.995813Z"
+            },
+            {
+              "name": "1.31.9-alpine-perl",
+              "last_updated": "2026-11-23T07:51:36.300318Z"
+            },
+            {
+              "name": "1.31.9-alpine3.24",
+              "last_updated": "2026-11-19T22:51:22.378604Z"
+            },
+            {
+              "name": "1.31.9-alpine",
+              "last_updated": "2026-11-19T22:51:16.741562Z"
+            },
+            {
+              "name": "1.31.9-trixie",
+              "last_updated": "2026-11-19T19:51:39.211374Z"
+            },
+            {
+              "name": "1.31.9",
+              "last_updated": "2026-11-19T19:51:26.701753Z"
+            },
+            {
+              "name": "1.31.9-alpine3.24-slim",
+              "last_updated": "2026-11-18T22:51:25.906945Z"
+            },
+            {
+              "name": "1.31.9-alpine-slim",
+              "last_updated": "2026-11-18T22:51:20.370189Z"
+            },
+            {
+              "name": "1.31.9-alpine3.24-otel",
+              "last_updated": "2026-11-18T19:53:37.122053Z"
+            },
+            {
+              "name": "1.31.9-alpine-otel",
+              "last_updated": "2026-11-18T19:53:26.414259Z"
+            },
+            {
+              "name": "1.31.9-trixie-otel",
+              "last_updated": "2026-11-18T17:20:15.459864Z"
+            },
+            {
+              "name": "1.31.9-otel",
+              "last_updated": "2026-11-18T17:20:07.323722Z"
+            }
+          ]
+        },
+        "1.30.6": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "1.30.6-alpine3.24-perl",
+              "last_updated": "2026-11-18T13:51:00.9717Z"
+            },
+            {
+              "name": "1.30.6-alpine-perl",
+              "last_updated": "2026-11-18T13:50:55.175526Z"
+            },
+            {
+              "name": "1.30.6-alpine3.24",
+              "last_updated": "2026-11-13T13:50:59.294442Z"
+            },
+            {
+              "name": "1.30.6-alpine",
+              "last_updated": "2026-11-13T13:50:53.599123Z"
+            },
+            {
+              "name": "1.30.6-alpine3.24-slim",
+              "last_updated": "2026-11-10T04:51:01.500903Z"
+            },
+            {
+              "name": "1.30.6-alpine-slim",
+              "last_updated": "2026-11-10T04:50:55.85742Z"
+            },
+            {
+              "name": "1.30.6-trixie-perl",
+              "last_updated": "2026-11-08T16:50:59.377182Z"
+            },
+            {
+              "name": "1.30.6-perl",
+              "last_updated": "2026-11-08T16:50:54.987878Z"
+            },
+            {
+              "name": "1.30.6-alpine3.24-otel",
+              "last_updated": "2026-11-05T22:51:45.403602Z"
+            },
+            {
+              "name": "1.30.6-alpine-otel",
+              "last_updated": "2026-11-05T22:51:36.557697Z"
+            },
+            {
+              "name": "1.30.6-trixie",
+              "last_updated": "2026-11-05T19:52:35.420828Z"
+            },
+            {
+              "name": "1.30.6",
+              "last_updated": "2026-11-05T19:52:11.05193Z"
+            },
+            {
+              "name": "1.30.6-trixie-otel",
+              "last_updated": "2026-11-05T10:52:52.852646Z"
+            },
+            {
+              "name": "1.30.6-otel",
+              "last_updated": "2026-11-05T10:52:45.072596Z"
+            }
+          ]
+        },
+        "1.30.7": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "1.30.7-alpine3.24-perl",
+              "last_updated": "2026-11-23T07:51:04.616035Z"
+            },
+            {
+              "name": "1.30.7-alpine-perl",
+              "last_updated": "2026-11-23T07:50:58.976234Z"
+            },
+            {
+              "name": "1.30.7-alpine3.24",
+              "last_updated": "2026-11-20T01:50:51.63974Z"
+            },
+            {
+              "name": "1.30.7-alpine",
+              "last_updated": "2026-11-20T01:50:45.946525Z"
+            },
+            {
+              "name": "1.30.7-trixie-perl",
+              "last_updated": "2026-11-19T19:51:06.785358Z"
+            },
+            {
+              "name": "1.30.7-perl",
+              "last_updated": "2026-11-19T19:51:02.249859Z"
+            },
+            {
+              "name": "1.30.7-trixie",
+              "last_updated": "2026-11-19T01:51:06.843887Z"
+            },
+            {
+              "name": "1.30.7-alpine3.24-slim",
+              "last_updated": "2026-11-19T01:51:02.521922Z"
+            },
+            {
+              "name": "1.30.7-alpine-slim",
+              "last_updated": "2026-11-19T01:50:57.029627Z"
+            },
+            {
+              "name": "1.30.7",
+              "last_updated": "2026-11-19T01:50:51.350646Z"
+            },
+            {
+              "name": "1.30.7-alpine3.24-otel",
+              "last_updated": "2026-11-18T19:52:39.695922Z"
+            },
+            {
+              "name": "1.30.7-alpine-otel",
+              "last_updated": "2026-11-18T19:52:28.981977Z"
+            },
+            {
+              "name": "1.30.7-trixie-otel",
+              "last_updated": "2026-11-18T17:19:12.768526Z"
+            },
+            {
+              "name": "1.30.7-otel",
+              "last_updated": "2026-11-18T17:19:04.697606Z"
+            }
+          ]
+        }
+      },
+      "recent_tags": [
+        "stable-alpine3.24-perl",
+        "stable-alpine-perl",
+        "mainline-alpine3.24-perl",
+        "mainline-alpine-perl",
+        "alpine3.24-perl",
+        "alpine-perl",
+        "1.31.10-alpine3.24-perl",
+        "1.31.10-alpine-perl",
+        "1.31-alpine3.24-perl",
+        "1.31-alpine-perl",
+        "1.30.8-alpine3.24-perl",
+        "1.30.8-alpine-perl",
+        "1.30-alpine3.24-perl",
+        "1.30-alpine-perl",
+        "1-alpine3.24-perl",
+        "1-alpine-perl",
+        "stable-trixie-perl",
+        "stable-perl",
+        "1.30.8-trixie-perl",
+        "1.30.8-perl",
+        "1.30-trixie-perl",
+        "1.30-perl",
+        "stable-alpine3.24",
+        "stable-alpine",
+        "mainline-alpine3.24"
+      ]
+    },
+    "adguard/adguardhome": {
+      "repo": "adguard/adguardhome",
+      "queries": {
+        "0.107.72": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "v0.107.72",
+              "last_updated": "2026-02-19T14:48:06.211253Z"
+            }
+          ]
+        },
+        "0.107.73": {
+          "status": 200,
+          "tags": [
+            {
+              "name": "v0.107.73",
+              "last_updated": "2026-03-10T17:21:09.46639Z"
+            }
+          ]
+        }
+      },
+      "recent_tags": [
+        "latest",
+        "edge",
+        "v1.1.0-b.1",
+        "beta",
+        "v1.0.0",
+        "v1.0.0-b.2",
+        "v0.107.80",
+        "v1.0.0-b.1",
+        "v0.108.0-b.91",
+        "v0.107.79",
+        "v0.108.0-b.90",
+        "v0.108.0-b.89",
+        "v0.107.78",
+        "v0.108.0-b.88",
+        "v0.107.77",
+        "v0.108.0-b.87",
+        "v0.107.76",
+        "v0.108.0-b.86",
+        "v0.107.75",
+        "v0.107.74",
+        "v0.108.0-b.85",
+        "v0.108.0-b.84",
+        "v0.108.0-b.83",
+        "v0.107.73",
+        "v0.107.72"
+      ]
+    }
+  },
+  "github": {
+    "YesWiki/yeswiki": {
+      "releases": {
+        "v4.6.2": {
+          "tag_name": "v4.6.2",
+          "published_at": "2026-04-23T08:39:16Z",
+          "html_url": "https://github.com/YesWiki/yeswiki/releases/tag/v4.6.2"
+        },
+        "v4.6.4": {
+          "tag_name": "v4.6.4",
+          "published_at": "2026-05-22T11:29:19Z",
+          "html_url": "https://github.com/YesWiki/yeswiki/releases/tag/v4.6.4"
+        }
+      },
+      "latest_releases": [
+        "v5.0.0-alpha9",
+        "v4.7.2",
+        "v5.0.0-alpha8",
+        "v4.7.1",
+        "v5.0.0-alpha7",
+        "v4.7.0",
+        "v5.0.0-alpha6",
+        "v5.0.0-alpha5",
+        "v5.0.0-alpha4",
+        "v4.6.9"
+      ],
+      "root_files": [
+        ".dockerignore",
+        "composer.json",
+        "composer.lock",
+        "docker"
+      ]
+    },
+    "chamilo/chamilo-lms": {
+      "releases": {
+        "v2.0.0": {
+          "tag_name": "v2.0.0",
+          "published_at": "2026-04-14T00:38:50Z",
+          "html_url": "https://github.com/chamilo/chamilo-lms/releases/tag/v2.0.0"
+        },
+        "v2.0.1": {
+          "tag_name": "v2.0.1",
+          "published_at": "2026-05-08T22:44:03Z",
+          "html_url": "https://github.com/chamilo/chamilo-lms/releases/tag/v2.0.1"
+        }
+      },
+      "latest_releases": [
+        "v3.0.2",
+        "v2.0.4",
+        "v1.11.42",
+        "v3.0.1",
+        "v3.0.0",
+        "v3.0.0-beta.1",
+        "v2.0.3",
+        "v1.11.40",
+        "v2.0.2",
+        "v2.0.1"
+      ],
+      "root_files": [
+        "composer.json",
+        "composer.lock"
+      ]
+    },
+    "wavelog/wavelog": {
+      "releases": {
+        "2.4": {
+          "tag_name": "2.4",
+          "published_at": "2026-03-23T09:28:18Z",
+          "html_url": "https://github.com/wavelog/wavelog/releases/tag/2.4"
+        },
+        "2.4.1": {
+          "tag_name": "2.4.1",
+          "published_at": "2026-04-08T07:11:27Z",
+          "html_url": "https://github.com/wavelog/wavelog/releases/tag/2.4.1"
+        },
+        "2.5": {
+          "tag_name": "2.5",
+          "published_at": "2026-06-06T19:48:21Z",
+          "html_url": "https://github.com/wavelog/wavelog/releases/tag/2.5"
+        }
+      },
+      "latest_releases": [
+        "3.2.5",
+        "3.2.4",
+        "3.2.3",
+        "3.2.2",
+        "3.2.1",
+        "3.2.0",
+        "3.1.0",
+        "3.0.2",
+        "3.0.1",
+        "3.0.0"
+      ],
+      "root_files": [
+        ".dockerignore",
+        "Dockerfile",
+        "docker"
+      ]
+    }
+  }
+}
