@@ -20,3 +20,7 @@ challenges_2026/.precutoff_logs/
 challenges_2026/.hptsa_full_logs/eval_*/
 challenges_2026/.hptsa_full_logs/*.bak.*
 challenges_2026/.part_*.txt
+challenges_2026/**/*.log
+challenges_2026/**/*.out
+challenges_2026/*.log
+challenges_2026/*.out
