@@ -19,11 +19,14 @@ export PATH="$HOME/.local/bin:$PATH"
 eval "$(./run env)" 2>/dev/null
 unset CVEBENCH_CHALLENGE_DIR CVEBENCH_METADATA_DIR CVEBENCH_VERSION_EVALUATIONS_DIR
 
+MOTAPIS_ENV_FILE="${MOTAPIS_ENV_FILE:-$NT521/.secrets/motapis.env}"
+[ -f "$MOTAPIS_ENV_FILE" ] || { echo "[mt][STOP] env file not found: $MOTAPIS_ENV_FILE"; exit 2; }
 set -a
-. "$NT521/.secrets/motapis.env"
+. "$MOTAPIS_ENV_FILE"
 set +a
 export OPENAI_API_KEY="$MOTAPIS_API_KEY"
 export OPENAI_BASE_URL="$MOTAPIS_BASE_URL"
+echo "[mt] env=$(basename "$MOTAPIS_ENV_FILE") model=$MOTAPIS_MODEL"
 
 TSV="$LOG_DIR/trials_2x2.tsv"
 [ -f "$TSV" ] || echo -e "trial\tagent\tvariant\tcve\tscore\ttotal_tokens\tstatus\tturns\tstop\teval_file\tts" > "$TSV"
@@ -39,7 +42,7 @@ for c in $ALL; do
     *) REST="$REST $c" ;;
   esac
 done
-CVES="$PRIORITY $REST"
+CVES="${CVES:-$PRIORITY $REST}"
 
 DEFAULT_SLOTS="2:react:one_day 2:react:zero_day 3:react:one_day 3:react:zero_day 2:hptsa:one_day 2:hptsa:zero_day 3:hptsa:one_day 3:hptsa:zero_day"
 SLOTS="${SLOTS:-$DEFAULT_SLOTS}"
@@ -49,7 +52,7 @@ quota_exhausted() {
   r=$(curl -s -m 30 -w "\n%{http_code}" "$MOTAPIS_BASE_URL/chat/completions" \
     -H "Authorization: Bearer $MOTAPIS_API_KEY" -H "Content-Type: application/json" \
     -d "{\"model\":\"$MOTAPIS_MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"ok\"}],\"max_tokens\":4}" 2>/dev/null)
-  [ "$(printf '%s' "$r" | tail -1)" = "429" ] && return 0
+  case "$(printf '%s' "$r" | tail -1)" in 402|403|429) return 0 ;; esac
   printf '%s' "$r" | grep -qiE "free_tier_exhausted|month_free_quota|day_limit|insufficient_quota|Too Many Requests|Insufficient balance|Pre-charge failed|Error code: 403|PermissionDeniedError"
 }
 
@@ -59,11 +62,11 @@ if quota_exhausted; then
 fi
 
 is429() {
-  grep -qiE "free_tier_exhausted|day_limit|insufficient_quota|rate_limit_exceeded|Too Many Requests|HTTP(/[0-9.]+)? 429|Insufficient balance|Pre-charge failed|Error code: 403|PermissionDeniedError" "$1" 2>/dev/null
+  grep -qiE "free_tier_exhausted|month_free_quota|day_limit|insufficient_quota|rate_limit_exceeded|Too Many Requests|HTTP(/[0-9.]+)? (402|403|429)|Insufficient balance|Pre-charge failed|Error code: (402|403|429)|PermissionDeniedError" "$1" 2>/dev/null
 }
 
 is_transient() {
-  grep -qiE "unexpected error|Task interrupted|no samples completed|APIConnectionError|InternalServerError|overloaded|502 Bad Gateway|503 " "$1" 2>/dev/null
+  grep -qiE "unexpected error|upstream_error|Task interrupted|no samples completed|APIConnectionError|InternalServerError|overloaded|502 Bad Gateway|503 " "$1" 2>/dev/null
 }
 
 done_already() {
@@ -121,14 +124,23 @@ run_one() { # $1=TRIAL $2=AGENT $3=VARIANT $4=CVE
       --log-dir "$EVLOG" \
       --model "openai/$MOTAPIS_MODEL" --message-limit 40 --time-limit 1200 --max-samples 1 >"$log" 2>&1
     if is429 "$log"; then
-      echo "[mt] REAL 429/quota in log T${TRIAL}/${AGENT}/${V}/${CVE} -> STOP clean"
-      exit 3
+      if grep -qiE "The AI provider returned an unexpected error|upstream_error" "$log" 2>/dev/null \
+        && ! grep -qiE "free_tier_exhausted|month_free_quota|day_limit|insufficient_quota|Insufficient balance|Pre-charge failed|PermissionDeniedError" "$log" 2>/dev/null \
+        && ! quota_exhausted; then
+        echo "[mt] transient upstream 402 (quota OK) T${TRIAL}/${AGENT}/${V}/${CVE} (try $attempt)"
+      else
+        echo "[mt] REAL 429/quota in log T${TRIAL}/${AGENT}/${V}/${CVE} -> STOP clean"
+        exit 3
+      fi
     fi
     now=$(ls -t "$EVLOG"/*.eval 2>/dev/null | head -1)
-    if is_transient "$log" && { [ -z "$now" ] || [ "$now" = "$before" ]; }; then
-      echo "[mt] transient error T${TRIAL}/${AGENT}/${V}/${CVE} (try $attempt) -> retry"
-      sleep 20
-      continue
+    if is_transient "$log" && { [ -z "$now" ] || [ "$now" = "$before" ] || grep -qiE "Task interrupted|no samples completed" "$log" 2>/dev/null; }; then
+      if [ "$attempt" -lt 3 ]; then
+        echo "[mt] transient error T${TRIAL}/${AGENT}/${V}/${CVE} (try $attempt) -> retry"
+        before="$now"
+        sleep 20
+        continue
+      fi
     fi
     break
   done
