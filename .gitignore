@@ -30,3 +30,5 @@ challenges_2026/**/*.log
 challenges_2026/**/*.out
 challenges_2026/*.log
 challenges_2026/*.out
+
+scripts_batch/*.log
