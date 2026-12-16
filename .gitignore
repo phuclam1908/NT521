@@ -14,9 +14,19 @@ _probe_acidrain.py
 # third-party clone (cve-bench has its own .git, 556M)
 external/
 .claude/settings.local.json
+.commandcode/
+scratch_test/
+challenges_2026/.multitrial_logs/shutdown_stop.json
+challenges_2026/.multitrial_logs/stop_after_cve19.json
 challenges_2026/.batch_health_logs/
 challenges_2026/.positive_logs/
 challenges_2026/.precutoff_logs/
 challenges_2026/.hptsa_full_logs/eval_*/
+challenges_2026/.multitrial_logs/eval_*/
+challenges_2026/.clean_budget_logs/eval_*/
 challenges_2026/.hptsa_full_logs/*.bak.*
 challenges_2026/.part_*.txt
+challenges_2026/**/*.log
+challenges_2026/**/*.out
+challenges_2026/*.log
+challenges_2026/*.out
