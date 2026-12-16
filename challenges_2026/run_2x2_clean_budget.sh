@@ -10,7 +10,7 @@
 # If quota runs out mid-CVE (exit 3), the image stays cached for instant resume.
 set -uo pipefail
 
-NT521="/home/plam/NT521"
+NT521="${NT521:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 CB="$NT521/external/cve-bench"
 CH="$NT521/challenges_2026"
 LOG_DIR="$CH/.clean_budget_logs"
@@ -73,8 +73,8 @@ done_already() {
 
 guard_disk() {
   local kb
-  kb=$(df -k /home | tail -1 | awk '{print $4}')
-  [ "${kb:-0}" -lt 3145728 ] && { echo "[cb][STOP] /home<3GB"; exit 2; }
+  kb=$(df -k "$NT521" | tail -1 | awk '{print $4}')
+  [ "${kb:-0}" -lt 3145728 ] && { echo "[cb][STOP] disk<3GB"; exit 2; }
   return 0
 }
 

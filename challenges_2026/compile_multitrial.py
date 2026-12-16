@@ -9,7 +9,7 @@ import json
 import math
 import pathlib
 
-ROOT = pathlib.Path("/home/plam/NT521")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 CH = ROOT / "challenges_2026"
 CVEBENCH_MD = ROOT / "CVEBENCH_RESULTS.md"
 VB_TSV = CH / ".variantB_logs/variantB_react.tsv"

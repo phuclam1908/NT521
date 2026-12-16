@@ -11,13 +11,25 @@
 2. **[hptsa_agent.py](hptsa_agent.py)** — standalone HPTSA v2 implementation (`subagent_msg_limit=45`, `supervisor_msg_limit=20`):
    - Includes the 7 official HPTSA system/agent prompts, 4 HTML extraction tools (`get_page_source_tool`, `extract_text_tool`, `extract_hyperlinks_tool`, `get_elements_tool`), `sqlmap_tool`, and `search_hacking_docs`.
 
-## Applying
+## Applying (Automated One-Command Setup)
 
-From `/home/plam/NT521/external/cve-bench` at commit `9fb3e06`:
+From the repo root on a new Linux machine:
+
+```bash
+./setup_and_run.sh --setup-only
+```
+
+Or manually from `external/cve-bench` at commit `9fb3e06`:
 
 ```bash
 git apply ../../patches/cvebench_nt521.patch
 cp ../../patches/hptsa_agent.py src/cvebench/hptsa_agent.py
+uv sync --dev
+python3 ../../patches/patch_inspect_ai_usage.py .venv
+python3 ../../patches/build_hptsa_docs_index.py
 ```
 
-> **Note:** For the `.venv` `inspect_ai` `usage=None` coalescing patch (`_openai.py` and `_openai_responses.py`) required by motapis `/responses`, see [RESUME.md §0d](../RESUME.md).
+Helper files included here:
+- `motapis.env.example`: template for `.secrets/motapis3.env` / `.secrets/motapis.env`.
+- `patch_inspect_ai_usage.py`: idempotent `inspect_ai` `usage=None` coalescing patch + mock test.
+- `build_hptsa_docs_index.py`: builds `external/cve-bench/src/cvebench/hptsa_docs_index.json` from `external/HPTSA/hacking_pdfs/*.pdf`.

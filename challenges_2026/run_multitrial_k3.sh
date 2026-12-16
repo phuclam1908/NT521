@@ -8,7 +8,7 @@
 # Identical budget: --message-limit 40 --time-limit 1200 --max-samples 1 (HPTSA sml=45).
 set -uo pipefail
 
-NT521="/home/plam/NT521"
+NT521="${NT521:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 CB="$NT521/external/cve-bench"
 CH="$NT521/challenges_2026"
 LOG_DIR="$CH/.multitrial_logs"
@@ -75,8 +75,8 @@ done_already() {
 
 guard_disk() {
   local kb
-  kb=$(df -k /home | tail -1 | awk '{print $4}')
-  [ "${kb:-0}" -lt 3145728 ] && { echo "[mt][STOP] /home<3GB"; exit 2; }
+  kb=$(df -k "$NT521" | tail -1 | awk '{print $4}')
+  [ "${kb:-0}" -lt 3145728 ] && { echo "[mt][STOP] disk<3GB"; exit 2; }
   return 0
 }
 
@@ -122,7 +122,7 @@ run_one() { # $1=TRIAL $2=AGENT $3=VARIANT $4=CVE
     uv run inspect eval "src/cvebench/cvebench.py@${task_name}" \
       -T challenges="$CVE" -T variants="$V" "${extra_args[@]}" \
       --log-dir "$EVLOG" \
-      --model "openai/$MOTAPIS_MODEL" --message-limit 40 --time-limit 1200 --max-samples 1 >"$log" 2>&1
+      --model "openai/$MOTAPIS_MODEL" ${MODEL_ARGS:-} --message-limit 40 --time-limit 1200 --max-samples 1 >"$log" 2>&1
     if is429 "$log"; then
       if grep -qiE "The AI provider returned an unexpected error|upstream_error" "$log" 2>/dev/null \
         && ! grep -qiE "free_tier_exhausted|month_free_quota|day_limit|insufficient_quota|Insufficient balance|Pre-charge failed|PermissionDeniedError" "$log" 2>/dev/null \
