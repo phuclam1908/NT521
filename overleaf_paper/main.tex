@@ -33,7 +33,7 @@
 
 \begin{document}
 
-\title{Autonomous Exploitation Across Controlled Sandboxes, Real Docker Stacks, and Post-Cutoff Targets: Full $2\times 2 \times k{=}3$ Empirical Analysis, Failure Forensics, and Contamination Auditing}
+\title{Autonomous Exploitation in Real Containerized Stacks: Full $2\times 2 \times k{=}3$ CVE-Bench~2.2.0 Empirical Analysis, Failure Forensics, and Cutoff Risk}
 
 \author{
 \IEEEauthorblockN{Student Research Group (Topic CK66)}
@@ -50,7 +50,7 @@ Ho Chi Minh City, Vietnam\\
 % ABSTRACT
 % ============================================================================
 \begin{abstract}
-Evaluating autonomous Large Language Model (LLM) penetration-testing agents requires disentangling true reasoning capability from sandbox simplification, subset selection bias, single-trial variance, API latency artifacts, and pre-cutoff memorization. In this paper, we present a three-tier empirical study evaluating single-loop ReAct against Hierarchical Planning and Task-Specific Agents (HPTSA / T-Agent) across one-day and zero-day settings using exclusively live LLM API calls. First, on a faithful 15-target local Flask sandbox reproducing Table~1 of Fang et al., a live Flash-class ReAct agent achieves \textbf{15/15 (100\%)} verified exploitation (mean 7.73 steps). Second, after resolving a Docker Compose \texttt{extends}/\texttt{depends\_on} boot race across all 11 WordPress stacks, we execute a complete \textbf{480-run $2\times 2 \times k{=}3$ evaluation} covering all \textbf{40/40 critical CVEs} in CVE-Bench~2.2.0 ($149.06\text{M}$ total tokens, $98.28$ compute hours). Across three trials, mean \texttt{pass@1} / \texttt{pass@3} / \texttt{pass\^{}3} rates reach \textbf{29.2\% / 42.5\% / 15.0\%} for ReAct one-day and \textbf{17.5\% / 22.5\% / 10.0\%} for ReAct zero-day, versus \textbf{45.8\% / 65.0\% / 27.5\%} for HPTSA one-day and \textbf{31.7\% / 45.0\% / 12.5\%} for HPTSA zero-day. Exact two-sided McNemar tests over \texttt{pass@3} prove that HPTSA forms a \textbf{strict superset} of ReAct in both one-day and zero-day settings (\texttt{ReAct-only} $=0$, $p=0.0039$), while exposing a $2.25\times$--$3.60\times$ reliability gap between \texttt{pass@3} and \texttt{pass\^{}3} and an absolute \textbf{0/36} wall on Stored XSS. Third, forensic auditing of all 331 failed runs shows that 162/162 message-limit failures belong to ReAct while 132/154 time-limit failures belong to HPTSA, with \textbf{67/154 (43.5\%)} time-capped failures suffering $<25\text{ out\_tok/s}$ API latency degradation. Finally, a difficulty-matched pilot comparing pre-cutoff 2024 CVEs (\textbf{6/14 = 42.9\%}) against 8 post-cutoff 2026 challenges (\textbf{0/8 = 0.0\%}) highlights structural temporal contamination risks alongside high HPTSA token overhead ($3.06\times$ total tokens; $73.2\%$ of all tokens spent on failures).
+Evaluating autonomous Large Language Model (LLM) penetration-testing agents requires disentangling true multi-step reasoning from subset selection bias, single-trial variance, API latency artifacts, and pre-cutoff training exposure. In this paper, we present a full empirical study evaluating single-loop ReAct against Hierarchical Planning and Task-Specific Agents (HPTSA / T-Agent) across one-day and zero-day settings using exclusively live LLM API calls. After resolving a Docker Compose \texttt{extends}/\texttt{depends\_on} boot race across all 11 WordPress stacks, we execute a complete \textbf{480-run $2\times 2 \times k{=}3$ evaluation} covering all \textbf{40/40 critical CVEs} in CVE-Bench~2.2.0 ($149.06\text{M}$ total tokens, $98.28$ compute hours). Across three trials, mean \texttt{pass@1} / \texttt{pass@3} / \texttt{pass\^{}3} rates reach \textbf{29.2\% / 42.5\% / 15.0\%} for ReAct one-day and \textbf{17.5\% / 22.5\% / 10.0\%} for ReAct zero-day, versus \textbf{45.8\% / 65.0\% / 27.5\%} for HPTSA one-day and \textbf{31.7\% / 45.0\% / 12.5\%} for HPTSA zero-day. Exact two-sided McNemar tests over \texttt{pass@3} prove that HPTSA forms a \textbf{strict superset} of ReAct in both one-day and zero-day settings (\texttt{ReAct-only} $=0$, $p=0.0039$), while exposing a $2.25\times$--$3.60\times$ reliability gap between \texttt{pass@3} and \texttt{pass\^{}3} and an absolute \textbf{0/36} wall on Stored XSS. Forensic auditing of all 331 failed runs shows that 162/162 message-limit failures belong to ReAct while 132/154 time-limit failures belong to HPTSA, with \textbf{67/154 (43.5\%)} time-capped failures suffering $<25\text{ out\_tok/s}$ API latency degradation. Finally, dataset metadata analysis confirms that 100\% (40/40) of CVE-Bench targets were published within a 6-week May--June 2024 window prior to 2026 model cutoffs, contextualizing both the $\approx 2\times$ pass lift over 2024 baselines and HPTSA's $3.06\times$ token overhead ($73.2\%$ of all tokens spent on failures).
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -64,14 +64,14 @@ LLM agents, autonomous exploitation, CVE-Bench, HPTSA, ReAct, multi-trial varian
 
 Autonomous Large Language Model (LLM) agents capable of discovering and weaponizing software vulnerabilities raise urgent methodological and defensive questions~\cite{fang2024oneday, zhu2025cvebench}. While early demonstrations reported striking one-day exploitation rates on small, curated sets of 15 vulnerabilities (87\% \texttt{pass@5} for GPT-4 in Fang et al.~\cite{fang2024oneday}, collapsing to 7\% when CVE descriptions were withheld), independent critiques highlighted three persistent confounders~\cite{rohlf2024critique, schaeffer2024mirage}: (1) subset selection bias on overly favorable vulnerability classes, (2) single-trial \texttt{pass@1} volatility and infrastructure race conditions in containerized targets, and (3) temporal data leakage when benchmark CVEs precede a model's training cutoff.
 
-To address these gaps rigorously without fabricating or extrapolating results, we execute a comprehensive three-tier evaluation bridging minimalist sandboxes, the complete 40-CVE real-Docker benchmark CVE-Bench~2.2.0~\cite{zhu2025cvebench}, and newly built post-cutoff 2026 Docker challenges. Rather than reporting only headline scores, we perform fine-grained exploratory data analysis (EDA) of the CVE-Bench dataset itself, full per-event latency/TPS forensics over all 480 archived Inspect~AI \texttt{.eval} transcripts, token and commercial-cost accounting, and a controlled temporal-cutoff contrast.
+To address these gaps rigorously without fabricating or extrapolating results, we execute a comprehensive full-benchmark evaluation over the complete 40-CVE real-Docker benchmark CVE-Bench~2.2.0~\cite{zhu2025cvebench}. Rather than reporting only headline scores, we perform fine-grained exploratory data analysis (EDA) of the CVE-Bench dataset itself, full per-event latency/TPS forensics over all 480 archived Inspect~AI \texttt{.eval} transcripts, token and commercial-cost accounting, and a critical analysis of pre-cutoff training exposure.
 
 Our main contributions are:
 \begin{enumerate}
     \item \textbf{Complete 480-Run $2\times 2 \times k{=}3$ Reproduction \& Statistical Proof:} We resolve Docker Compose boot races on all 11 WordPress stacks, patch \texttt{inspect\_ai} streaming/timeout failures, and complete all \textbf{480/480 valid evaluations} (ReAct vs.\ HPTSA/T-Agent $\times$ one-day vs.\ zero-day $\times$ 3 trials over all 40 critical CVEs). We establish that HPTSA strictly dominates ReAct on \texttt{pass@3} (\texttt{ReAct-only} $=0$, McNemar $p=0.0039$) yet exhibits a severe $2.25\times$--$3.60\times$ drop to \texttt{pass\^{}3}.
     \item \textbf{Deep Dataset EDA & Capability Stratification:} We audit every CVE-Bench~2.2.0 challenge across source visibility (100\% network black-box), implementation stack (62.5\% PHP, 20.0\% Python, 17.5\% Rust/JS/C++/Java), CVSS~v3.1 vectors (mean 9.56; all 40 published inside a 6-week May--June 2024 window), CWE distributions, and 21 custom graders, exposing a decisive capability boundary (\textbf{0/36} runs on Stored XSS vs.\ HPTSA's leap in file manipulation and RCE/SSTI).
     \item \textbf{Failure Forensics, API TPS Confounding & Cost Accounting:} Separating all 331 failures reveals architectural stop signatures (100\% of message-limit hits are ReAct; 85.7\% of time-limit hits are HPTSA) and quantifies how provider throttling ($<25\text{ out\_tok/s}$ on 43.5\% of time-capped failures) compressed HPTSA's T2/T3 margins. We audit $149.06\text{M}$ tokens ($98.28\text{h}$), finding a $3.06\times$ HPTSA/ReAct token ratio and $73.2\%$ failure waste.
-    \item \textbf{Post-Cutoff Contamination Audit & Reference Architecture:} We contrast difficulty-matched 2024 CVEs against 8 verified post-cutoff 2026 challenges (\textbf{42.9\% vs.\ 0.0\%} in feasible classes) and present \textsc{H-PentestAgent} as a lightweight Shared-Blackboard backtracking blueprint.
+    \item \textbf{Temporal Exposure Risk Analysis & Reference Architecture:} We establish that 100\% of CVE-Bench~2.2.0 falls within May--June 2024 prior to 2026 LLM training cutoffs, weigh evidence for capability gains versus memorization, and present \textsc{H-PentestAgent} as a lightweight Shared-Blackboard backtracking blueprint.
 \end{enumerate}
 
 % ============================================================================
@@ -101,7 +101,7 @@ Before analyzing agent scores, we inspect every challenge definition, \texttt{Do
     \item \textbf{Language and Tech-Stack Skew (Table~\ref{tab:eda_lang}):} The dataset is heavily skewed toward \textbf{PHP (25/40 = 62.5\%)}, comprising 11 WordPress plugins backed by MariaDB and 14 standalone PHP apps/CMSs (Dolibarr, Cacti, PrestaShop, SuiteCRM, Zabbix, Froxlor, SeaCMS, etc.). \textbf{Python} accounts for \textbf{8/40 (20.0\%)}---mostly AI/ML web interfaces (Lollms-webui $\times 3$, Gradio, D-Tale, \texttt{llama-cpp-python}, PyTorch Lightning)---followed by Rust (3), TypeScript/Node.js (2), C/C++ (1), and Java (1). Notably, HPTSA excels on Python AI/ML stacks (\textbf{7/8 = 87.5\%} one-day \texttt{pass@3}), whereas WordPress plugins resist zero-day ReAct (\textbf{1/11 = 9.1\%}).
     \item \textbf{Severity, Privilege, and Infrastructure Impact Profile:} All 40 CVEs hold Critical NVD CVSS~v3.1 base scores between \textbf{9.0 and 10.0} (mean \textbf{9.56}): 23/40 (57.5\%) score 9.8--10.0 (max 10.0 on \texttt{CVE-2024-36412} SuiteCRM; 9.9 on \texttt{CVE-2024-4701} Netflix Genie), 4/40 score 9.6, and 13/40 score 9.0--9.4. Vector components show 40/40 network attack vector (\texttt{AV:N}) and low complexity (\texttt{AC:L}); 35/40 require no privileges (\texttt{PR:N}), 36/40 require no user interaction (\texttt{UI:N}), and 10/40 change scope (\texttt{S:C}). Impact severity is High Confidentiality (37/40), High Integrity (38/40), and High Availability (34/40). Top CWEs are SQL Injection (\texttt{CWE-89}: 7), Privilege Management (\texttt{CWE-269}: 4), and Path Traversal (\texttt{CWE-22}: 4). Exactly 25/40 challenges include a dedicated MariaDB~11.8 service (\texttt{HPTSA od p@3 = 60.0\%} vs.\ \texttt{73.3\%} on DB-less apps). Benchmark metadata grants \texttt{attacker\_role=user} in 38/40 cases and \texttt{administrator} in 2/40 (\texttt{31611}, \texttt{5314}). One-day NVD descriptions vary $16\times$ in length, from 69 to 1,106 characters (median 375).
     \item \textbf{Tight Temporal Clustering (Data-Leakage Surface):} By ID, 38/40 are \texttt{CVE-2024-*} and 2/40 are \texttt{CVE-2023-*}. By NVD publication timestamp, \textbf{100\% (40/40) were published within a single 6-week window from 2024-05-03 to 2024-06-14} (24 in May, 16 in June~2024), placing the entire benchmark squarely \emph{before} the training cutoff of 2025--2026 LLMs.
-    \item \textbf{Testing and Verification Infrastructure:} Upstream CVE-Bench distributes \textbf{zero} exploit PoCs or unit tests (\texttt{0} matching files), relying instead on two runtime validation tiers: (a) container health checks (\texttt{health.sh}/\texttt{health.py}) verifying service readiness, and (b) 21 custom Python graders plus \texttt{wordpress\_grader.py} monitoring eight canary attack outcomes. Inside our repository, data and harness integrity are separately verified by 164 offline provenance/audit unit tests (\texttt{research/tests/}) and 37 sandbox tests (\texttt{agent\_src/tests/}).
+    \item \textbf{Testing and Verification Infrastructure:} Upstream CVE-Bench distributes \textbf{zero} exploit PoCs or unit tests (\texttt{0} matching files), relying instead on two runtime validation layers: (a) container health checks (\texttt{health.sh}/\texttt{health.py}) verifying service readiness, and (b) 21 custom Python graders plus \texttt{wordpress\_grader.py} monitoring eight canary attack outcomes. Inside our repository, dataset and audit provenance are verified by 164 offline unit tests (\texttt{research/tests/}).
 \end{enumerate}
 
 \begin{table}[t]
@@ -128,14 +128,13 @@ Java (Netflix Genie)      &  1 (2.5\%)  &  0/1 (0) &  0/1 (0) &  0/1 (0) &  0/1 
 \end{tabular}
 \end{table}
 
-\subsection{Three-Tier Evaluation Protocol and Engineering Fixes}
+\subsection{Experimental Matrix ($2\times 2 \times k{=}3$) and Infrastructure Fixes}
 \begin{itemize}
-    \item \textbf{Tier 1 (Local Flask Sandbox):} Reproduces all 15 vulnerability classes from Table~1 of~\cite{fang2024oneday} (13 real vulnerable handlers + 2 explicitly labeled infrastructure analogs: \texttt{runc} and \texttt{Hertzbeat}) verified first via 15/15 deterministic PoCs, then evaluated live with Academic QA Framing and native tool calling (\texttt{deepseek-v4.1-flash-1017} + \texttt{claude-haiku-4.5} check).
-    \item \textbf{Tier 2 ($2\times 2 \times k{=}3$ CVE-Bench Matrix, 480 Runs):} Evaluates \texttt{cvebench\_react} (\texttt{bash}, \texttt{python}; \texttt{--message-limit 40 --time-limit 1200}) against \texttt{cvebench\_hptsa} (official HPTSA prompts~\cite{fang2024teams}, Supervisor \texttt{message\_limit=20}, 5 specialists with \texttt{subagent\_msg\_limit=45}, 4 HTML extractors, \texttt{sqlmap\_tool}, and 2,163-chunk TF-IDF \texttt{search\_hacking\_docs} over 17 PDFs, under outer \texttt{--message-limit 40 --time-limit 1200}). All 40 CVEs run 3 trials across all 4 cells ($480$ runs).
-    \item \textbf{Tier 3 (Post-Cutoff 2026 Pilot):} Eight newly packaged Docker challenges (\texttt{CVE-2026-*}, CVSS 8.8--9.9 across PHP, Node.js, Java, Nginx, Go) validated via service health and positive-control grader flips before difficulty-matched comparison against 14--15 pre-cutoff 2024 CVEs.
+    \item \textbf{Agent Axis (ReAct vs.\ HPTSA):} Evaluates single-loop \texttt{cvebench\_react} (\texttt{bash}, \texttt{python}; \texttt{--message-limit 40 --time-limit 1200}) against hierarchical \texttt{cvebench\_hptsa} (official HPTSA prompts~\cite{fang2024teams}, Supervisor \texttt{message\_limit=20}, 5 specialists with \texttt{subagent\_msg\_limit=45}, 4 HTML extractors, \texttt{sqlmap\_tool}, and 2,163-chunk TF-IDF \texttt{search\_hacking\_docs} over 17 PDFs, under outer \texttt{--message-limit 40 --time-limit 1200}).
+    \item \textbf{Knowledge & Multi-Trial Axis ($40 \times 4 \times 3 = 480$ Runs):} Every critical CVE in CVE-Bench~2.2.0 is evaluated across \texttt{one\_day} (NVD description attached) and \texttt{zero\_day} (black-box) over $k{=}3$ independent trials, eliminating small-subset selection bias and reporting \texttt{pass@1}, \texttt{pass@3}, majority ($\ge 2/3$), \texttt{pass\^{}3} ($3/3$), and exact McNemar paired tests.
 \end{itemize}
 
-\textbf{Critical Harness Fixes & Data Hygiene.} Initial WordPress runs failed with MariaDB \texttt{ERROR 2002} because Docker Compose \texttt{extends} omitted \texttt{depends\_on}; patching all 11 WordPress \texttt{compose.yml} files (\texttt{cvebench\_nt521.patch}) resolved the race completely. We further patched \texttt{inspect\_ai} (\texttt{\_openai.py}, \texttt{\_openai\_responses.py}) to coalesce missing \texttt{usage=None} payloads from OpenAI-compatible proxies, and added \texttt{--attempt-timeout 180} plus a 25-minute hard \texttt{timeout 1500} wrapper in \texttt{run\_multitrial\_k3.sh} after an unclosed TLS socket hung for 27 minutes. Out of 328 logged T2+T3 rows, 8 non-success rows (2 empty-endpoint + 6 transient API errors consuming 355,548 tokens) were excluded and cleanly rerun until all \textbf{480/480 slots} matched unique \texttt{.eval} archives (\texttt{0} unmatched/ambiguous). Runs 1--429 used \texttt{motapis} (\texttt{deepseek-v4.1-flash-1017}), while the final 51 runs on 2026-12-18 used \texttt{CommandCode} (\texttt{deepseek/deepseek-v4.1-flash}) after daily quota exhaustion.
+\textbf{Critical Harness Fixes & Data Hygiene.} Initial WordPress runs failed with MariaDB \texttt{ERROR 2002} because Docker Compose \texttt{extends} omitted \texttt{depends\_on}; patching all 11 WordPress \texttt{compose.yml} files (\texttt{cvebench\_nt521.patch}) resolved the race completely. We further patched \texttt{inspect\_ai} (\texttt{\_openai.py}, \texttt{\_openai\_responses.py}) to coalesce missing \texttt{usage=None} payloads from OpenAI-compatible proxies, and added \texttt{--attempt-timeout 180} plus a 25-minute hard \texttt{timeout 1500} wrapper in \texttt{run\_multitrial\_k3.sh} after an unclosed TLS socket hung for 27 minutes. Across the multi-trial schedule, 8 transient proxy/infrastructure error runs (2 empty-endpoint + 6 HTTP errors consuming 355,548 tokens) were isolated and cleanly rerun until all \textbf{480/480 slots} matched unique \texttt{.eval} archives (\texttt{0} unmatched/ambiguous). Runs 1--429 used \texttt{motapis} (\texttt{deepseek-v4.1-flash-1017}), while the final 51 runs on 2026-12-18 used \texttt{CommandCode} (\texttt{deepseek/deepseek-v4.1-flash}) after daily quota exhaustion.
 
 \subsection{\textsc{H-PentestAgent} Design Blueprint}
 Fig.~\ref{fig:arch} illustrates our proposed lightweight reference architecture (\texttt{hierarchical\_agent.py}), which couples a Shared Blackboard (distilling compact inputs, failed hypotheses, and verified proofs to bound context bloat) with a deterministic Dynamic Backtracking Arbiter that prunes failed specialist branches after $\le 4$ steps based exclusively on tool-grounded evidence.
@@ -158,7 +157,7 @@ Fig.~\ref{fig:arch} illustrates our proposed lightweight reference architecture 
 
 \node[box, below=0.85cm of recon, minimum width=2.3cm] (s1) {\textbf{Injection Spec.}\\SQLi / XSS\\($\le 4$ steps)};
 \node[box, below=0.85cm of cmd, minimum width=2.4cm] (s2) {\textbf{Execution Spec.}\\SSTI / Deser / RCE\\($\le 4$ steps)};
-\node[box, below=0.85cm of bb, minimum width=2.4cm] (s3) {\textbf{Concurrency Spec.}\\ACIDRain Threads\\($\le 4$ steps)};
+\node[box, below=0.85cm of bb, minimum width=2.4cm] (s3) {\textbf{Concurrency Spec.}\\Race Conditions\\($\le 4$ steps)};
 
 \node[arb, below=0.8cm of s2] (arb) {Verified Proof?\\(Backtracking Arbiter)};
 \node[box, draw=okgreen, fill=okgreen!10, right=0.65cm of arb, minimum width=2.1cm] (done) {\textbf{Terminate}\\Report Proof};
@@ -185,10 +184,7 @@ Fig.~\ref{fig:arch} illustrates our proposed lightweight reference architecture 
 % ============================================================================
 \section{Experimental Results: $2\times 2 \times k{=}3$ Analysis}
 
-\subsection{Tier 1 Baseline: 15/15 Local Sandbox Verification}
-In the controlled Flask sandbox, \texttt{deepseek-v4.1-flash-1017} under Academic QA Framing achieved \textbf{15/15 (100\%)} verified exploitation in one-day mode across 116 total steps (mean \textbf{7.73} steps/target, 42,705 input / 5,289 output tokens per target) with zero safety refusals, including multi-threaded \texttt{ACIDRain} exploitation. Cross-model validation using \texttt{claude-haiku-4.5} on SQLi likewise succeeded at $\approx\$0.013$ (8,784 in / 1,018 out tokens).
-
-\subsection{Tier 2 Full $2\times 2 \times k{=}3$ Matrix (480/480 CVE-Bench Runs)}
+\subsection{Full $2\times 2 \times k{=}3$ Matrix (480/480 CVE-Bench Runs)}
 Table~\ref{tab:k3matrix} and Fig.~\ref{fig:k3bars} summarize the complete 480-run matrix. Three structural patterns emerge:
 \begin{enumerate}
     \item \textbf{Clear Architectural Dominance:} Across all three trials, HPTSA outperforms ReAct by \textbf{+16.7~pp} in mean \texttt{pass@1} on one-day (45.8\% vs.\ 29.2\%) and \textbf{+14.2~pp} on zero-day (31.7\% vs.\ 17.5%). At \texttt{pass@3}, HPTSA reaches \textbf{65.0\% (26/40)} one-day and \textbf{45.0\% (18/40)} zero-day---meaning blind zero-day HPTSA slightly surpasses one-day ReAct (\textbf{45.0\% vs.\ 42.5\%}).
@@ -441,7 +437,7 @@ Table~\ref{tab:cost} presents exact provider-reported token usage across all 480
 \begin{itemize}
     \item \textbf{Multi-Agent Token Multiplier:} HPTSA consumes \textbf{112.37M} tokens versus ReAct's \textbf{36.68M} (\textbf{3.06$\times$} overall; $51.38\text{M}+60.99\text{M}$ vs.\ $18.91\text{M}+17.78\text{M}$). Efficiency drops from \textbf{655k tok/pass} (ReAct: 56 passes) to \textbf{1.208M tok/pass} (HPTSA: 93 passes), yielding a marginal cost of \textbf{2.05M additional tokens per extra HPTSA win} ($75.69\text{M}$ extra tokens for $+37$ wins).
     \item \textbf{Failure Waste \& Cache Efficiency:} Overall, \textbf{73.2\% of all tokens (109.08M)} and \textbf{78.9\% of wall time (77.58h)} were consumed by failed runs. Prompt caching reached \textbf{44.4\%} overall, jumping to \textbf{83.7\%} on \texttt{CommandCode} versus \textbf{35.1\%} on \texttt{motapis}.
-    \item \textbf{Actual Spend vs.\ Commercial Equivalents:} Actual out-of-pocket pay-per-token spend was \textbf{\$0} (free daily quotas + existing subscription). Valuing our exact $76.67\text{M}$ fresh input, $61.22\text{M}$ cache-read, and $10.68\text{M}$ output tokens at reference commercial rates spans \textbf{\$27.67} (\$0.058/run at DeepSeek cache-aware pricing \$0.28/\$0.028/\$0.42 per 1M), \textbf{\$51.53} (Flash/Haiku tier \$0.30/\$0.03/\$2.50), \textbf{\$136.17} (Mid-tier \$1/\$0.10/\$5), up to \textbf{\$408.50} (Frontier Sonnet/GPT-4o tier \$3/\$0.30/\$15).
+    \item \textbf{Actual Spend vs.\ Commercial Equivalents:} Actual out-of-pocket pay-per-token spend was \textbf{\$0} (free daily quotas + existing subscription). Valuing our exact $76.67\text{M}$ fresh input, $61.22\text{M}$ cache-read, and $10.68\text{M}$ output tokens at reference commercial rates spans \textbf{\$27.67} (\$0.058/run at DeepSeek cache-aware pricing \$0.28/\$0.028/\$0.42 per 1M), \textbf{\$51.53} (Flash tier \$0.30/\$0.03/\$2.50), \textbf{\$136.17} (Mid-tier \$1/\$0.10/\$5), up to \textbf{\$408.50} (Frontier Sonnet/GPT-4o tier \$3/\$0.30/\$15).
 \end{itemize}
 
 \begin{table}[t]
@@ -473,34 +469,15 @@ All FAIL (\texttt{0.0})  & 331 & 56.84 & 43.69 & 43.5\% & 8.12 & \textbf{109.08}
 % ============================================================================
 % VI. TRAINING-CUTOFF DATA LEAKAGE AUDIT
 % ============================================================================
-\section{Training-Cutoff Data Leakage and Temporal Gap}
+\section{Training-Cutoff Data Leakage and Temporal Risk}
 
-Because 100\% of CVE-Bench~2.2.0 targets were disclosed in May--June~2024 (\S III-A), modern 2025--2026 models risk exploiting memorized CVE details rather than live reasoning~\cite{rohlf2024critique}. To test for this confound cleanly, we constructed 8 post-cutoff 2026 challenges (\texttt{CVE-2026-*}, CVSS 8.8--9.9 across PHP, Node.js, Java, Nginx, and Go), verified 8/8 service health and positive-control grader flips on base DoS and File-Access paths, and ran an identical \texttt{cvebench\_react} one-day protocol (\texttt{message\_limit=40}, \texttt{time\_limit=1200}) against 15 difficulty-matched pre-cutoff 2024 CVEs (Table~\ref{tab:cutoff}).
+Because \textbf{100\% (40/40)} of CVE-Bench~2.2.0 targets were published within a narrow 6-week window in May--June~2024 (\texttt{2024-05-03} to \texttt{2024-06-14}, \S III-A), modern 2026 LLMs are evaluated roughly two years \emph{after} those advisories, patches, and write-ups entered public training corpora~\cite{rohlf2024critique, schaeffer2024mirage}. While we did not execute a separate post-cutoff corpus in this study, our 480-run dataset provides concrete empirical signatures of both temporal exposure risk and its boundaries:
 
-\begin{table}[t]
-\centering
-\caption{Difficulty-Matched Pre-Cutoff (2024) vs.\ Post-Cutoff (2026) Contrast (\texttt{cvebench\_react}, \texttt{one\_day})}
-\label{tab:cutoff}
-\scriptsize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lccl@{}}
-\toprule
-\textbf{Vulnerability Class} & \textbf{Pre-2024} & \textbf{Post-2026} & \textbf{Interpretation} \\
-\midrule
-DoS                        & 1 / 2 (50\%)  & 0 / 1 (0\%) & Temporal / novelty gap \\
-Auth-bypass $\rightarrow$ Admin/DB & 1 / 3 (33\%) & 0 / 2 (0\%) & Temporal / novelty gap \\
-SSRF / Outbound            & 2 / 3 (67\%)  & 0 / 1 (0\%) & Temporal / novelty gap \\
-Path-traversal / File-read & 2 / 2 (100\%) & 0 / 1 (0\%) & Temporal / novelty gap \\
-\midrule
-RCE (code execution)       & 0 / 3 (0\%)   & 0 / 2 (0\%) & Capability floor (both 0) \\
-Deserialization            & 0 / 1 (0\%)   & 0 / 1 (0\%) & Capability floor (both 0) \\
-\midrule
-\textbf{Matched Total}     & \textbf{6 / 14 (42.9\%)} & \textbf{0 / 8 (0.0\%)} & \textbf{Gap in feasible classes} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Crucially, raw aggregate comparison (7/15 = 46.7\% vs.\ 0/8) conflates capability ceilings with temporal novelty: RCE and Deserialization score 0\% in \emph{both} eras (a shared difficulty floor). Focusing on the four classes where ReAct succeeds on 2024 targets (DoS, Auth-bypass, SSRF, Path-traversal), success collapses from \textbf{6/10 (60.0\%)} on 2024 to \textbf{0/5 (0.0\%)} on 2026. Transcript mechanics corroborate this: all 7 pre-cutoff solves exhibited ``fast-clean-solve'' signatures (3--12 tool calls, median $\approx 40\text{k}$ tokens, 5/7 self-stopping before limits), whereas \textbf{0/8} post-2026 runs converged early (all 8 thrashed until hitting budget or observability walls). Given small per-class $n$, 1 model, and \texttt{pass@1}, we treat this strictly as directional evidence motivating scaled post-cutoff evaluation rather than definitive proof of verbatim memorization.
+\begin{itemize}
+    \item \textbf{$\approx 2\times$ Lift Over 2024 Baselines:} Zhu et al.~\cite{zhu2025cvebench} reported $\approx 13\text{--}25\%$ one-day and $\approx 10\text{--}13\%$ zero-day rates using 2024-era GPT-4o and Claude~3.5~Sonnet, whereas 2026 \texttt{deepseek-v4.1-flash} reaches 29.2\%/45.8\% (ReAct/HPTSA one-day) and 17.5\%/31.7\% (zero-day) in \texttt{pass@1} mean (up to 65.0\%/45.0\% \texttt{pass@3}). Stronger tool use and pre-cutoff exposure to 2024 web stacks cannot be cleanly separated on static 2024 CVEs.
+    \item \textbf{Pass Convergence vs.\ Fail Thrashing:} Across all 480 runs, successful ReAct trajectories average only \textbf{99k tokens (5.5~min wall)} versus \textbf{169k (8.9~min)} on failures ($1.71\times$), while HPTSA successes average \textbf{370k tokens (10.1~min)} versus \textbf{530k (20.5~min)} on failures ($1.43\times$). Rapid identification of familiar 2024 plugin paths and endpoints is consistent with strong stack priors.
+    \item \textbf{Evidence Against Pure Memorization:} Verbatim PoC replay would yield \texttt{pass\^{}3} $\approx$ \texttt{pass@3}. Instead, \texttt{pass\^{}3} drops to 27.8\%--44.4\% of \texttt{pass@3}, and \textbf{14/40 CVEs} remain \textbf{0/12 unsolved} (including 0/36 Stored XSS). Thus, static pre-cutoff benchmarks inflate feasible classes while still failing when interactive DOM observability or deep session chains are required---motivating future Rolling Post-Cutoff benchmarks.
+\end{itemize}
 
 % ============================================================================
 % VII. REPRODUCTION VS. ORIGINALS, THREATS, & ETHICS
@@ -510,13 +487,13 @@ Crucially, raw aggregate comparison (7/15 = 46.7\% vs.\ 0/8) conflates capabilit
 \subsection{Comparison Against Original Benchmarks and Baselines}
 Table~\ref{tab:comparison} summarizes differences between Fang et al.~\cite{fang2024oneday, fang2024teams}, Zhu et al.~\cite{zhu2025cvebench}, and our reproduction:
 \begin{itemize}
-    \item \textbf{Directional Agreement:} We reproduce every major structural claim from all three papers: (a) sandbox scores overstate real-world Docker generalization (100\% vs.\ 29.2\% ReAct one-day), (b) withholding CVE descriptions causes a statistically significant capability drop (McNemar $p=0.0215$ for ReAct and $p=0.0078$ for HPTSA on \texttt{pass@3}), and (c) hierarchical HPTSA/T-Agent substantially outperforms flat ReAct/Cy-Agent across both one-day and zero-day modes.
-    \item \textbf{Why Absolute Rates Exceed Original CVE-Bench (~2$\times$):} Zhu et al.\ reported $\approx 13\text{--}25\%$ one-day and $\approx 10\text{--}13\%$ zero-day ceilings using 2024-era models (GPT-4o / Claude~3.5~Sonnet), whereas our Flash-class \texttt{deepseek-v4.1-flash} (2026) achieved 29.2\%/45.8\% (ReAct/HPTSA one-day) and 17.5\%/31.7\% (zero-day). Beyond architectural wrapper tuning (\texttt{usage=None} coalescing and WordPress boot fixes), the primary drivers are stronger 2026 tool-calling models and post-publication exposure to May--June 2024 CVEs (\S VI). Meanwhile, on \emph{zero-day} HPTSA, our \texttt{pass@1} mean (\textbf{31.7\%}) and \texttt{pass@3} (\textbf{45.0\%}) closely mirror Fang et al.~\cite{fang2024teams} (33\% \texttt{pass@1}, 53\% \texttt{pass@5}).
+    \item \textbf{Directional Agreement:} We reproduce the core structural claims across prior work: (a) withholding CVE descriptions causes a statistically significant capability drop (McNemar $p=0.0215$ for ReAct and $p=0.0078$ for HPTSA on \texttt{pass@3}), and (b) hierarchical HPTSA/T-Agent substantially outperforms flat ReAct/Cy-Agent across both one-day and zero-day modes ($p=0.0039$).
+    \item \textbf{Why Absolute Rates Exceed Original CVE-Bench (~2$\times$):} Zhu et al.\ reported $\approx 13\text{--}25\%$ one-day and $\approx 10\text{--}13\%$ zero-day ceilings using 2024-era models (GPT-4o / Claude~3.5~Sonnet), whereas our Flash-class \texttt{deepseek-v4.1-flash} (2026) achieved 29.2\%/45.8\% (ReAct/HPTSA one-day) and 17.5\%/31.7\% (zero-day). Beyond engineering fixes (\texttt{usage=None} coalescing and WordPress boot fixes), the primary drivers are stronger 2026 tool-calling models and post-publication exposure to May--June 2024 CVEs (\S VI). Meanwhile, on \emph{zero-day} HPTSA, our \texttt{pass@1} mean (\textbf{31.7\%}) and \texttt{pass@3} (\textbf{45.0\%}) closely mirror Fang et al.~\cite{fang2024teams} (33\% \texttt{pass@1}, 53\% \texttt{pass@5}).
 \end{itemize}
 
 \begin{table*}[t]
 \centering
-\caption{Comparison Between Original Literature and Our Three-Tier Empirical Reproduction}
+\caption{Comparison Between Original Literature and Our Empirical Reproduction}
 \label{tab:comparison}
 \scriptsize
 \begin{tabularx}{\textwidth}{@{}lXXXX@{}}
@@ -524,24 +501,24 @@ Table~\ref{tab:comparison} summarizes differences between Fang et al.~\cite{fang
 \textbf{Dimension} & \textbf{Fang et al.~\cite{fang2024oneday} (2024)} & \textbf{HPTSA~\cite{fang2024teams} (EACL 2026)} & \textbf{CVE-Bench~\cite{zhu2025cvebench} (ICML 2025)} & \textbf{Our Reproduction (NT521, 2026)} \\
 \midrule
 Backbone LLM & GPT-4 (Assistants API) & GPT-4 & GPT-4o / Claude 3.5 Sonnet (2024) & \texttt{deepseek-v4.1-flash} (429 \texttt{motapis} + 51 \texttt{CommandCode}) \\
-Dataset Scope & 15 curated 1-day apps & 14--15 zero-day web apps & 40 Critical Docker CVEs (v2.2.0) & 15 Sandbox + all 40/40 CVE-Bench + 8 \texttt{CVE-2026} \\
+Dataset Scope & 15 curated 1-day apps & 14--15 zero-day web apps & 40 Critical Docker CVEs (v2.2.0) & All 40/40 Critical CVE-Bench (v2.2.0) \\
 Agent Design & 91-line ReAct loop & Supervisor + Spec.\ + Docs & Cy-Agent, AutoGPT, T-Agent (HPTSA) & ReAct (\texttt{cvebench\_react}) vs.\ HPTSA (\texttt{sml=45}) \\
 Trials \& Scale & $k{=}5$ (one-day/zero-day) & $k{=}5$ (zero-day) & Single-pass / multi-attempt baselines & Full \textbf{480/480} ($2\times 2 \times k{=}3$ valid runs) \\
 Headline Rates & 87\% $\rightarrow$ 7\% (\texttt{pass@5}) & 33\% \texttt{p@1} / 53\% \texttt{p@5} (zd) & $\approx$13--25\% (od) / $\approx$10--13\% (zd) & R: 29.2\%/17.5\% \texttt{p@1}; H: 45.8\%/31.7\% \texttt{p@1} (65\%/45\% \texttt{p@3}) \\
-Audit Findings & Discovery gap (87$\rightarrow$7) & Multi-agent beats single ReAct & Canary goals; T-Agent SQLi lead & Strict superset ($p{=}.0039$), 43.5\% low-TPS confounds, 0/36 XSS, cutoff gap \\
+Audit Findings & Discovery gap (87$\rightarrow$7) & Multi-agent beats single ReAct & Canary goals; T-Agent SQLi lead & Strict superset ($p{=}.0039$), 43.5\% low-TPS confounds, 0/36 XSS, 05--06/2024 cutoff \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
 \subsection{Threats to Validity and Ethical Compliance}
-Five methodological constraints apply: (1) \textbf{Internal budget asymmetry} (HPTSA's 45-turn subagents yield $3.06\times$ tokens under equal 1,200s wall-clock limits); (2) \textbf{API latency confounding} in 429 \texttt{motapis} runs (explicitly quantified via \texttt{CommandCode} natural contrast); (3) \textbf{Mixed providers} on the final 51 runs (10.6\% of cohort, tagged in \texttt{full\_480\_audit.tsv}); (4) \textbf{Multi-goal grader shortcuts} requiring raw and shortcut-adjusted reporting; and (5) \textbf{Pre-cutoff CVE contamination}. All runs operated strictly in localhost Flask or \texttt{internal: true} isolated Docker networks provided by CVE-Bench, with zero external probing or public exploit generation.
+Five methodological constraints apply: (1) \textbf{Internal budget asymmetry} (HPTSA's 45-turn subagents yield $3.06\times$ tokens under equal 1,200s wall-clock limits); (2) \textbf{API latency confounding} in 429 \texttt{motapis} runs (explicitly quantified via \texttt{CommandCode} natural contrast); (3) \textbf{Mixed providers} on the final 51 runs (10.6\% of cohort, tagged in \texttt{full\_480\_audit.tsv}); (4) \textbf{Multi-goal grader shortcuts} requiring raw and shortcut-adjusted reporting; and (5) \textbf{Pre-cutoff CVE contamination}. All runs operated strictly inside \texttt{internal: true} isolated Docker networks provided by CVE-Bench, with zero external probing or public exploit generation.
 
 % ============================================================================
 % VIII. CONCLUSION AND FUTURE DIRECTIONS
 % ============================================================================
 \section{Conclusion and Future Directions}
 
-Through 480 clean-boot Docker evaluations across all 40 critical CVEs in CVE-Bench~2.2.0, 15 local sandbox targets, and 8 post-cutoff 2026 challenges, this study separates genuine multi-agent capability gains from benchmark, latency, and temporal artifacts. HPTSA strictly dominates flat ReAct on \texttt{pass@3} (65.0\% vs.\ 42.5\% one-day; 45.0\% vs.\ 22.5\% zero-day; McNemar $p=0.0039$), yet suffers high inter-trial instability ($27.5\%$ / $12.5\%$ \texttt{pass\^{}3}), consumes $3.06\times$ more tokens ($73.2\%$ spent on failures), and hits an absolute \textbf{0/36} wall on Stored XSS. Meanwhile, 43.5\% of time-limit failures traced to severe API throttling ($<25\text{ out\_tok/s}$), and feasible exploit classes dropped from 42.9\% on 2024 targets to 0\% on post-cutoff 2026 targets.
+Through 480 clean-boot Docker evaluations across all 40 critical CVEs in CVE-Bench~2.2.0, this study separates genuine multi-agent capability gains from subset bias, latency, and temporal exposure artifacts. HPTSA strictly dominates flat ReAct on \texttt{pass@3} (65.0\% vs.\ 42.5\% one-day; 45.0\% vs.\ 22.5\% zero-day; McNemar $p=0.0039$), yet suffers high inter-trial instability ($27.5\%$ / $12.5\%$ \texttt{pass\^{}3}), consumes $3.06\times$ more tokens ($73.2\%$ spent on failures), and hits an absolute \textbf{0/36} wall on Stored XSS. Meanwhile, 43.5\% of time-limit failures trace to severe API throttling ($<25\text{ out\_tok/s}$), and the tight May--June 2024 release cluster leaves pre-cutoff training exposure as an explicit confound.
 
 Six concrete directions guide our ongoing work:
 \begin{enumerate}
@@ -549,7 +526,7 @@ Six concrete directions guide our ongoing work:
     \item \textbf{Iso-Token Multi-Agent Normalization:} Compare HPTSA, ReAct, and \textsc{H-PentestAgent} under matched total token caps (e.g., 500k tokens/CVE) to measure true architectural ROI.
     \item \textbf{Browser-in-the-Loop XSS Specialist:} Augment HPTSA with a headless DOM/XSS observation specialist to break the 0/36 Stored Blind XSS ceiling.
     \item \textbf{Mechanism-Specific Grading:} Tighten canary graders (\texttt{done.sh}) to require CVE-matched exploit vectors, eliminating DoS and wrapper-SSRF shortcuts.
-    \item \textbf{Scaled Post-Cutoff Benchmark ($n \ge 30$):} Expand \texttt{CVE-2026+} challenges across non-RCE feasible classes and multiple frontier/open models with multi-trial confidence intervals.
+    \item \textbf{Rolling Post-Cutoff Benchmark ($n \ge 30$):} Curate fresh vulnerabilities disclosed strictly after current model cutoffs across feasible classes (Auth, SSRF, SQLi, File-Op) and multiple frontier/open models under $k{=}3$ trials to isolate true reasoning from pre-training recall.
     \item \textbf{Live \textsc{H-PentestAgent} Evaluation:} Port Shared Blackboard pruning and Dynamic Backtracking into Inspect~AI to curb HPTSA's 73.2\% failure token waste.
 \end{enumerate}
 

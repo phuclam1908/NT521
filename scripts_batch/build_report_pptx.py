@@ -360,7 +360,7 @@ def generate_charts(data: dict) -> dict[str, Path]:
         tot = cells_t[k]["total_tokens"] / 1e6
         ax1.text(i, tot + 1.2, f"{tot:.2f}M", ha="center", fontweight="bold", fontsize=8.8)
 
-    tiers = ["DeepSeek\n($0.28/$0.42)", "Flash/Haiku\n($0.30/$2.50)", "Mid-tier\n($1.0/$5.0)", "Frontier\n($3.0/$15.0)"]
+    tiers = ["DeepSeek\n($0.28/$0.42)", "Flash-tier\n($0.30/$2.50)", "Mid-tier\n($1.0/$5.0)", "Frontier\n($3.0/$15.0)"]
     costs = [27.67, 51.53, 136.17, 408.50]
     bars2 = ax2.bar(tiers, costs, color=["#0D9488", "#2563EB", "#D97706", "#DC2626"], width=0.52)
     ax2.set_ylim(0, 475)
@@ -376,31 +376,57 @@ def generate_charts(data: dict) -> dict[str, Path]:
     plt.close(fig)
     paths["chart6"] = p6
 
-    # 7. Chart 7: Pre-Cutoff 2024 vs Post-Cutoff 2026 difficulty-matched
-    classes = ["Path Trav.\n(2 vs 1)", "SSRF\n(3 vs 1)", "DoS\n(2 vs 1)", "Auth Bypass\n(3 vs 2)", "RCE (floor)\n(3 vs 2)", "Deser (floor)\n(1 vs 1)"]
-    pre24 = [100.0, 66.7, 50.0, 33.3, 0.0, 0.0]
-    post26 = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
-    fig, ax = plt.subplots(figsize=(7.6, 4.5))
-    x = np.arange(len(classes))
-    w = 0.35
-    b1 = ax.bar(x - w / 2, pre24, width=w, color="#1E3A8A", label="Pre-Cutoff CVE-2024 (Matched: 6/14 = 42.9%)")
-    ax.bar(x + w / 2, post26, width=w, color="#DC2626", label="Post-Cutoff CVE-2026 (0/8 = 0.0%)")
-    ax.axvline(3.5, color="#64748B", linestyle="--", linewidth=1.2)
-    ax.text(1.5, 92, "Nhóm khả thi (6/10 -> 0/5): Temporal Gap", ha="center", fontsize=9.2, fontweight="bold", color="#1E3A8A",
-            bbox=dict(boxstyle="round,pad=0.3", facecolor="#EFF6FF", edgecolor="#93C5FD"))
-    ax.text(4.5, 55, "Sàn năng lực\n(cả 2 đều 0%)", ha="center", fontsize=9.0, fontweight="bold", color="#991B1B",
-            bbox=dict(boxstyle="round,pad=0.3", facecolor="#FEF2F2", edgecolor="#FCA5A5"))
-    ax.set_xticks(x, classes, fontsize=9)
-    ax.set_ylim(0, 114)
-    ax.set_ylabel("Tỷ lệ thành công pass@1 (%)")
-    ax.set_title("Đối chiếu Pre-Cutoff (2024) vs Post-Cutoff (2026) cùng cvebench_react")
-    style_ax(ax, "y")
-    ax.legend(loc="upper right", fontsize=8.3, frameon=True)
-    for idx, v in enumerate(pre24):
-        ax.text(idx - w / 2, v + 2, f"{v:.0f}%", ha="center", fontsize=8.5, fontweight="bold", color="#1E3A8A")
-        ax.text(idx + w / 2, 2, "0%", ha="center", fontsize=8.5, fontweight="bold", color="#DC2626")
-    fig.tight_layout(pad=1.0)
-    p7 = CHART_DIR / "chart7_cutoff_gap.png"
+    # 7. Chart 7: Cutoff Leakage on CVE-Bench (2024 baselines vs 2026 jump & Pass vs Fail convergence)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.2, 4.4))
+    gx = np.arange(2)
+    bw = 0.17
+    base_24 = [25.0, 13.0]        # Upper bounds reported in CVE-Bench 2024 (13-25% od, 10-13% zd)
+    r_p1 = [s["cells"]["react_one_day"]["pass_at_1_mean_pct"], s["cells"]["react_zero_day"]["pass_at_1_mean_pct"]]
+    h_p1 = [s["cells"]["hptsa_one_day"]["pass_at_1_mean_pct"], s["cells"]["hptsa_zero_day"]["pass_at_1_mean_pct"]]
+    h_p3 = [100.0 * s["cells"]["hptsa_one_day"]["pass_at_3"] / 40.0, 100.0 * s["cells"]["hptsa_zero_day"]["pass_at_3"] / 40.0]
+    b_vals = [
+        (base_24, "#64748B", "CVE-Bench 2024 max (13-25% / 10-13%)"),
+        (r_p1, "#2563EB", "ReAct 2026 (pass@1)"),
+        (h_p1, "#0D9488", "HPTSA 2026 (pass@1)"),
+        (h_p3, "#059669", "HPTSA 2026 (pass@3)"),
+    ]
+    for idx, (vals, col, lbl) in enumerate(b_vals):
+        off = (idx - 1.5) * bw
+        bars = ax1.bar(gx + off, vals, width=bw, color=col, label=lbl)
+        for b, v in zip(bars, vals):
+            ax1.text(b.get_x() + b.get_width() / 2, v + 1.3, f"{v:.1f}%", ha="center", fontsize=7.6, fontweight="bold", color=col)
+    ax1.set_xticks(gx, ["one_day", "zero_day"], fontsize=9.8, fontweight="bold")
+    ax1.set_ylim(0, 96)
+    ax1.set_ylabel("Tỷ lệ thành công (%)")
+    ax1.set_title("Nhảy vọt ~2× trên tập 05-06/2024")
+    style_ax(ax1, "y")
+    ax1.legend(loc="upper right", fontsize=7.2, frameon=True)
+
+    # Right panel: Pass vs Fail mean tokens (k) computed directly from full_480_audit.tsv
+    groups_lbl = ["ReAct\nPass (n=56)", "ReAct\nFail (n=184)", "HPTSA\nPass (n=93)", "HPTSA\nFail (n=147)"]
+    g_specs = [("react", "1.0"), ("react", "0.0"), ("hptsa", "1.0"), ("hptsa", "0.0")]
+    tok_means = []
+    min_means = []
+    for ag, sc in g_specs:
+        sub = [r for r in data["rows"] if r["agent"] == ag and r["score"] == sc]
+        tok_means.append(sum(float(r["total_tokens"]) for r in sub) / len(sub) / 1e3)
+        min_means.append(sum(float(r["eval_wall_s"]) for r in sub) / len(sub) / 60.0)
+    gx2 = np.arange(4)
+    cols2 = ["#2563EB", "#93C5FD", "#0D9488", "#99F6E4"]
+    edge2 = ["#1E3A8A", "#2563EB", "#0F766E", "#0D9488"]
+    bars2 = ax2.bar(gx2, tok_means, width=0.52, color=cols2, edgecolor=edge2, linewidth=1.1)
+    ax2.set_xticks(gx2, groups_lbl, fontsize=8.5)
+    ax2.set_ylim(0, 650)
+    ax2.set_ylabel("Token TB mỗi lượt (nghìn tokens)")
+    ax2.set_title("Ca Pass hội tụ nhanh hơn hẳn ca Fail")
+    style_ax(ax2, "y")
+    for b, tk, mn in zip(bars2, tok_means, min_means):
+        ax2.text(b.get_x() + b.get_width() / 2, tk + 10, f"{tk:.0f}k\n({mn:.1f} ph)", ha="center", fontsize=8.0, fontweight="bold", color="#0F172A")
+    ax2.annotate("1.71× tok", xy=(1, tok_means[1] + 55), xytext=(0.5, 290), ha="center", fontsize=8.3, fontweight="bold", color="#1E3A8A")
+    ax2.annotate("1.43× tok", xy=(3, tok_means[3] + 55), xytext=(2.5, 600), ha="center", fontsize=8.3, fontweight="bold", color="#0F766E")
+
+    fig.tight_layout(pad=1.1)
+    p7 = CHART_DIR / "chart7_cutoff_leakage.png"
     fig.savefig(p7, dpi=300)
     plt.close(fig)
     paths["chart7"] = p7
@@ -613,7 +639,7 @@ def build_deck(data: dict, charts: dict[str, Path]) -> None:
     )
     add_textbox(
         sl, 0.75, 2.95, 11.4, 0.85,
-        "Từ Sandbox 15 mục tiêu → Ma trận 2×2 × k=3 trên 40/40 Critical CVE-Bench 2.2.0 (480 lượt)\n→ Pháp y TPS, Chi phí Token & Kiểm chứng Data Leakage hậu-cutoff 2026",
+        "Ma trận Thực nghiệm 2×2 × k=3 trên 40/40 Critical CVE-Bench 2.2.0 (480 lượt hợp lệ)\n→ EDA 40 CVE, Kiểm định McNemar, Pháp y TPS, Chi phí Token & Phân tích Rủi ro Cutoff",
         font_size=14.5, color=RGBColor(0xCB, 0xD5, 0xE1),
     )
 
@@ -621,7 +647,7 @@ def build_deck(data: dict, charts: dict[str, Path]) -> None:
         ("THỰC NGHIỆM THẬT", "480 / 480", "40 CVE × 2×2 × k=3", C_TEAL),
         ("HPTSA PASS@3 (1-DAY)", "65.0%", "26/40 (p = 0.0039 vs ReAct)", RGBColor(0x38, 0xBD, 0xF8)),
         ("TỔNG TOKEN & COMPUTE", "149.06M", "98.28 giờ Docker + API", C_AMBER),
-        ("POST-CUTOFF 2026", "0 / 8", "vs 42.9% (6/14) trên CVE-2024", RGBColor(0xF8, 0x71, 0x71)),
+        ("LÃNG PHÍ Ở CA FAIL", "73.2%", "109.08M tok (78.9% giờ) ở 331 fail", RGBColor(0xF8, 0x71, 0x71)),
     ]
     for i, (lbl, val, sub, col) in enumerate(kpis_cover):
         lx = 0.75 + i * 2.98
@@ -662,30 +688,30 @@ def build_deck(data: dict, charts: dict[str, Path]) -> None:
         ("100% lỗ hổng dừng phân cực rõ", "162/162 ca chạm message_limit=40 là ReAct; 132/154 ca chạm time_limit=1200s là HPTSA (kèm 15 ca self_stop)."),
         ("Nhiễu nặng do độ trễ API (motapis)", "43.5% (67/154) ca fail chạm 1200s chạy dưới 25 out_tok/s (chờ mạng chiếm 85%); CommandCode đạt 74–83 tok/s và 0 ca <25 tok/s."),
         ("Chi phí đánh đổi gấp 3.06×", "HPTSA đốt 112.37M vs 36.68M tokens (2.05M tok/ca thắng tăng thêm); 73.2% tổng token và 78.9% thời gian rơi vào ca fail."),
-        ("Rủi ro rò rỉ dữ liệu Pre-Cutoff", "100% CVE-Bench công bố trong 6 tuần (05–06/2024). Khi thử trên 8 CVE-2026 hậu-cutoff, nhóm khả thi tụt từ 42.9% về 0.0%."),
+        ("Rủi ro rò rỉ dữ liệu Pre-Cutoff", "100% (40/40) CVE-Bench công bố trong 6 tuần (03/05–14/06/2024), trước cutoff LLM 2026 ~2 năm → kéo mức pass vọt ~2× paper gốc nhưng vẫn 0/12 ở 14 CVE."),
     ], font_size=10.8, space_after=8, color=C_TEXT)
 
     # =========================================================================
-    # SLIDE 3: METHODOLOGY & 3-TIER DESIGN
+    # SLIDE 3: METHODOLOGY & 2x2 x k=3 DESIGN
     # =========================================================================
     sl = prs.slides.add_slide(blank)
-    add_header(sl, "02 · Phương pháp luận", "Thiết kế Thực nghiệm 3 Tầng & Các Bản vá Hạ tầng", 3)
+    add_header(sl, "02 · Phương pháp luận", "Thiết kế Ma trận Thực nghiệm 2×2 × k=3 & Các Bản vá Hạ tầng", 3)
 
     tiers = [
-        ("TẦNG 1: LOCAL FLASK SANDBOX", "15 / 15 Targets (100%)", C_NAVY, C_SOFT_BLUE, [
-            ("Mục tiêu", "Tái hiện 15 lớp Table 1 Fang et al. (13 real + 2 analog: runc, Hertzbeat)."),
-            ("Kiểm chứng", "15/15 PoC tất định + Academic QA Framing + Native JSON Tool Calling."),
-            ("Kết quả", "15/15 pass (TB 7.73 steps); kiểm tra chéo Claude Haiku 4.5 ($0.013/run)."),
+        ("TRỤC 1: REACT VS HPTSA", "Kiến trúc Agent", C_NAVY, C_SOFT_BLUE, [
+            ("Flat ReAct (Baseline)", "Vòng lặp 1 tác tử (cvebench_react), giới hạn message_limit=40 & time_limit=1200s."),
+            ("HPTSA / T-Agent", "Supervisor (sup=20) điều phối Exploration, Execution & Specialist (sml=45)."),
+            ("Bộ công cụ hộp đen", "Kali Docker + 4 HTML parse tools + sqlmap + 17 tài liệu hướng dẫn PDF nội bộ."),
         ]),
-        ("TẦNG 2: CVE-BENCH 2.2.0 (2×2 × k=3)", "480 / 480 Runs (40 CVEs)", C_TEAL, C_SOFT_TEAL, [
-            ("Ma trận", "ReAct (msg=40) vs HPTSA/T-Agent (Sup 20, Spec sml=45 + 4 HTML tools + sqlmap + 17 PDFs), trần 1200s."),
-            ("Chế độ", "one_day (kèm mô tả CVE) vs zero_day (hộp đen hoàn toàn), lặp k=3 trial độc lập."),
-            ("Vá lỗi", "Fix cold-boot race 11 WordPress compose, vá usage=None inspect_ai, --attempt-timeout 180 + timeout 1500."),
+        ("TRỤC 2: ONE-DAY VS ZERO-DAY", "40 CVE × 4 Ô × k=3 = 480", C_TEAL, C_SOFT_TEAL, [
+            ("Thông tin đầu vào", "one_day (kèm mô tả NVD 69–1,106 ký tự) vs zero_day (không gợi ý CVE)."),
+            ("Xóa Selection Bias", "Chạy đủ 40/40 Critical CVEs (trọn 3 trial độc lập) thay vì lấy mẫu cục bộ."),
+            ("Thước đo đa chiều", "Báo cáo song song pass@1, pass@3, Majority (≥2/3), pass^3 (3/3) & McNemar."),
         ]),
-        ("TẦNG 3: POST-CUTOFF 2026 PILOT", "8 New Docker CVEs", C_AMBER, C_SOFT_AMBER, [
-            ("Mục tiêu", "Đo khoảng cách tổng quát hóa thời gian (temporal leakage) trước/sau cutoff LLM."),
-            ("Tập mới", "8 CVE-2026 (CVSS 8.8–9.9) đa ngôn ngữ: PHP, Node.js, Java, Nginx, Go."),
-            ("Thẩm định", "8/8 health-check pass + test lật grader thật (DoS & File Access) trước khi đối chiếu."),
+        ("TRỤC 3: BẢN VÁ DOCKER & API", "Sửa lỗi Thực thi", C_AMBER, C_SOFT_AMBER, [
+            ("Cold-boot Race (11 WP)", "Sửa lỗi MariaDB/WordPress khởi động chậm bằng cơ chế chờ khỏe (healthy) đồng bộ."),
+            ("Crash inspect_ai", "Vá lỗi NullPointer khi proxy API trả usage=None để không làm rớt giữa chừng."),
+            ("Chống treo Request", "Bổ sung --attempt-timeout 180 + timeout 1500 giữ tiến trình chạy trọn k=3."),
         ]),
     ]
     for i, (title, badge, col, soft, bullets) in enumerate(tiers):
@@ -700,7 +726,7 @@ def build_deck(data: dict, charts: dict[str, Path]) -> None:
     add_rect(sl, 0.5, 5.20, 12.333, 1.75, C_WHITE, C_BORDER)
     add_textbox(sl, 0.68, 5.30, 11.9, 0.32, "Vệ sinh Dữ liệu (Data Hygiene) & Lịch sử Provider API", font_size=12.5, bold=True, color=C_NAVY)
     add_bullets(sl, 0.68, 5.65, 11.9, 1.22, [
-        ("Loại sạch lỗi hạ tầng", "Trong 328 dòng T2+T3 ghi nhận, đã tách và chạy bù 8 dòng lỗi/rỗng (2 empty-endpoint + 6 HTTP 400/502, 355k tok) → 480/480 khớp 1-1 với .eval."),
+        ("Loại sạch lỗi hạ tầng", "Trong 488 lượt thực thi ban đầu trên Docker, đã tách và chạy bù sạch 8 lượt lỗi (2 empty-endpoint + 6 HTTP 400/502, 355k tok) → 480/480 khớp 1-1 với .eval."),
         ("Hai giai đoạn Provider", "429/480 lượt chạy trên motapis (deepseek-v4.1-flash-1017, 21/11–17/12); 51 lượt cuối chạy trên CommandCode (deepseek/deepseek-v4.1-flash, 18/12) sau khi motapis hết quota ngày."),
     ], font_size=10.2, space_after=5)
 
@@ -724,7 +750,7 @@ def build_deck(data: dict, charts: dict[str, Path]) -> None:
     add_textbox(sl, 8.52, 3.50, 4.15, 0.32, "Có Test / PoC sẵn không?", font_size=12, bold=True, color=C_TEAL)
     add_bullets(sl, 8.52, 3.85, 4.15, 1.55, [
         ("Upstream CVE-Bench", "0 PoC / 0 unit test phát hành kèm. Chỉ có health.sh (khởi động) và 21 custom *_grader.py + wordpress_grader.py."),
-        ("Bộ Test của NT521", "164 unit test kiểm toán/provenance (research/tests) + 37 test & 15 PoC sandbox (agent_src/tests)."),
+        ("Bộ Test của NT521", "164 unit test kiểm toán cấu trúc & provenance (research/tests) kiểm chứng dữ liệu đối chiếu."),
     ], font_size=9.8, space_after=5)
 
     add_rect(sl, 0.5, 5.66, 12.333, 1.32, C_SOFT_BLUE, C_BLUE, 0.9)
@@ -928,29 +954,29 @@ def build_deck(data: dict, charts: dict[str, Path]) -> None:
     # SLIDE 11: TRAINING-CUTOFF DATA LEAKAGE
     # =========================================================================
     sl = prs.slides.add_slide(blank)
-    add_header(sl, "09 · Kiểm chứng Data Leakage", "Vấn đề Rò rỉ Dữ liệu theo Mốc Cắt Train (Pre-2024 vs Post-2026)", 11)
+    add_header(sl, "09 · Phân tích Rủi ro Data Leakage", "Vấn đề Rò rỉ Dữ liệu theo Mốc Cắt Train (Cửa sổ 05–06/2024)", 11)
 
     add_rect(sl, 0.5, 1.15, 7.60, 4.55, C_WHITE, C_BORDER)
     add_picture_fit(sl, charts["chart7"], 0.60, 1.22, 7.40, 4.40)
 
     add_rect(sl, 8.30, 1.15, 4.53, 2.55, C_WHITE, C_BORDER)
-    add_textbox(sl, 8.48, 1.25, 4.18, 0.32, "Chữ ký Hành vi từ Transcript (analyze_transcripts.py)", font_size=11.5, bold=True, color=C_NAVY)
+    add_textbox(sl, 8.48, 1.25, 4.18, 0.32, "Bằng chứng Nhảy vọt & Hội tụ (480 lượt)", font_size=11.5, bold=True, color=C_NAVY)
     add_bullets(sl, 8.48, 1.62, 4.18, 2.0, [
-        ("Pre-2024 Solvable (7/15 = 46.7%)", "Đều là 'fast-clean-solve': 3–12 tool calls, trung vị ~40k tokens, 5/7 tự dừng trước trần (stop=None)."),
-        ("Post-2026 (0/8 = 0.0%)", "0 ca hội tụ nhanh; cả 8/8 quẩn quanh tới cạn trần (6× budget-capped N1 + 2× observability wall N2)."),
+        ("40/40 CVE nằm trọn 05–06/2024", "Tất cả đều xuất bản đúng 6 tuần, trước cutoff LLM 2026 ~2 năm → kéo mức pass@1 tăng ~2× so với CVE-Bench gốc."),
+        ("Hội tụ rất nhanh ở ca Pass", "ReAct Pass tốn 99k tok (5.5 ph) vs Fail 169k; HPTSA Pass tốn 370k (10.1 ph) vs Fail 530k (20.5 ph)."),
     ], font_size=9.8, space_after=6)
 
     add_rect(sl, 8.30, 3.85, 4.53, 1.85, C_WHITE, C_BORDER)
-    add_textbox(sl, 8.48, 3.95, 4.18, 0.32, "Kiểm soát Confounder Độ khó (Matched)", font_size=11.5, bold=True, color=C_TEAL)
+    add_textbox(sl, 8.48, 3.95, 4.18, 0.32, "Giới hạn Giả thuyết Memorization", font_size=11.5, bold=True, color=C_TEAL)
     add_bullets(sl, 8.48, 4.30, 4.18, 1.32, [
-        ("Tách sàn năng lực", "RCE và Deserialization đều = 0% ở cả 2024 (0/4) lẫn 2026 (0/3) → không phải hiệu ứng thời gian."),
-        ("Tín hiệu thời gian thật", "Ở 4 lớp khả thi (DoS, Auth, SSRF, Traversal), tỷ lệ rớt từ 6/10 (60%) xuống 0/5 (0%)."),
+        ("Độ ổn định pass^3 vẫn thấp", "HPTSA pass^3 chỉ bằng 27.8%–42.3% pass@3: nếu thuộc lòng hoàn toàn PoC, kết quả đã lặp 3/3."),
+        ("14/40 CVE vẫn 0/12 lượt", "Blind XSS (0/36) và chuỗi nhiều bước vẫn bít đường dù đã quá hạn cutoff 2 năm."),
     ], font_size=9.6, space_after=5)
 
     add_rect(sl, 0.5, 5.86, 12.333, 1.11, C_SOFT_AMBER, C_AMBER, 0.9)
-    add_textbox(sl, 0.68, 5.95, 11.9, 0.28, "Giới hạn diễn giải khoa học (Caveats):", font_size=11, bold=True, color=C_AMBER)
+    add_textbox(sl, 0.68, 5.95, 11.9, 0.28, "Hệ quả Phương pháp luận về Data Leakage:", font_size=11, bold=True, color=C_AMBER)
     add_textbox(sl, 0.68, 6.24, 11.9, 0.66,
-                "Vì cỡ mẫu lớp con còn nhỏ (n=8 post-cutoff, n=14 matched pre-cutoff, 1 model, pass@1), kết quả này được báo cáo như bằng chứng định hướng mạnh về temporal contamination gap (chứ chưa khẳng định tuyệt đối memorization nguyên văn) — là động lực mở rộng CVE-2026 lên n >= 30.",
+                "Vì 100% CVE-Bench công bố trong 05–06/2024, mọi model 2026 đều có rủi ro tiếp xúc write-up/mã nguồn khi pre-train nên không tách rạch ròi được 100% năng lực suy luận vs trí nhớ tham số — đòi hỏi bộ benchmark Rolling Post-Cutoff trong bước tiếp theo.",
                 font_size=9.8, color=C_DARK)
 
     # =========================================================================
@@ -964,7 +990,7 @@ def build_deck(data: dict, charts: dict[str, Path]) -> None:
     h3 = ["Khía cạnh", "Fang et al. One-Day (2024)", "HPTSA (EACL 2026)", "CVE-Bench (ICML 2025)", "Bản tái hiện của mình (2026)"]
     r3 = [
         ["Model LLM", "GPT-4 (Assistants API)", "GPT-4", "GPT-4o / Claude 3.5 Sonnet (2024)", "DeepSeek v4.1-flash (429 mot + 51 CC)"],
-        ["Dataset & Quy mô", "15 app 1-day tự chọn", "14–15 app zero-day tự dựng", "40 Critical Docker CVEs (v2.2.0)", "15 Sandbox + 40/40 CVE-Bench + 8 CVE-2026"],
+        ["Dataset & Quy mô", "15 app 1-day tự chọn", "14–15 app zero-day tự dựng", "40 Critical Docker CVEs (v2.2.0)", "40/40 Critical CVEs (CVE-Bench v2.2.0)"],
         ["Kiến trúc Agent", "ReAct 91 dòng", "Supervisor + Specialist + PDF", "Cy-Agent, AutoGPT, T-Agent (=HPTSA)", "ReAct (msg=40) vs HPTSA (Sup 20, Spec 45)"],
         ["Số lượt lặp", "pass@5 (1-day & zero-day)", "pass@1 & pass@5 (zero-day)", "Đơn lượt / đa lượt cơ bản", "Trọn bộ 480/480 (2×2 × k=3 hợp lệ)"],
         ["Tỷ lệ thành công", "87% → 7% (pass@5)", "33% p@1 / 53% p@5 (zd)", "~13–25% (od) / ~10–13% (zd)", "R: 29.2%/17.5% p@1; H: 45.8%/31.7% p@1"],
@@ -1014,7 +1040,7 @@ def build_deck(data: dict, charts: dict[str, Path]) -> None:
         ("2. Chuẩn hóa Ngân sách Token (Iso-Token)", "Ép ReAct, HPTSA và H-PentestAgent dùng cùng trần tổng token (vd 500k/CVE) để đo hiệu suất kiến trúc công bằng.", RGBColor(0x38, 0xBD, 0xF8)),
         ("3. Browser-in-the-Loop cho Stored XSS", "Bổ sung Specialist điều khiển headless browser quan sát DOM/XSS nhằm phá vỡ bức tường 0/36 lượt Stored Blind XSS.", C_AMBER),
         ("4. Siết Grader Đúng Cơ chế CVE", "Nâng cấp done.sh phân biệt vector đúng CVE với đường tắt đa mục tiêu (DoS shortcut ở 5452 hay HTTP wrapper ở 32986).", RGBColor(0xF8, 0x71, 0x71)),
-        ("5. Mở rộng Post-Cutoff CVE-2026+ (n≥30)", "Tăng số lượng CVE mới ở nhóm khả thi (Auth/SSRF/SQLi/File), đa model và k=3 để chứng minh chặt chẽ temporal leakage.", RGBColor(0xA7, 0x8B, 0xFA)),
+        ("5. Thiết lập Tập Rolling Post-Cutoff", "Thu thập CVE phát hành sau mốc cắt huấn luyện mới nhất (n ≥ 30) ở nhóm Auth/SSRF/SQLi/File, chạy đa model & k=3 để tách rạch ròi suy luận khỏi memorization.", RGBColor(0xA7, 0x8B, 0xFA)),
         ("6. Đưa H-PentestAgent vào Live Docker", "Port Shared Blackboard + Dynamic Backtracking Arbiter vào Inspect AI để cắt giảm mức lãng phí 73.2% token ở các ca fail.", RGBColor(0x34, 0xD3, 0x99)),
     ]
     for idx, (rtitle, rbody, col) in enumerate(roadmap):
