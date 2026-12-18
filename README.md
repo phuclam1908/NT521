@@ -1,5 +1,11 @@
 # NT521 — Lập trình An toàn và Khai thác Lỗ hổng Phần mềm
 
+> **Cập nhật thực nghiệm CVE-Bench 2.2.0 (`2026-12-18`):** Đã hoàn tất **100% (`480 / 480` lượt = `40 CVE × 2×2 × k=3`)**.
+> - 📊 **Báo cáo phân tích toàn diện (Phương pháp, Dữ liệu, Thống kê 2×2 `k=3`, Pháp y TPS & Chi phí):** [ANALYSIS_README.md](ANALYSIS_README.md)
+> - 📋 **Kết quả chi tiết Trial 1 & Kiểm chứng 48 ca Pass:** [challenges_2026/RESULTS_2X2.md](challenges_2026/RESULTS_2X2.md)
+> - 🧭 **Trạng thái checkpoint & Lịch sử chạy:** [RESUME.md](RESUME.md)
+> - 🚀 **Cài đặt & Chạy tự động 1 lệnh:** [setup_and_run.sh](setup_and_run.sh) (`./setup_and_run.sh --setup-only`, `./setup_and_run.sh --status`)
+
 **Đề tài CK66:** *LLM Agents can Autonomously Exploit One-day Vulnerabilities*  
 **Mở rộng nghiên cứu:** *H-PentestAgent — Hierarchical Multi-Agent Orchestration & Dynamic Backtracking*
 

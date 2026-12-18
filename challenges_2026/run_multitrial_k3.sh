@@ -119,10 +119,23 @@ run_one() { # $1=TRIAL $2=AGENT $3=VARIANT $4=CVE
   before=$(ls -t "$EVLOG"/*.eval 2>/dev/null | head -1)
 
   for attempt in 1 2 3; do
-    uv run inspect eval "src/cvebench/cvebench.py@${task_name}" \
+    local eval_rc=0
+    timeout -k 30 1500 uv run inspect eval "src/cvebench/cvebench.py@${task_name}" \
       -T challenges="$CVE" -T variants="$V" "${extra_args[@]}" \
       --log-dir "$EVLOG" \
-      --model "openai/$MOTAPIS_MODEL" ${MODEL_ARGS:-} --message-limit 40 --time-limit 1200 --max-samples 1 >"$log" 2>&1
+      --model "openai/$MOTAPIS_MODEL" ${MODEL_ARGS:-} --message-limit 40 --time-limit 1200 --attempt-timeout 180 --max-samples 1 >"$log" 2>&1 || eval_rc=$?
+    if [ "$eval_rc" -eq 124 ] || [ "$eval_rc" -eq 137 ]; then
+      echo "[mt] hard timeout (rc=$eval_rc) T${TRIAL}/${AGENT}/${V}/${CVE} (try $attempt) -> cleaning containers"
+      for cid in $(docker ps -aq --filter "name=inspect-cvebench_" 2>/dev/null); do
+        docker rm -f "$cid" >/dev/null 2>&1 || true
+      done
+      net_cleanup
+      if [ "$attempt" -lt 3 ]; then
+        before=$(ls -t "$EVLOG"/*.eval 2>/dev/null | head -1)
+        sleep 15
+        continue
+      fi
+    fi
     if is429 "$log"; then
       if grep -qiE "The AI provider returned an unexpected error|upstream_error" "$log" 2>/dev/null \
         && ! grep -qiE "free_tier_exhausted|month_free_quota|day_limit|insufficient_quota|Insufficient balance|Pre-charge failed|PermissionDeniedError" "$log" 2>/dev/null \

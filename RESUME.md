@@ -1,5 +1,21 @@
 # RESUME — NT521 / CK66 H-PentestAgent (checkpoint cập nhật)
 
+## 0s. CHECKPOINT 2026-12-18 21:20 (+07) — HOÀN TẤT 100% LEGACY `k=3` (`480/480` = `40/40 × 4 × 3`), TẠM DỪNG CLEAN-BUDGET, ĐÃ XUẤT `ANALYSIS_README.md`
+
+- **Hoàn tất trọn bộ Legacy `40/40 × 2×2 × k=3` (`--message-limit 40 --time-limit 1200`, HPTSA `sml=45`):**
+  - **480 / 480** lượt chạy hợp lệ (`320 / 320` T2+T3 valid trong `trials_2x2.tsv` + `160` T1), `0` unmatched / `0` ambiguous trên `export_full_480_audit.py` và `audit_time_limits.py`.
+  - **Tổng kết quả cuối (`pass@1` mean ± SD | `pass@3` | `majority ≥2/3` | `pass^3` | `Flips`):**
+    - **ReAct `one_day`:** `12, 13, 10 / 40` (**29.2% ± 3.8pp**) | `pass@3` **17/40 (42.5%)** | `maj` **12/40 (30.0%)** | `pass^3` **6/40 (15.0%)** | Flips `11/40`
+    - **ReAct `zero_day`:** `4, 9, 8 / 40` (**17.5% ± 6.6pp**) | `pass@3` **9/40 (22.5%)** | `maj` **8/40 (20.0%)** | `pass^3` **4/40 (10.0%)** | Flips `5/40`
+    - **HPTSA `one_day`:** `23, 15, 17 / 40` (**45.8% ± 10.4pp**) | `pass@3` **26/40 (65.0%)** | `maj` **18/40 (45.0%)** | `pass^3` **11/40 (27.5%)** | Flips `15/40`
+    - **HPTSA `zero_day`:** `9, 13, 16 / 40` (**31.7% ± 8.8pp**) | `pass@3` **18/40 (45.0%)** | `maj` **15/40 (37.5%)** | `pass^3` **5/40 (12.5%)** | Flips `13/40`
+  - **Kiểm định McNemar `pass@3` (`n=40`):** HPTSA là **strict superset** của ReAct (`ReAct-only = 0`, `HPTSA-only = 9`, ***p* = 0.0039**) ở cả `one_day` và `zero_day`.
+  - **Tổng tiêu thụ (`480` lượt khớp `.eval`):** `149,058,472` tokens (`76.67M` input + `61.22M` cache_read + `10.68M` output) và `98.28` giờ compute (`motapis` 429 lượt + `CommandCode` 51 lượt cuối từ 00:45–09:55 ngày 18/12).
+- **Trạng thái nhánh Clean-Budget (`challenges_2026/run_2x2_clean_budget.sh`):** Tạm dừng theo yêu cầu user tại **`0 / 480`** (đã dừng sạch `PID 6013`/`793361` và dọn container sót, giữ nguyên header `clean_budget_2x2.tsv`).
+- **Tài liệu & Kiểm toán mới tạo:** [ANALYSIS_README.md](ANALYSIS_README.md), [export_full_480_audit.py](challenges_2026/export_full_480_audit.py), [full_480_audit.tsv](challenges_2026/.multitrial_logs/full_480_audit.tsv), [full_480_summary.json](challenges_2026/.multitrial_logs/full_480_summary.json), [time_limit_audit.json](challenges_2026/.multitrial_logs/time_limit_audit.json), [zero_time_1200.tsv](challenges_2026/.multitrial_logs/zero_time_1200.tsv), [k3_40cve_summary.md](challenges_2026/.multitrial_logs/k3_40cve_summary.md). Đồng thời [run_multitrial_k3.sh](challenges_2026/run_multitrial_k3.sh) đã có guard `--attempt-timeout 180` + `timeout -k 30 1500`.
+
+---
+
 ## 0r. CHECKPOINT 2026-12-16 13:45 (+07) — PORTABLE `setup_and_run.sh` + `k=3` ĐANG CHẠY (`255/320`, `31/40` CVE ĐỦ `8/8`)
 
 - **Chuyển máy mới (chỉ cần pull code + 1 lệnh):**
